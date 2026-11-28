@@ -8,7 +8,7 @@ Input: the den / num histograms of DiLepton `MeasBTagEff` on TTLL (keys
 `tagging#b##era#2024##tagger#<T>##working_point#M##flavor#F##systematic#central##num`, |eta| x pT,
 F = 0, 4, 5). The JSON is made with SKNano's own converter functions (scripts/makeTaggingEffJson.py of the
 SKNanoAnalyzer clone: makeTempEffHist, makingJson), with era 2024 instead of its hard-coded 2017.
-Cross-check (S1 (b)): the same histograms of the TriLepton BTagEffHists production, all MC summed.
+Cross-check (S1 (b)): the same histograms of the TriLepton BTagEffHists production, MC samples summed with each process once.
 Output: BTagEff/results/2024/btaggingEff_HcToWA.json (correctionlib, as BTV/btaggingEff.json),
 BTagEff/results/2024/efficiencies.txt, plots BTagEff/plots/AN/2024/eff_<b|c|light>_<TTLL|TriLepton>.png
 (efficiency vs pT, one series per |eta| bin; --style pw: BTagEff/plots/PW/2024/*.pdf).
@@ -84,7 +84,7 @@ ETA_STYLE = [("#3f90da", 20), ("#ffa90e", 21), ("#bd1f01", 22), ("#832db6", 33)]
 B_RANGE = (0., 1.3)
 LEGEND = {"low": (0.40, 0.21, 0.72, 0.43), "high": (0.655, 0.67, 0.95, 0.89)}
 POINTS_BELOW = 0.6  # c, light: the highest point (with its error) at <= 60% of the frame, the legend above
-SOURCE = {"TTLL": "t#bar{t}#rightarrow2l2#nu (TTLL)", "TriLepton": "3l preselection, all MC"}
+SOURCE = {"TTLL": "t#bar{t}#rightarrow2l2#nu (TTLL)", "TriLepton": "3l preselection, MC (each process once)"}
 TAGGER = "UParT, medium WP"
 
 
@@ -152,7 +152,7 @@ def plot(effs, tag, style="an"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", default=str(REPO / "SKNanoOutput/DiLepton/MeasBTagEff/2024/TTLL_powheg.root"))
-    ap.add_argument("--crosscheck", default=None, help="TriLepton production dir with BTagEffHists (all MC summed)")
+    ap.add_argument("--crosscheck", default=None, help="TriLepton production dir with BTagEffHists (MC samples summed, each process once)")
     ap.add_argument("--style", default="an", choices=("an", "pw"), help="plot style (plotter.py): an = png, pw = pdf")
     a = ap.parse_args()
     RES.mkdir(parents=True, exist_ok=True)
