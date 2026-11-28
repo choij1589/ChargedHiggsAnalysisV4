@@ -3,6 +3,21 @@
 Decisions and findings for the Trigger section of AN-26-267. Newest entry first.
 
 
+## 2026-11-28 night (AN: trilepton thresholds, e e mu trigger of the ttZ CR, an-writer)
+
+- **Written** (`docs/AN-26-267/Sections/Trigger.tex`):
+  - `ssec:TriggerSel`: the XXX of the trilepton offline pT thresholds is replaced (TODO closed). e mu mu: (leading muon > 25 and e > 15) or e > 25 GeV, all muons > 10 GeV; mu mu mu: 20 / 10 / 10 GeV; e e mu (ttZ CR): mu > 25 GeV, or (e1 > 25 or e2 > 25) and mu > 10 GeV, both electrons > 15 GeV. The cuts apply to the corrected lepton pT, not to pT_corr. New sentence: the EMu paths and the MuonEG PD also select the e e mu events of the ttZ CR.
+  - `ssec:TriggerSF`: new paragraph on the e e mu SF. It uses the same per-event enumeration over the muon and both electrons: Mu23 with Ele12 of either electron, or Mu8 with Ele23 of either electron. No new measurement is needed.
+  - Uncertainty paragraph: the sentence "evaluated with the trilepton selection" is replaced by the SR signal yield changes: EMuTrigSF +0.5 / -1.7% (e mu mu), DblMuTrigSF +0.2 / -0.2% (mu mu mu), with a reference to `ssec:ExpSyst`.
+  - Closure: the sentence now says that the trilepton closure is not yet made. The TODO is reworded: TriLepton has no closure histograms, and the e e mu channel is added to the list.
+- **Sources:** SKNano local clone `~/Sync/workspace/SKNanoAnalyzer_Run3`, commit 6b1a017 (`HcToWABase.h:90-94` plateaus; `HcToWABase.cc:372-420` TrigEff, `:641-649` paths, `:663-688` BuildLeptonSel; `TriLepton.cc:73-85` PD per channel, `:532-544` triggers and plateaus, `:752-756` trigger SF set). The e mu mu / mu mu mu thresholds are identical at c657425 (`TriLepton.cc:510,514`), the code of the final TriLepton production. SR trigger variations: `LOG_SystUnc.md` 2026-11-28 (template integrals, scratch `syst_sizes.py`); the values also appear in the `SystUnc.tex` src line.
+- **Mismatches:** none between the code and AN-25-154. The thresholds match AN-25-154 and the BkgEst table `tab:TriLepRegions`. That table writes the e e mu trigger-safe cut as "PT(mu) > 25 GeV, or PT > 25 GeV for the leading electron". This is equivalent to the code, since the electrons are pT-ordered and the muon > 10 GeV cut always applies.
+- **Open:**
+  - later phase (PLAN 2.4): MC closure of the trigger efficiencies with the trilepton selections (signal, WZ, ttZ; e e mu included). It needs closure histograms in TriLepton.
+  - later phase (PLAN 2.4): the T1 comparison with the pT-picked formula of the previous analysis.
+  - user decision (PLAN 2.4): C_data = C_MC; whether to study the pT and |eta| structure of the dimuon closure.
+  - later phase (PLAN 4): generator-level pT distributions of the signal.
+
 ## 2026-11-27 (AN: Section 4 and its appendix finalized)
 
 - **Written** (an-writer) `AN-26-267/Sections/Trigger.tex`, `Appendix/Trigger.tex`:

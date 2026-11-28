@@ -3,6 +3,14 @@
 Decisions and findings for the Results section of AN-26-267 (expected limits, Combine diagnostics). Newest entry first.
 
 
+
+## 2026-11-28 late night (consistency pass, an-writer)
+
+- **tZq SR1E2Mu MA60 pileup-down TODO closed:** from the v2 `shapes.root` (all `shape` / `shape?` entries at MA30/60/90/110), 6 bins of the 1054 distributions have a shape-only change above x2, all tZq or conversion. The x30 bin (59.05-59.51 GeV) has a nominal 0.00031 +- 0.00031 events (one weighted event), down 0.0093, bin background 4.36. Largest absolute change: conversion `CMS_res_e_13p6TeV` down at MA60 SR1E2Mu, 0.078 -> 0.263 of 3.12 (5.9%); the other four <= 0.009 events. Text added in `ssec:Impacts`; smoothing / lnN fallback kept as a later-phase TODO.
+- **MC-stat count:** Result said 28-39 parameters, SystUnc 28-47. Both right: MA30 has 47 prop_bin parameters (impacts JSON); `collectFitDiag.py` counts only those with a prefit error > 0 (39). Result sentence now says so.
+- `comparison.txt` and `compare_B2G25013.png` were regenerated 21:11 on v2 (src said 14:02); values unchanged, AN copy md5 equal; table re-checked against comparison.txt. `tab:ExpLimits` / lumi 1.6% / v2 statements consistent with SystUnc and the entries below.
+- **Open (unchanged):** CMS-DP-2026-003 bib entry (no title locally), ttbar xsec reference and its uncertainty (user), blinded-GoF measurement region (user; ttZ CR proposed), F-test confirmation, HybridNew, uncertainty breakdown, LEE, ParticleNet.
+
 ## 2026-11-28 night (impacts and Asimov GoF on v2)
 
 - Impacts (`runImpacts.sh`) and the saturated Asimov GoF (500 toys) rerun locally on the v2 datacards (lumi 1.016) at MA30/60/90/110 (~3 min per point; SRS results/json/{impacts_asimov,gof}). Leading impacts change by <= 1.1% vs v1 and the ranking is unchanged (MA30: tt cross section 0.0437 first, nonprompt_mu 0.0407; MA60/90/110: nonprompt_mu 0.072 / 0.182 / 0.059 first); GoF statistic 0, p = 1 (Asimov, technical). Impact plots regenerated (`SignalRegion/plots/AN/2024/impacts/`). The AN statement "impacts from the v1 datacards" is now outdated.

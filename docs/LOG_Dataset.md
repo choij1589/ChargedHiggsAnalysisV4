@@ -2,6 +2,22 @@
 
 Decisions and findings for the Dataset section of AN-26-267: samples, cross sections, normalization, luminosity, data periods. Newest entry first.
 
+## 2026-11-28 night (AN: MuonEG for the ttZ CR, nonprompt-rate paths, prescales, an-writer)
+
+- **Written** (`docs/AN-26-267/Sections/Dataset.tex`):
+  - `ssec:Datasets`: the MuonEG PD also provides the e e mu events of the ttZ CR. Source: `TriLepton.cc:73-85`, commit 6b1a017.
+  - `tab:TriggerList`: the role of the two EMu paths is now "e mu mu; e e mu (ttZ CR)".
+  - Nonprompt-rate paths confirmed by the fake-rate production of 2026-11-27. `KNU/hcto_prod/submit_measfr.sh:18,20`: MeasMuFR runs on the Muon0/1 skims and MeasElFR on the EGamma0/1 skims. `MeasFakeRate.cc:66-71` holds the same five paths as the table. TODO closed.
+  - Prescales: a new sentence says that no prescale values are used. The nonprompt-rate MC is normalized per path to the data (`sssec:BkgEst_FkMeas`; PLAN_BkgEst "Prescales"), and the ID and trigger efficiencies are ratios within one tag or reference path. The TODO is narrowed to what is not in our inputs: that the analysis paths and HLT_Ele30_WPTight_Gsf (the Z->ee check region, MC normalized to the full luminosity) were unprescaled during all of 2024.
+  - Conversion paragraph: the later-phase TODO on the conversion-lepton definition is replaced by a reference to `ssec:ZGCR`. That section documents the GenLeptonType port and the conversion filter (C1, C2, decided 2026-11-27).
+- **Mismatches:** none found.
+- **Open (unchanged unless noted):**
+  - not obtainable (PLAN 2.4): prescale tables or `brilcalc --hltpath` for the analysis paths and Ele30 (narrowed from the earlier "later phase" TODO);
+  - user decision (PLAN 0.3): the brilcalc check of the processed lumi sections, DY MLL-10-50 per flavour, the s-channel cross sections, gg->ZZ / gg->ZH, and the signal global tag;
+  - not obtainable (PLAN 0.3): input datasets of 21 data tasks;
+  - later phase (PLAN 2.2): the nPV shift;
+  - user decision (PLAN 4.1): comparison with the central 2022-23 signal.
+
 ## 2026-11-27 (AN: WZ normalization and DYGto2LG use updated, an-writer)
 
 - `docs/AN-26-267/Sections/Dataset.tex`: the WZ paragraph (old l.290) no longer says WZ is corrected by N_jet SFs. It now states POWHEG WZ with the MATRIX NNLO normalization, no jet-multiplicity correction, a 10% normalization uncertainty shared by both channels, and a reference to `ssec:WZCR` (LOG_BkgEst 2026-11-27, decided by the user). The DYGto2LG user-decision TODO (old l.170) is replaced by C1 (c): DY 2J + TTG nominal, DYGto2LG as a cross-check deferred to the next iteration (src line, plus a visible sentence in the conversion-modelling paragraph referring to `ssec:ZGCR`). Dataset.tex builds alone (rc 0, only cross-file references undefined).

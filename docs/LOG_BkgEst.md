@@ -3,6 +3,22 @@
 Decisions and findings for the Background estimation section of AN-26-267. Newest entry first.
 
 
+
+## 2026-11-28 late night (AN BkgEst: CR numbers from the final TriLepton production, an-writer)
+
+- **Finding:** all CR / SR-composition / ConvSF numbers in `Sections/BkgEst.tex` were from the first (16:26) and V2 (22:16, 2026-11-27) productions, both with the approximate framework b-tag map. `TriLepton/results/2024/{convsf,cr_summary}.*` are also from V2.
+- **Recomputed** with `TriLepton/python/measConvSF.py --no-plots --tag Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_HcToWABTagEff` (final production, 87 files, local copy), run 23:40 on a scratch copy with `RES` redirected, so `TriLepton/results/2024/` and the installed `convsf_HcToWA.json` were **not** overwritten. Data and nonprompt yields identical; total predictions +0.14 to +0.35%.
+  - ConvSF (final production): e mu mu **0.758 +- 0.078** (stat 0.028, nonprompt 0.073, theory 0.003), mu mu mu **0.946 +- 0.126** (0.080 / 0.090 / 0.035); relative 10.3 / 13.3% (lnN 1.1033 / 1.1328, unchanged). Applied (installed, first production): 0.759 / 0.947. DYG cross-check 0.566 / 0.435 (conv x1.34 / x2.17).
+  - Z+fake CR data/pred 0.987 / 0.997 (FxFx 0.913 / 0.921); WZ CR 0.915 / 0.920 (FxFx 0.879 / 0.882); WZ N_jet ratio at >= 2 jets 0.923 +- 0.050 +- 0.080 / 0.933 +- 0.041 +- 0.084; 12% WZ value still covers |1 - r| (+) sigma = 0.122 / 0.115.
+  - SR composition: totals 1162.1 / 1399.7 with the conversion at the applied SF (51.36 / 17.77), same as `EventSel.tex` `tab:SRYields` (EventSel agent); fractions unchanged; prompt 490 / 602.
+  - Per-flavour nonprompt lanes now exist (final production): SR e mu mu el +12.5 / -10.4%, mu +10.3 / -9.1%; mu mu mu mu +18.2 / -16.4% (both-flavour +22 / -20%, +18 / -16% unchanged). Closes the per-flavour part of the TODO in `sssec:SystUnc_Fk`.
+- **AN edited** (`Sections/BkgEst.tex`): `tab:BkgSRComposition`, prompt composition, `sssec:SystUnc_Fk` per-flavour sentence, Z+fake paragraph, `tab:CRYields` (conversion column at the applied SF), ConvSF equation / `tab:CvSF` (final production) plus a sentence on the applied 0.759 / 0.947, DYG numbers, WZ CR paragraph and `tab:WZNjets`; new sentence that the CR figures are from the earlier production (predictions differ <= 0.4%) and a TODO to regenerate them. ttZ CR: definition re-checked against SKNano 6b1a017 (`TriLepton.cc` SelectLane is2E1Mu, PassEEMuPlateau, m(ee) 60-120 on pT_corr, inReg[kTTZ], Central lane only, data not blinded): agrees with the AN, including muon pT > 10 GeV (trigger-safe mu > 25 GeV unless an electron > 25 GeV; both electrons > 15 GeV); added that only the nominal selection is filled (no systematic lanes) and that the conversion filter applies. `Appendix/BkgEst.tex` not changed (figures only; line 8 TODO kept: no m(ll)/nPV plot script exists in `MeasFakeRate/python/`).
+- **Open:**
+  - orchestrator / user, PLAN 3.4: regenerate `TriLepton/results/2024/` from the final production (would change the installed ConvSF to 0.758 / 0.946, a 0.1-0.2% change; templates use 0.759 / 0.947) - whether to reinstall is a user decision.
+  - PLAN 3: regenerate the CR figures from the final production (TODO in the section).
+  - other section: `Sections/Conclusion.tex:17` still quotes 1160 / 1397 (V2).
+  - kept: ttZ CR yields/plots (next production), ttZ CR uncertainties and the ConvSF for e e mu (user decision), ttZ CR as blinded-GoF region (user decision), later-phase TODOs.
+
 ## 2026-11-28 (ttZ CR as the final validation region, user; AN by an-writer)
 
 - **Decided (user, 2026-11-28):** "We forgot tt+Z control region - it should be noted also in Background estimation section as a final validation region"; "ttZ region do not have to be blinded". Supersedes the 2026-11-27 entry below that stated the ttZ CR of the previous AN as not part of the study.

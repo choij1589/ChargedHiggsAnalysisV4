@@ -4,6 +4,17 @@ Decisions and findings for the ObjectID section of AN-26-267: lepton, jet, b-jet
 
 
 
+## 2026-11-28 night (AN: trilepton lepton thresholds, b-tag follow-ups applied, an-writer)
+
+- **Written:**
+  - `Sections/ObjectID.tex` `ssec:ElectronID`: the TODO "lepton pT thresholds come with the TriLepton port" is closed. The thresholds are the same in DiLepton and TriLepton, since both use `HcToWABase::BuildLeptonSel` (`HcToWABase.cc:663-688`, since cdc519f; identical at c657425). New sentence: in the trilepton selection, an event with a loose electron of 10-15 GeV is rejected, and the selected electrons have pT > 15 GeV (`TriLepton.cc:505-513`). An extra src line for the muon threshold.
+  - `Appendix/ObjectID.tex` `appendix:BTaggingEfficiency`: the user decisions of 2026-11-28 (entry below) are applied. The text now says that no additional uncertainty is assigned for the c-jet sample dependence. The two PLAN 2.5 TODOs (c-jet uncertainty, SR yield / N_b comparison) are replaced by a src line.
+  - The two plot-style TODOs are reworded as figure-copy TODOs. `BTagEff/plots/AN/2024/eff_*` were redrawn with plotter.py at 13:28, but the copies in `docs/AN-26-267/Figures/BTagEff/2024/` are still the earlier plain ROOT plots (md5 differ, 2026-11-28). The figures could not be copied here because this task was limited to the .tex files.
+- **Finding:** the new TriLepton cross-check plots carry the label "3l preselection, all MC". The cross-check sums 33 samples, with each process once (not the alternative WZ and not DYGto2LG), so "all MC" is inaccurate. This is a plot-label item for `makeBTagEff.py`.
+- **Open:**
+  - main session: copy the six plotter.py b-tag plots into `Figures/BTagEff/2024/`.
+  - All other open items of the 2026-11-27 entry are unchanged: the SF map review, the final ID-SF check, the electron SF above 300 GeV, the EMU normalization, top pT, the pileup recommendation and nPV, the muon eta dips, the 2024 online effective areas, the cvmfs pinning, PUPPI and jet ID (PLAN 2.6), the MET Type-I, and the UParT WP study.
+
 ## 2026-11-28 (user decisions on the b-tag map follow-ups)
 
 - **No extra b-tag efficiency uncertainty** for the sample dependence of the c efficiency (TriLepton / TTLL median 0.77) (user).

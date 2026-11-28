@@ -3,6 +3,14 @@
 Decisions and findings for the Systematic uncertainties section of AN-26-267: the nuisance parameters of the datacards, their sources, sizes, correlation naming and impacts. Newest entry first.
 
 
+
+## 2026-11-28 late night (consistency pass, an-writer)
+
+- Checked `Sections/SystUnc.tex` against `SignalRegionStudy/configs/systematics.2024.json`: all names, types, groups and lnN values agree (lumi 1.016; conversion 1.103 / 1.133; WZ 1.12; ZZ 1.042; ttW 1.12; ttZ 1.075; ttH 1.10; tZq 1.035; others 1.5; ttbar xsec 1.044; e-trigger SR1E2Mu only, m-trigger SR3Mu only, e ID / reco SR1E2Mu only).
+- The yield-change table cites the v1 templates: v1 and v2 `shapes{,_original}.root` are identical (4787 histograms at MA15/30/60/90/125, both channels); src line updated. The conversion lnN sizes are unchanged by the re-measurement on the final TriLepton production (1.1033 / 1.1328; `LOG_BkgEst.md`); src line updated.
+- Per-flavour nonprompt effect in the full SR (final production) is consistent with the template-window ranges of `ssec:NonpromptSyst`.
+- No text change otherwise. Open as before: CMS-DP-2026-003 bib entry (no title in any local copy: `docs/CMS/LUM_LumiRecommendationsRun3.md:59` gives only the number and CDS record), ttbar xsec reference (user decision), Hessian PDF prescription (user decision), pileup recommendation (user decision).
+
 ## 2026-11-28 night (AN SystUnc updated, an-writer)
 - **Follow-up (v2 impacts, an-writer):** `ssec:SystImpacts` re-read from the v2 impacts (21:35): luminosity impact 0.018-0.019 away from the Z (v1: 0.022-0.024), 0.051 at MA90; nonprompt_mu 0.0407 (MA30), 0.059 (MA110); nonprompt_el 0.10 at MA90; b/c tagging 0.084 at MA90; PDF / alpha_s <= 9e-5. The v1 sentence and the rerun TODO are removed; the four `*_noMCStat.png` (21:36) are recopied to `Figures/SystUnc/2024/`. The Open item "impacts on v2" is closed. SystUnc builds (rc 0).
 
