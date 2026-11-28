@@ -4,7 +4,7 @@ replication).
 
 Band content from the existing 2024 SR RNTuples (only mass1 / mass2 are read): SR_<CH>_Central of the MC
 samples of the training classes (all tight, N_b >= 1) and SR_<CH>_Nonprompt of the data as the proxy of the
-loose-not-tight nonprompt events. Per band and channel: the band mass range (union of the band's template
+loose-not-tight nonprompt events. Per band and channel: the band mass range (continuous: hull of the band's template
 windows with their pairing, configs/windows.json + configs/bands.json; python/bands.py) as merged intervals
 with the gaps inside it, the fraction of background events entering the band, the fraction in two bands and
 in none; the signal share of each band (SR signal entries of its points / all).

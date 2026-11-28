@@ -5,13 +5,14 @@ onZ [80, 100), aboveZ [100, 155] (lo <= mA < hi, the last band also includes hi)
 (x 5 folds), parametric in mA; it is trained on the signal points of the band and scores every grid mA of
 the band.
 
-Band mass range of channel ch: the union of the template windows [x0 - 10 sigma_eff, x0 + 10 sigma_eff] of
-the band's signal points, each window with its template pairing (1E2MU mass1; 3MU low / high OS pair,
-configs/windows.json). A background event enters the band's training set (once) iff its A-candidate mass,
-with the pairing of that window, lies in at least one of these windows. The ranges of neighbouring bands
-overlap (e.g. the 75 GeV and 80 GeV windows), so a background event can enter two bands' training sets,
-once each (allowed by the user decision). The union is not contiguous at low mA, where the windows are
-narrower than the 5 GeV point spacing (intervals() lists the pieces).
+Band mass range of channel ch (user decision 2026-11-28: continuous): per template pairing (1E2MU mass1;
+3MU low / high OS pair, configs/windows.json), the hull [min(x0 - 10 sigma_eff), max(x0 + 10 sigma_eff)]
+of the windows of the band's signal points with that pairing. A background event enters the band's
+training set (once) iff its A-candidate mass with one of these pairings lies in that pairing's hull. The
+hull closes the low-mA gaps between the windows (narrower than the 5 GeV point spacing), so every grid mA
+of the band is trained on its mass region. The ranges of neighbouring bands overlap (e.g. the 75 GeV and
+80 GeV windows), so a background event can enter two bands' training sets, once each (allowed by the user
+decision).
 
 Background mA (parametric training with a random mA): for every (event, band) a uniform number
 u = splitmix64 hash of (crc32(sample), channel, entry index in its Train_ RNTuple, event number, band index)
@@ -79,27 +80,26 @@ class Bands:
         """Indices of the points of Windows `win` in band b."""
         return np.nonzero(self.band_of(win.mA) == b)[0]
 
+    def hulls(self, win, b, ch):
+        """{pairing: (lo, hi)}: the continuous band mass range per template pairing."""
+        c = win.ch[ch]
+        out = {}
+        for i in self.points(win, b):
+            p = c["pairing"][i]
+            lo, hi = float(c["lo"][i]), float(c["hi"][i])
+            if p in out:
+                out[p] = (min(out[p][0], lo), max(out[p][1], hi))
+            else:
+                out[p] = (lo, hi)
+        return out
+
     def in_band(self, win, b, ch, mass1, mass2):
         m = np.zeros(len(mass1), bool)
-        for i in self.points(win, b):
-            m |= win.in_window(ch, i, mass1, mass2)
+        for p, (lo, hi) in self.hulls(win, b, ch).items():
+            a = win.a_mass(mass1, mass2, p)
+            m |= (a >= lo) & (a <= hi)
         return m
 
     def intervals(self, win, b, ch):
-        """The band's mass range of channel ch as merged [lo, hi] intervals, with the pairing of each piece
-        (3MU: the low-pair windows (mA < 60) and the high-pair windows are listed separately)."""
-        out = {}
-        for i in self.points(win, b):
-            c = win.ch[ch]
-            out.setdefault(c["pairing"][i], []).append([float(c["lo"][i]), float(c["hi"][i])])
-        merged = {}
-        for p, iv in out.items():
-            iv.sort()
-            mm = [iv[0]]
-            for a, z in iv[1:]:
-                if a <= mm[-1][1]:
-                    mm[-1][1] = max(mm[-1][1], z)
-                else:
-                    mm.append([a, z])
-            merged[p] = mm
-        return merged
+        """The band's mass range of channel ch per pairing, as [[lo, hi]] (one continuous piece each)."""
+        return {p: [[lo, hi]] for p, (lo, hi) in self.hulls(win, b, ch).items()}

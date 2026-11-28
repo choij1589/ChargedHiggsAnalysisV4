@@ -215,8 +215,11 @@ Research summary 2026-11-28 (paths under `docs/previous_analysis/`):
   - **Band mass ranges** (union of the 23 MC windows): belowZ 1E2MU [13.6, 83.5] with gaps 16.4-18.15 and 21.8-22.6
     (3MU low pair alike); onZ [70.3, 106.6]; aboveZ [87.6, 141.5]; no gaps between bands, overlaps 70-84 and 88-107
     (3MU may also be in belowZ and aboveZ through its two pairs). Real SR: in two bands 39-57%, in no band 9-26%.
-  - **Open (user):** close the low-mA gaps (band range = hull of its windows, or the union of the 376 grid windows);
-    clipping of Delta_k (unclipped: up to ~(83 - 15) / 0.14 in belowZ since the background mA is drawn across the band).
+  - **Decided (user, 2026-11-28 night):** (1) **continuous band mass ranges**: per pairing, the hull of the band's windows
+    (belowZ 1E2MU [13.6, 83.5], 3MU low pair [13.55, 61.2] / high pair [53.2, 83.8]; the low-mA gaps are closed);
+    implemented (`python/bands.py` `hulls()`), bench rerun, all checks pass. Remaining "in no band" events (real SR:
+    prompt 9% / 26%, data LNT 8% / 14%, 1E2MU / 3MU) lie outside every template window (e.g. 3MU events whose
+    pairs are both out of range). (2) **No clipping of Delta_k** in the first try.
 
 ## Steps (after the decisions)
 

@@ -11,7 +11,7 @@ interpolated grid points (python/score.py), and checks:
      the band's windows); RNTuple and TTree inputs; fold = event % 5; nonprompt weights > 0.
   C2 nodes (onZ band): E, px, py, pz recomputed from the tree fields, the flags, the pair masses from the
      nodes = mass1 / mass2; first-layer edges = brute-force Delta R 4-NN.
-  C3 band membership: every background entry lies in the union of its band's windows, every selected
+  C3 band membership: every background entry lies in its band's continuous mass range (per pairing, the hull of the band's windows), every selected
      background event in that union is present once per band; the events in two bands are exactly the
      band-a entries inside band b's union (per channel; 3MU can be in belowZ and aboveZ through its two
      pairings, 1E2MU not when the ranges are disjoint); every signal
@@ -107,10 +107,7 @@ def c1_inputs(trees, D, ccfg):
                             w = a["weight_genpu"].astype(np.float64) * a["weight_fake"]
                             m = ~a["allTight"].astype(bool) & (a["nBJets"] >= 1) & (w > 0)
                         if cls["samples"] != "signal":
-                            inb = np.zeros(len(m), bool)
-                            for i in range(win.n):
-                                inb |= win.in_window(ch, i, a["mass1"], a["mass2"])
-                            m &= inb
+                            m &= hull_mask(win, ch, a["mass1"], a["mass2"])
                         ref_n += int(m.sum()); ref_w += float(w[m].sum())
             sel = data["ev_sample"] == si
             n, sw = int(sel.sum()), float(data["ev_weight"][sel].sum())
@@ -182,6 +179,18 @@ def c2_nodes(trees, data, meta):
           max_rel_diff_p4=maxdiff, max_rel_diff_pair_mass=mdiff)
 
 
+def hull_mask(win, ch, m1, m2):
+    """Independent band membership (user decision: continuous range): per pairing, the hull of the windows."""
+    c = win.ch[ch]
+    m = np.zeros(len(m1), bool)
+    for p in set(c["pairing"][i] for i in range(win.n)):
+        idx = [i for i in range(win.n) if c["pairing"][i] == p]
+        lo, hi = min(float(c["lo"][i]) for i in idx), max(float(c["hi"][i]) for i in idx)
+        a = Windows.a_mass(m1, m2, p)
+        m |= (a >= lo) & (a <= hi)
+    return m
+
+
 def c3_bands(D, D2, meta_all):
     chn = {0: "1E2MU", 1: "3MU"}
     ok, info, keysets = True, {}, {}
@@ -191,8 +200,7 @@ def c3_bands(D, D2, meta_all):
         inb = np.zeros(len(bkg), bool)
         for c, ch in chn.items():
             sc = data["ev_channel"] == c
-            for i in range(win.n):
-                inb[sc] |= win.in_window(ch, i, data["ev_mass1"][sc], data["ev_mass2"][sc])
+            inb[sc] = hull_mask(win, ch, data["ev_mass1"][sc], data["ev_mass2"][sc])
         in_union = bool(inb[bkg].all())
         keys = data["ev_sample"].astype(np.int64) * 10 ** 12 + data["ev_channel"].astype(np.int64) * 10 ** 11 \
             + data["ev_entry"]
@@ -212,8 +220,7 @@ def c3_bands(D, D2, meta_all):
         m = np.zeros(len(sel), bool)
         for c, ch in chn.items():
             sc = sel & (data["ev_channel"] == c)
-            for i in range(wb.n):
-                m[sc] |= wb.in_window(ch, i, data["ev_mass1"][sc], data["ev_mass2"][sc])
+            m[sc] = hull_mask(wb, ch, data["ev_mass1"][sc], data["ev_mass2"][sc])
         return m
     two, two_ok = {}, True
     for a, b in (("belowZ", "onZ"), ("onZ", "aboveZ"), ("belowZ", "aboveZ")):

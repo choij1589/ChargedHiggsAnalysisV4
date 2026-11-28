@@ -37,44 +37,44 @@
       0
      ],
      "TTLL_powheg": [
-      519,
-      519
+      1085,
+      1085
      ],
      "TTLJ_powheg": [
-      176,
-      176
+      371,
+      371
      ],
      "DYto2E_2J_MLL10to50": [
-      46,
-      46
+      109,
+      109
      ],
      "DYto2Mu_2J_MLL50toInf": [
-      93,
-      93
+      221,
+      221
      ],
      "WZto3LNu": [
-      327,
-      327
+      688,
+      688
      ],
      "ZZto4L": [
-      159,
-      159
+      380,
+      380
      ],
      "ttZtoLL_MLL50toInf": [
-      313,
-      313
+      610,
+      610
      ],
      "ttWtoLNu": [
-      277,
-      277
+      582,
+      582
      ],
      "ttHtoNonbb_M125": [
-      162,
-      162
+      364,
+      364
      ],
      "tZq": [
-      98,
-      98
+      217,
+      217
      ]
     },
     "onZ": {
@@ -241,8 +241,8 @@
     "one_entry_per_event": true,
     "signal_generated_mA": true,
     "drawn_mA_at_band_points": true,
-    "entries": 7092,
-    "bkg": 2170
+    "entries": 9549,
+    "bkg": 4627
    },
    "onZ": {
     "bkg_in_union": true,
@@ -263,7 +263,7 @@
    "bkg_events_in_two_bands": {
     "belowZ&onZ": {
      "1E2MU": 0,
-     "3MU": 375
+     "3MU": 910
     },
     "onZ&aboveZ": {
      "1E2MU": 485,
@@ -271,7 +271,7 @@
     },
     "belowZ&aboveZ": {
      "1E2MU": 0,
-     "3MU": 334
+     "3MU": 769
     }
    },
    "two_band_sets_equal_independent_union": true,
@@ -286,7 +286,7 @@
    "delta2_zero_for_1e2mu": true,
    "fractions": {
     "belowZ_1E2MU": {
-     "n": 772,
+     "n": 1717,
      "prob": [
       0.256,
       0.251,
@@ -294,14 +294,14 @@
       0.246
      ],
      "frac": [
-      0.268,
-      0.282,
-      0.233,
-      0.216
+      0.26,
+      0.255,
+      0.254,
+      0.232
      ]
     },
     "belowZ_3MU": {
-     "n": 1398,
+     "n": 2910,
      "prob": [
       0.247,
       0.252,
@@ -309,10 +309,10 @@
       0.251
      ],
      "frac": [
-      0.25,
-      0.24,
+      0.248,
       0.253,
-      0.258
+      0.237,
+      0.262
      ]
     },
     "onZ_1E2MU": {
@@ -364,34 +364,34 @@
   "C4_weights": {
    "pass": true,
    "belowZ_net0_train": {
-    "target": 1069.0,
+    "target": 1440.5,
     "class_totals": [
-     1069.0,
-     1069.0000000000007,
-     1069.0,
-     1069.0
+     1440.5,
+     1440.4999999999986,
+     1440.5,
+     1440.5
     ],
-    "n": 4276
+    "n": 5762
    },
    "belowZ_net0_es": {
-    "target": 353.5,
+    "target": 480.0,
     "class_totals": [
-     353.5,
-     353.5,
-     353.49999999999994,
-     353.5
+     480.0,
+     479.99999999999994,
+     480.0,
+     480.0
     ],
-    "n": 1414
+    "n": 1920
    },
    "belowZ_net0_test": {
-    "target": 350.5,
+    "target": 466.75,
     "class_totals": [
-     350.5,
-     350.49999999999994,
-     350.5,
-     350.5
+     466.75,
+     466.74999999999983,
+     466.74999999999994,
+     466.75000000000006
     ],
-    "n": 1402
+    "n": 1867
    },
    "onZ_net0_train": {
     "target": 746.75,
@@ -469,15 +469,15 @@
   },
   "C6_compile": {
    "pass": true,
-   "max_abs_logit_diff_eager_vs_compiled": 2.2202730178833008e-06,
+   "max_abs_logit_diff_eager_vs_compiled": 2.86102294921875e-06,
    "graph_breaks_compiled": {
-    "Skip calling `torch.compiler.disable()`d function\n  Explanation: Skip calling function `<function dropout_given_edges at 0x7fb08b46c930>` since it was wrapped with `torch.compiler.disable` (reason: None)\n  Hint: Remove the `torch.compiler.disable` call\n\n  Developer debug context: <function dropout_given_edges at 0x7fb08b46c930>\n\n For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0098.html": 4,
-    "Skip calling `torch.compiler.disable()`d function\n  Explanation: Skip calling function `<function knn_dropout_edges at 0x7fb08bf01a60>` since it was wrapped with `torch.compiler.disable` (reason: None)\n  Hint: Remove the `torch.compiler.disable` call\n\n  Developer debug context: <function knn_dropout_edges at 0x7fb08bf01a60>\n\n For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0098.html": 6
+    "Skip calling `torch.compiler.disable()`d function\n  Explanation: Skip calling function `<function dropout_given_edges at 0x7f018516ca90>` since it was wrapped with `torch.compiler.disable` (reason: None)\n  Hint: Remove the `torch.compiler.disable` call\n\n  Developer debug context: <function dropout_given_edges at 0x7f018516ca90>\n\n For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0098.html": 4,
+    "Skip calling `torch.compiler.disable()`d function\n  Explanation: Skip calling function `<function knn_dropout_edges at 0x7f0185bfdbc0>` since it was wrapped with `torch.compiler.disable` (reason: None)\n  Hint: Remove the `torch.compiler.disable` call\n\n  Developer debug context: <function knn_dropout_edges at 0x7f0185bfdbc0>\n\n For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0098.html": 6
    }
   },
   "C7a_scores_vs_training_heldout": {
    "pass": true,
-   "max_abs_diff": 2.980232238769531e-07,
+   "max_abs_diff": 5.662441253662109e-07,
    "window_entries_compared": 17591,
    "all_from_test_split": true,
    "rows_aligned_with_input_entries": true,
@@ -513,9 +513,9 @@
    "rows_and_order": true,
    "score_mA_equals_windows": true,
    "own_band_fold_network_matches": true,
-   "max_abs_diff_own": 1.7881393432617188e-07,
-   "min_abs_diff_other_14_networks": 0.0018132328987121582,
-   "median_abs_diff_other": 0.03891459107398987,
+   "max_abs_diff_own": 3.5762786865234375e-07,
+   "min_abs_diff_other_14_networks": 0.011528372764587402,
+   "median_abs_diff_other": 0.048275530338287354,
    "n_other_within_2em6": 0,
    "events_rescored": 1812,
    "grid_routing": {
@@ -549,9 +549,9 @@
    "rows_and_order": true,
    "score_mA_equals_windows": true,
    "own_band_fold_network_matches": true,
-   "max_abs_diff_own": 1.1920928955078125e-07,
-   "min_abs_diff_other_14_networks": 0.008888110518455505,
-   "median_abs_diff_other": 0.037911415100097656,
+   "max_abs_diff_own": 2.384185791015625e-07,
+   "min_abs_diff_other_14_networks": 0.012900888919830322,
+   "median_abs_diff_other": 0.0424179881811142,
    "n_other_within_2em6": 0,
    "events_rescored": 225,
    "grid_routing": {
@@ -566,11 +566,11 @@
   }
  },
  "times_s": {
-  "make_trees": 1.912916898727417,
-  "build": 1.2922396659851074,
-  "train_15nets": 24.627374410629272,
-  "score_mc_grid": 13.030509233474731,
-  "score_interp_grid": 4.426974296569824
+  "make_trees": 1.1382999420166016,
+  "build": 0.756195068359375,
+  "train_15nets": 25.11852478981018,
+  "score_mc_grid": 12.706355094909668,
+  "score_interp_grid": 4.247636795043945
  },
  "dataset": {
   "bands": {
@@ -583,23 +583,15 @@
     ],
     "entries": {
      "signal": 4922,
-     "nonprompt": 834,
-     "diboson": 486,
-     "ttX": 850
+     "nonprompt": 1786,
+     "diboson": 1068,
+     "ttX": 1773
     },
     "mass_range": {
      "1E2MU": {
       "mass1": [
        [
         13.597210352503978,
-        16.398300216249535
-       ],
-       [
-        27.165604462835823,
-        32.84441454037926
-       ],
-       [
-        49.02341236320917,
         72.28837334279163
        ]
       ]
@@ -608,14 +600,6 @@
       "low": [
        [
         13.54570097793699,
-        16.455078453857144
-       ],
-       [
-        26.986248968063002,
-        32.984910441939
-       ],
-       [
-        48.755546372003764,
         61.1984747914633
        ]
       ],
@@ -689,31 +673,31 @@
     }
    }
   },
-  "input_dir": "/tmp/claude-1000/-home-choij-Sync-workspace-ChargedHiggsAnalysisV4/66fa0647-7a62-4520-94e8-a34ad7f30aa1/scratchpad/bench/trees",
+  "input_dir": "/tmp/claude-1000/-home-choij-Sync-workspace-ChargedHiggsAnalysisV4/66fa0647-7a62-4520-94e8-a34ad7f30aa1/scratchpad/bench_hull/trees",
   "background_band_membership": {
    "events": 8148,
-   "in_two_bands": 1526,
-   "in_no_band": 2794
+   "in_two_bands": 2022,
+   "in_no_band": 1070
   }
  },
  "timing": {
   "batch_size": 512,
   "steps": 200,
   "eager": {
-   "t_first_step_s": 0.3177011013031006,
-   "t_train_step_ms": 22.07557201385498,
-   "t_eval_step_ms": 10.376300811767578,
+   "t_first_step_s": 0.21002435684204102,
+   "t_train_step_ms": 17.994617223739624,
+   "t_eval_step_ms": 8.543760776519775,
    "max_mem_MB": 394.9814453125,
    "graph_breaks": {}
   },
   "compiled": {
-   "t_first_step_s": 8.155177354812622,
-   "t_train_step_ms": 17.624964714050293,
-   "t_eval_step_ms": 6.8926918506622314,
+   "t_first_step_s": 4.894543409347534,
+   "t_train_step_ms": 14.849162101745605,
+   "t_eval_step_ms": 6.6602277755737305,
    "max_mem_MB": 294.80517578125,
    "graph_breaks": {
-    "Skip calling `torch.compiler.disable()`d function\n  Explanation: Skip calling function `<function dropout_given_edges at 0x7fb08b46c930>` since it was wrapped with `torch.compiler.disable` (reason: None)\n  Hint: Remove the `torch.compiler.disable` call\n\n  Developer debug context: <function dropout_given_edges at 0x7fb08b46c930>\n\n For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0098.html": 4,
-    "Skip calling `torch.compiler.disable()`d function\n  Explanation: Skip calling function `<function knn_dropout_edges at 0x7fb08bf01a60>` since it was wrapped with `torch.compiler.disable` (reason: None)\n  Hint: Remove the `torch.compiler.disable` call\n\n  Developer debug context: <function knn_dropout_edges at 0x7fb08bf01a60>\n\n For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0098.html": 6
+    "Skip calling `torch.compiler.disable()`d function\n  Explanation: Skip calling function `<function dropout_given_edges at 0x7f018516ca90>` since it was wrapped with `torch.compiler.disable` (reason: None)\n  Hint: Remove the `torch.compiler.disable` call\n\n  Developer debug context: <function dropout_given_edges at 0x7f018516ca90>\n\n For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0098.html": 4,
+    "Skip calling `torch.compiler.disable()`d function\n  Explanation: Skip calling function `<function knn_dropout_edges at 0x7f0185bfdbc0>` since it was wrapped with `torch.compiler.disable` (reason: None)\n  Hint: Remove the `torch.compiler.disable` call\n\n  Developer debug context: <function knn_dropout_edges at 0x7f0185bfdbc0>\n\n For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0098.html": 6
    }
   },
   "bench_store_MB": 1.6153564453125,
@@ -723,252 +707,252 @@
  "training": {
   "belowZ_net0": {
    "epochs": 5,
-   "t_epoch_train_s": 1.2334291458129882,
-   "t_epoch_es_s": 0.5906750202178955,
-   "max_mem_MB": 888.02392578125,
+   "t_epoch_train_s": 1.221830129623413,
+   "t_epoch_es_s": 0.5724892616271973,
+   "max_mem_MB": 888.056640625,
    "n_split": [
-    4276,
-    1414,
-    1402
+    5762,
+    1920,
+    1867
    ],
-   "auc_table_test": 0.5039535972160862,
+   "auc_table_test": 0.512761592036858,
    "auc_window_test": {
-    "MHc130_MA15": 0.5626722799014018,
-    "MHc130_MA30": 0.5182021531017464,
-    "MHc130_MA55": 0.4643585595133172,
-    "MHc130_MA65": 0.5576935367494467
+    "MHc130_MA15": 0.48464710437120934,
+    "MHc130_MA30": 0.5362498306507607,
+    "MHc130_MA55": 0.5460332314456294,
+    "MHc130_MA65": 0.5123052211980694
    }
   },
   "belowZ_net1": {
    "epochs": 5,
-   "t_epoch_train_s": 0.11995148658752441,
-   "t_epoch_es_s": 0.02106318473815918,
-   "max_mem_MB": 887.94091796875,
+   "t_epoch_train_s": 0.16768555641174315,
+   "t_epoch_es_s": 0.027565622329711915,
+   "max_mem_MB": 888.16455078125,
    "n_split": [
-    4268,
-    1410,
-    1414
+    5727,
+    1902,
+    1920
    ],
-   "auc_table_test": 0.5568450653130075,
+   "auc_table_test": 0.5097972224414377,
    "auc_window_test": {
-    "MHc130_MA15": 0.4670676323587589,
-    "MHc130_MA30": 0.5931019463752185,
-    "MHc130_MA55": 0.5242110076935473,
-    "MHc130_MA65": 0.5988362561018624
+    "MHc130_MA15": 0.568998589267408,
+    "MHc130_MA30": 0.5126406743504585,
+    "MHc130_MA55": 0.4592758053708814,
+    "MHc130_MA65": 0.4375982923436227
    }
   },
   "belowZ_net2": {
    "epochs": 5,
-   "t_epoch_train_s": 0.12627053260803223,
-   "t_epoch_es_s": 0.02141122817993164,
-   "max_mem_MB": 887.94091796875,
+   "t_epoch_train_s": 0.16595687866210937,
+   "t_epoch_es_s": 0.028004932403564452,
+   "max_mem_MB": 888.16455078125,
    "n_split": [
-    4208,
-    1474,
-    1410
+    5674,
+    1973,
+    1902
    ],
-   "auc_table_test": 0.4706709918094685,
+   "auc_table_test": 0.559464279167712,
    "auc_window_test": {
-    "MHc130_MA15": 0.5585971738937394,
-    "MHc130_MA30": 0.44321644705513824,
-    "MHc130_MA55": 0.5309871762283973,
-    "MHc130_MA65": 0.4674707125454758
+    "MHc130_MA15": 0.5924605248414188,
+    "MHc130_MA30": 0.5543662211357332,
+    "MHc130_MA55": 0.469250262736494,
+    "MHc130_MA65": 0.5291254860019083
    }
   },
   "belowZ_net3": {
    "epochs": 5,
-   "t_epoch_train_s": 0.12439141273498536,
-   "t_epoch_es_s": 0.020713949203491212,
-   "max_mem_MB": 887.9404296875,
+   "t_epoch_train_s": 0.16914329528808594,
+   "t_epoch_es_s": 0.02758612632751465,
+   "max_mem_MB": 888.1640625,
    "n_split": [
-    4226,
-    1392,
-    1474
+    5689,
+    1887,
+    1973
    ],
-   "auc_table_test": 0.5128254899284113,
+   "auc_table_test": 0.49299661602996186,
    "auc_window_test": {
-    "MHc130_MA15": 0.5804185224277186,
-    "MHc130_MA30": 0.44371202801224696,
-    "MHc130_MA55": 0.49454438042986987,
-    "MHc130_MA65": 0.5013130533833543
+    "MHc130_MA15": 0.4564598469507102,
+    "MHc130_MA30": 0.5106677133294117,
+    "MHc130_MA55": 0.575970921538394,
+    "MHc130_MA65": 0.5397531925057615
    }
   },
   "belowZ_net4": {
    "epochs": 5,
-   "t_epoch_train_s": 0.12444348335266113,
-   "t_epoch_es_s": 0.0213315486907959,
-   "max_mem_MB": 887.94091796875,
+   "t_epoch_train_s": 0.16787428855895997,
+   "t_epoch_es_s": 0.02727022171020508,
+   "max_mem_MB": 888.1650390625,
    "n_split": [
-    4298,
-    1402,
-    1392
+    5795,
+    1867,
+    1887
    ],
-   "auc_table_test": 0.503599395115321,
+   "auc_table_test": 0.5458193839104561,
    "auc_window_test": {
-    "MHc130_MA15": 0.639223998306702,
-    "MHc130_MA30": 0.5194231546587122,
-    "MHc130_MA55": 0.4167813226246068,
-    "MHc130_MA65": 0.4703730750754925
+    "MHc130_MA15": 0.5399987051928721,
+    "MHc130_MA30": 0.5401661631762521,
+    "MHc130_MA55": 0.4503000559394835,
+    "MHc130_MA65": 0.5187332289623486
    }
   },
   "onZ_net0": {
    "epochs": 5,
-   "t_epoch_train_s": 0.07531218528747559,
-   "t_epoch_es_s": 0.014705848693847657,
-   "max_mem_MB": 833.65966796875,
+   "t_epoch_train_s": 0.07338948249816894,
+   "t_epoch_es_s": 0.01440424919128418,
+   "max_mem_MB": 834.244140625,
    "n_split": [
     2987,
     1011,
     1000
    ],
-   "auc_table_test": 0.544295105775272,
+   "auc_table_test": 0.5467680481580901,
    "auc_window_test": {
-    "MHc130_MA85": 0.5801323924889548,
-    "MHc130_MA90": 0.5227132094646695
+    "MHc130_MA85": 0.5830921199080032,
+    "MHc130_MA90": 0.527524273714643
    }
   },
   "onZ_net1": {
    "epochs": 5,
-   "t_epoch_train_s": 0.07546844482421874,
-   "t_epoch_es_s": 0.014492225646972657,
-   "max_mem_MB": 833.65966796875,
+   "t_epoch_train_s": 0.07198405265808105,
+   "t_epoch_es_s": 0.014334344863891601,
+   "max_mem_MB": 834.244140625,
    "n_split": [
     3040,
     947,
     1011
    ],
-   "auc_table_test": 0.4985982042745149,
+   "auc_table_test": 0.4989057732262686,
    "auc_window_test": {
-    "MHc130_MA85": 0.4814829844403897,
-    "MHc130_MA90": 0.48514283177849593
+    "MHc130_MA85": 0.4840554291254674,
+    "MHc130_MA90": 0.4845839433400448
    }
   },
   "onZ_net2": {
    "epochs": 5,
-   "t_epoch_train_s": 0.07289252281188965,
-   "t_epoch_es_s": 0.014524173736572266,
-   "max_mem_MB": 833.66015625,
+   "t_epoch_train_s": 0.07601823806762695,
+   "t_epoch_es_s": 0.014641189575195312,
+   "max_mem_MB": 834.24462890625,
    "n_split": [
     3032,
     1019,
     947
    ],
-   "auc_table_test": 0.5255075639565903,
+   "auc_table_test": 0.524206148460754,
    "auc_window_test": {
-    "MHc130_MA85": 0.5267317465889774,
-    "MHc130_MA90": 0.5178817359367216
+    "MHc130_MA85": 0.5264486682448853,
+    "MHc130_MA90": 0.5156251428668625
    }
   },
   "onZ_net3": {
    "epochs": 5,
-   "t_epoch_train_s": 0.07377915382385254,
-   "t_epoch_es_s": 0.014604902267456055,
-   "max_mem_MB": 833.65966796875,
+   "t_epoch_train_s": 0.07430295944213867,
+   "t_epoch_es_s": 0.014697074890136719,
+   "max_mem_MB": 834.244140625,
    "n_split": [
     2958,
     1021,
     1019
    ],
-   "auc_table_test": 0.5688441337857559,
+   "auc_table_test": 0.570638008112603,
    "auc_window_test": {
-    "MHc130_MA85": 0.5475019165897352,
-    "MHc130_MA90": 0.5710098635040716
+    "MHc130_MA85": 0.5493878362022848,
+    "MHc130_MA90": 0.5717707796365937
    }
   },
   "onZ_net4": {
    "epochs": 5,
-   "t_epoch_train_s": 0.07334237098693848,
-   "t_epoch_es_s": 0.01455683708190918,
-   "max_mem_MB": 833.65966796875,
+   "t_epoch_train_s": 0.07544002532958985,
+   "t_epoch_es_s": 0.014717721939086914,
+   "max_mem_MB": 834.244140625,
    "n_split": [
     2977,
     1000,
     1021
    ],
-   "auc_table_test": 0.5639749101993046,
+   "auc_table_test": 0.5591640469795842,
    "auc_window_test": {
-    "MHc130_MA85": 0.5527964052476975,
-    "MHc130_MA90": 0.5645478945504502
+    "MHc130_MA85": 0.5424817463321824,
+    "MHc130_MA90": 0.5622010626808072
    }
   },
   "aboveZ_net0": {
    "epochs": 5,
-   "t_epoch_train_s": 0.07591099739074707,
-   "t_epoch_es_s": 0.01456298828125,
-   "max_mem_MB": 846.4140625,
+   "t_epoch_train_s": 0.07507185935974121,
+   "t_epoch_es_s": 0.014418315887451173,
+   "max_mem_MB": 846.9853515625,
    "n_split": [
     2838,
     981,
     960
    ],
-   "auc_table_test": 0.4714361757505886,
+   "auc_table_test": 0.4704664291796837,
    "auc_window_test": {
-    "MHc130_MA105": 0.49352019800113833,
-    "MHc130_MA120": 0.4652224683652805
+    "MHc130_MA105": 0.49076233896383437,
+    "MHc130_MA120": 0.4645243876902421
    }
   },
   "aboveZ_net1": {
    "epochs": 5,
-   "t_epoch_train_s": 0.07498011589050294,
-   "t_epoch_es_s": 0.014124631881713867,
-   "max_mem_MB": 846.41357421875,
+   "t_epoch_train_s": 0.07598733901977539,
+   "t_epoch_es_s": 0.014013671875,
+   "max_mem_MB": 846.98486328125,
    "n_split": [
     2871,
     927,
     981
    ],
-   "auc_table_test": 0.4461618309947984,
+   "auc_table_test": 0.44821609663824613,
    "auc_window_test": {
-    "MHc130_MA105": 0.4253115919179327,
-    "MHc130_MA120": 0.40827052394247615
+    "MHc130_MA105": 0.43047033338578233,
+    "MHc130_MA120": 0.40632062558777404
    }
   },
   "aboveZ_net2": {
    "epochs": 5,
-   "t_epoch_train_s": 0.0752336025238037,
-   "t_epoch_es_s": 0.014546585083007813,
-   "max_mem_MB": 846.41455078125,
+   "t_epoch_train_s": 0.07545166015625,
+   "t_epoch_es_s": 0.014529132843017578,
+   "max_mem_MB": 846.98583984375,
    "n_split": [
     2886,
     966,
     927
    ],
-   "auc_table_test": 0.5527797723207857,
+   "auc_table_test": 0.5525292022081153,
    "auc_window_test": {
-    "MHc130_MA105": 0.5323094637547203,
-    "MHc130_MA120": 0.5380132247109848
+    "MHc130_MA105": 0.5336346839073063,
+    "MHc130_MA120": 0.5411566834253945
    }
   },
   "aboveZ_net3": {
    "epochs": 5,
-   "t_epoch_train_s": 0.08056392669677734,
-   "t_epoch_es_s": 0.015483808517456055,
-   "max_mem_MB": 846.41357421875,
+   "t_epoch_train_s": 0.07439599037170411,
+   "t_epoch_es_s": 0.014097261428833007,
+   "max_mem_MB": 846.98486328125,
    "n_split": [
     2868,
     945,
     966
    ],
-   "auc_table_test": 0.5614872166832316,
+   "auc_table_test": 0.5591546519449209,
    "auc_window_test": {
-    "MHc130_MA105": 0.5380748450834406,
-    "MHc130_MA120": 0.5870734614575339
+    "MHc130_MA105": 0.5283858229511307,
+    "MHc130_MA120": 0.5851387889699112
    }
   },
   "aboveZ_net4": {
    "epochs": 5,
-   "t_epoch_train_s": 0.08672661781311035,
-   "t_epoch_es_s": 0.015748357772827147,
-   "max_mem_MB": 846.41357421875,
+   "t_epoch_train_s": 0.07458000183105469,
+   "t_epoch_es_s": 0.014053630828857421,
+   "max_mem_MB": 846.98486328125,
    "n_split": [
     2874,
     960,
     945
    ],
-   "auc_table_test": 0.550854988249417,
+   "auc_table_test": 0.5479712135537993,
    "auc_window_test": {
-    "MHc130_MA105": 0.5752241454332286,
-    "MHc130_MA120": 0.546122189101164
+    "MHc130_MA105": 0.5745697723059102,
+    "MHc130_MA120": 0.5384270143635325
    }
   }
  },
