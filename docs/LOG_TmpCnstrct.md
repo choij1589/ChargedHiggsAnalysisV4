@@ -2,6 +2,14 @@
 
 Decisions and findings for the Template construction section of AN-26-267 (signal modelling, binning, templates, mu mu mu A-candidate choice). Newest entry first.
 
+## 2026-11-29 (v3 templates, an-writer)
+
+- Templates of the limits are now `HcToWABTagEff_v3` (v2 + ConvSF of the final production, user 2026-11-29; SRS b322809). Checked on the local copies: mc-signal `binning.json` identical to v2 at all 46 channel templates, `lowstat.json` identical to v1, signal yields identical, window background yields lower by at most 0.03 events (`tab:TemplateBinning` unchanged); interp-signal binning and signal yields identical to v2 (1504 JSONs); validation summaries of v3: 69 mc-signal, 264 interp seed, 864 member, no issue or warning.
+- Low-mA: MA30 SR1E2Mu conversion 4.64 +- 4.61 -> 4.63 +- 4.60, total 9.90 -> 9.89 (text 4.6 +- 4.6, 9.9 unchanged); nonprompt unchanged.
+- Template figures (`Figures/TmpCnstrct/2024/templates/`): regenerated on v3 (2026-11-29 11:19), AN copies byte-identical; src updated.
+- `Appendix/TmpCnstrct.tex` `tab:app-InterpClosure` limit ratios from `results/json/points/Baseline/{interp-signal,mc-signal}/` (v3): MA55 Comb. 1.051 -> 1.056, MA125 mu mu mu 0.958 -> 0.966; other columns unchanged. Text "within 5%" -> "within 6%" for the combined channels.
+- Open as before.
+
 ## 2026-11-28 night (AN update, an-writer: scan grid, interp-signal templates, closure, low-mA fluctuations)
 
 - **Updated:** `Sections/TmpCnstrct.tex`: (1) low-mA background fluctuations paragraph (MA30 SR1E2Mu, MA25 SR3Mu) with the user decision (no smoothing this round, 2025 data first), later-phase smoothing TODO; (2) scan grid: step / sigma_min, groups, seed/member construction, cross-reference to `ssec:LimitsFineGrid`; `tab:ScanGrid` gets points and seeds per band; old TODO (interp templates after 11/30) closed; (3) validation: checks pass for all 376 scan points; template-level comparison interp vs MC at the 23 points, limit-level closure cross-referenced to Result; old closure TODO replaced by a later-phase TODO for the bin-by-bin closure figure. `Appendix/TmpCnstrct.tex`: new `ssec:app-InterpClosure` with `tab:app-InterpClosure` (23 rows; seed, Delta x0, sigma_eff ratio, S ratio, n_core int/MC, limit ratios per channel and combined); appendix title extended. All `%% src:` paths now point to `HcToWABTagEff_v2` (or state v1 = v2). On-Z subsection untouched (ParticleNet later). Not built (instruction).

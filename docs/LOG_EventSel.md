@@ -2,6 +2,13 @@
 
 Decisions and findings for the Search strategy and event selection section of AN-26-267: baseline selection, signal and control region definitions, signal-region yields and cutflow, signal-model text (shared with TmpCnstrct), on-Z discrimination (ParticleNet). Newest entry first.
 
+## 2026-11-29 (SR yields with the ConvSF of the final production, an-writer)
+
+- **Updated** `Sections/EventSel.tex` `tab:SRYields`: conversion row and totals with the ConvSF of the final production (user decision 2026-11-29, `LOG_BkgEst.md`): the 2026-11-28 sums (ConvSF 0.75938 / 0.94744) rescaled by 0.75848 / 0.75938 = 0.99881 (e mu mu) and 0.94563 / 0.94744 = 0.99809 (mu mu mu).
+- **Numbers (old -> new):** SR conversion e mu mu 51.36 +- 8.72 -> 51.29 +- 8.71 (table 51.4 -> 51.3), mu mu mu 17.77 +- 5.63 -> 17.74 +- 5.62 (table 17.8 -> 17.7); on-Z conversion 0.40 +- 1.32 / 0.58 +- 0.53 (unchanged); totals 1162.08 -> 1162.02, 1399.66 -> 1399.63 (table 1162 / 1400), on-Z 401.27 / 688.02 (unchanged). The SR values equal `TriLepton/results/2024/cr_summary.json#SR_<CH>.conv` (51.2949 / 17.7385) of the 2026-11-29 rerun. Fractions unchanged.
+- **Mismatch fixed:** the paragraph said the yields of `tab:BkgSRComposition` "come from the production before it and are lower by less than 0.5%"; BkgEst was moved to the final production on 2026-11-28, so the sentence now says both tables come from the final production with its ConvSF.
+- **Open:** as in the entry below.
+
 ## 2026-11-28 (AN: section intro and baseline selection written, an-writer)
 
 - **Updated** `docs/AN-26-267/Sections/EventSel.tex`:

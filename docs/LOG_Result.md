@@ -4,6 +4,18 @@ Decisions and findings for the Results section of AN-26-267 (expected limits, Co
 
 
 
+## 2026-11-29 (AN Results on the v3 limit inputs, an-writer)
+
+- **Inputs:** SignalRegionStudy b322809, output tag `HcToWABTagEff_v3` = v2 (lumi_2024 1.016) + ConvSF of the final TriLepton production (user 2026-11-29, `LOG_BkgEst.md`), run locally: `results/json/BR/2024/limits.2024[.SR1E2Mu|.SR3Mu].Asymptotic.Baseline[.interp-signal].json` (2026-11-29 11:19), `results/json/points/Baseline/{mc-signal,interp-signal}/`, `fitdiag/`, `impacts_asimov/`, `gof/` (11:21-11:22); `SignalRegion/plots/AN/2024/limits/comparison.txt` (11:19, main repo 8cdeae5). v2 values from `git -C SignalRegionStudy show b322809~1:...`.
+- **Limits (v2 -> v3):** Combined exp0 max change 0.51% (MA55 1.899e-6 -> 1.889e-6); exp-2 / exp-1 / exp+1 / exp+2 max 0.24 / 0.17 / 0.59 / 0.00%; SR1E2Mu unchanged; SR3Mu exp0 max 0.84% (MA125 4.612e-6 -> 4.574e-6). `tab:ExpLimits` rows changed: MA55 median 1.90 -> 1.89, 68% upper 2.73 -> 2.75; MA125 mu mu mu 4.61 -> 4.57. Ranges in the text unchanged (0.96-2.3e-6 off Z, 5.8e-6 / 3.4e-6 at MA90 / 95, band 41-53% / 29-33%). New sentence in `ssec:Limits` with the size of the ConvSF change.
+- **Comparison table:** MA55 2024 1.90 -> 1.89, ratio 1.16 -> 1.15 (comparison.txt 1.157 -> 1.151). Ratio range 1.06-1.65, median 1.25, 13 of 20 below 1.35, ParticleNet window 1.64-1.81, Baseline-vs-Baseline 1.18-1.27: unchanged.
+- **Fine grid:** values unchanged at the quoted precision (max 6.94e-6 at MA91-91.5; 0.88-2.44e-6 off Z; neighbour changes 21% / 4%, 10% / 2%; B2G ratio 0.83-1.81 median 1.33, window 1.54-1.96 median 1.73). Interp/MC closure at the 23 points: Combined 0.949-1.051 -> 0.949-1.056 (MA55), so "within 5%, 0.95-1.05" -> "within 6%, 0.95-1.06" in Result, TmpCnstrct and Summary.
+- **Impacts:** same ranking; MA60 nonprompt_mu 0.0721 -> 0.0720, prop_bin max 0.0519 -> 0.0518, MA90 nonprompt_el 0.1010 -> 0.1009; all text values unchanged. **FitDiagnostics:** constraints and pulls change in the 4th decimal (MA110 nonprompt_mu 0.592 -> 0.591, MA60 b-only pull +1.2364 -> +1.2366); all table and text values unchanged. **GoF:** toy medians 21.9 / 28.3 / 34.0 / 34.9 -> 22.2 / 27.9 / 34.0 / 34.8 (text updated), p = 1.
+- **Injection:** not rerun (v2 datacards; `SignalRegion/python/plotInjection.py:29-31`). The injected r values (median and +-1 sigma of r at MA30/60/90/110) are identical in v3 to 4 decimals; sentence added in `Sections/Result.tex` and `Appendix/Result.tex`.
+- **Low-mA fluctuations:** v3 MA30 SR1E2Mu conversion 4.64 +- 4.61 -> 4.63 +- 4.60 (total 9.90 -> 9.89); text values (4.6 +- 4.6, 9.9) unchanged.
+- **Mismatches found:** (1) `tab:CompareB2G25013` had B2G-25-013 MA50 = 1.54; the JSON value is 1.5347e-6 -> 1.53 (fixed; pre-existing rounding error). (2) `Figures/SystUnc/2024/MHc130_MA{30,60}_noMCStat.png` are still the v2 renderings (differ from the v3 PNGs in `SignalRegion/plots/AN/2024/impacts/`; MA90/110 are byte-identical); not copied (outside the an-writer scope); `%% TODO` added in `Sections/SystUnc.tex`.
+- **Open:** copy the two v3 impact PNGs (PLAN 6.1); other open items unchanged (CMS-DP-2026-003 bib, ttbar xsec reference, F-test confirmation, HybridNew, breakdown, LEE, ttZ-CR GoF, ParticleNet).
+
 ## 2026-11-29 (user decision: ttZ CR as blinded-GoF measurement region, an-writer)
 
 - **Decided (user):** "ttZ region serve as blinded gof region". The ttZ CR (e e mu, `ssec:BkgEst_TTZCR`) is the measurement region of the blinded GoF test of `docs/CMS/B2G_StatisticsRecommendations.md`. AN `Sections/Result.tex`, GoF paragraph: the "(user decision) measurement region" TODO replaced by the statement of the decision.

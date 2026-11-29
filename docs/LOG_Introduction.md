@@ -2,6 +2,11 @@
 
 Decisions and findings for the Introduction of AN-26-267. Newest entry first.
 
+## 2026-11-29 (abstract and Summary on v3, an-writer)
+
+- Abstract numbers checked on the v3 JSONs (ConvSF of the final production, user 2026-11-29): 0.964e-6 (MA15) to 2.267e-6 (MA85) off Z, 5.775e-6 at MA90, ratio to B2G-25-013 1.061-1.650 (Baseline rows of comparison.txt): unchanged; src lines updated. Introduction: src line only (fitdiag/impacts/GoF v3, injection v2).
+- `Sections/Conclusion.tex`: ConvSF e mu mu 0.759 -> 0.758 +- 0.078; interpolation closure "within 5%" -> "within 6%" (combined 0.949-1.056); src lines updated (the CR-ratio src still had the first-production 0.990 / 1.001 and 0.916 / 0.922, now 0.987 / 0.997 and 0.915 / 0.920 as the text). Other Summary numbers unchanged.
+
 ## 2026-11-28 night (AN: abstract, Introduction scope, Summary, ChangeLog v1; an-writer)
 
 - **Updated:**

@@ -4,6 +4,13 @@ Decisions and findings for the Systematic uncertainties section of AN-26-267: th
 
 
 
+## 2026-11-29 (v3 datacards, an-writer)
+
+- `Sections/SystUnc.tex` src lines moved to `HcToWABTagEff_v3` (ConvSF of the final production, user 2026-11-29): lumi_2024 1.016 in all 69 v3 datacards (828 entries, grep); conversion lnN 1.103 / 1.133 unchanged (Total_Up/Central 1.1033 / 1.1328 of the installed `configs/convsf_HcToWA.2024.json`); `lowstat.json` and `binning.json` of v3 byte-identical to v1/v2, so the shape-to-lnN fallbacks and the yield-change table stay valid (conversion templates x 0.99881 / 0.99809 only).
+- Impacts (v3): same ranking and text values; src updated (MA60 nonprompt_mu 0.0720, prop_bin max 0.0518; MA90 nonprompt_el 0.1009; POI r = 1 -0.216/+0.241, -0.246/+0.265, -0.599/+0.616, -0.252/+0.273). FitDiagnostics constraints (v3): text unchanged (MA110 nonprompt_mu 0.591). "second version of the datacards" replaced by "the datacards of the limits".
+- **Mismatch:** `Figures/SystUnc/2024/MHc130_MA{30,60}_noMCStat.png` are the v2 renderings; v3 PNGs exist in `SignalRegion/plots/AN/2024/impacts/` (`%% TODO` added, copy pending, PLAN 6.1).
+- Open as before.
+
 ## 2026-11-28 late night (consistency pass, an-writer)
 
 - Checked `Sections/SystUnc.tex` against `SignalRegionStudy/configs/systematics.2024.json`: all names, types, groups and lnN values agree (lumi 1.016; conversion 1.103 / 1.133; WZ 1.12; ZZ 1.042; ttW 1.12; ttZ 1.075; ttH 1.10; tZq 1.035; others 1.5; ttbar xsec 1.044; e-trigger SR1E2Mu only, m-trigger SR3Mu only, e ID / reco SR1E2Mu only).
