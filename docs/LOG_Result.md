@@ -4,6 +4,12 @@ Decisions and findings for the Results section of AN-26-267 (expected limits, Co
 
 
 
+## 2026-11-29 (user decision: ttZ CR as blinded-GoF measurement region, an-writer)
+
+- **Decided (user):** "ttZ region serve as blinded gof region". The ttZ CR (e e mu, `ssec:BkgEst_TTZCR`) is the measurement region of the blinded GoF test of `docs/CMS/B2G_StatisticsRecommendations.md`. AN `Sections/Result.tex`, GoF paragraph: the "(user decision) measurement region" TODO replaced by the statement of the decision.
+- **Open (PLAN 6.1, after the ttZ CR production after 2026-11-30):** observable and binning of the ttZ CR datacard (the SR observable m(mumu) does not exist in e e mu, one muon, so it must be chosen separately; not chosen here); nuisance model in the ttZ CR; running the saturated GoF with toys. Kept as `%% TODO` in Result.tex.
+- Other open items of 2026-11-28 unchanged (CMS-DP-2026-003 bib, ttbar xsec reference, F-test confirmation, HybridNew, uncertainty breakdown, LEE, ParticleNet).
+
 ## 2026-11-28 late night (consistency pass, an-writer)
 
 - **tZq SR1E2Mu MA60 pileup-down TODO closed:** from the v2 `shapes.root` (all `shape` / `shape?` entries at MA30/60/90/110), 6 bins of the 1054 distributions have a shape-only change above x2, all tZq or conversion. The x30 bin (59.05-59.51 GeV) has a nominal 0.00031 +- 0.00031 events (one weighted event), down 0.0093, bin background 4.36. Largest absolute change: conversion `CMS_res_e_13p6TeV` down at MA60 SR1E2Mu, 0.078 -> 0.263 of 3.12 (5.9%); the other four <= 0.009 events. Text added in `ssec:Impacts`; smoothing / lnN fallback kept as a later-phase TODO.

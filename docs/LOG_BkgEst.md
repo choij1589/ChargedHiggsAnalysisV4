@@ -4,6 +4,12 @@ Decisions and findings for the Background estimation section of AN-26-267. Newes
 
 
 
+## 2026-11-29 (user decisions: ConvSF kept; ttZ CR as blinded-GoF region, an-writer)
+
+- **Decided (user), ConvSF:** "Keep. Just note that should be installed in the next iteration." The installed ConvSF (earlier production, 0.759 / 0.947) stay applied for this round; the final-production values (e mu mu 0.758 +- 0.078, mu mu mu 0.946 +- 0.126, `measConvSF.py --tag Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_HcToWABTagEff`, 2026-11-28 23:40) are installed in the next iteration. AN `Sections/BkgEst.tex` (ConvSF paragraph after the equation): sentence added plus `%% TODO (next iteration, PLAN 3.4)`.
+- **Decided (user), ttZ CR role:** "ttZ region serve as blinded gof region". The ttZ CR (e e mu, `ssec:BkgEst_TTZCR`) is the measurement region of the B2G blinded GoF. One sentence added in `ssec:BkgEst_TTZCR` with a reference to the GoF paragraph of `ssec:Impacts` (Result); the ttZ-CR TODO no longer says "if decided". Details and open parts in `LOG_Result.md` 2026-11-29.
+- **Open (unchanged):** nonprompt / conversion uncertainties in the ttZ CR test and the ConvSF for e e mu events (PLAN 3.4, 3.6).
+
 ## 2026-11-28 late night (AN BkgEst: CR numbers from the final TriLepton production, an-writer)
 
 - **Finding:** all CR / SR-composition / ConvSF numbers in `Sections/BkgEst.tex` were from the first (16:26) and V2 (22:16, 2026-11-27) productions, both with the approximate framework b-tag map. `TriLepton/results/2024/{convsf,cr_summary}.*` are also from V2.
