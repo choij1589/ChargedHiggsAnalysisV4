@@ -2,7 +2,12 @@
 
 Decisions and findings for the Background estimation section of AN-26-267. Newest entry first.
 
+## 2026-11-29 (e e mu conversion region, user)
 
+- **User decision:** measure the conversion SF also in e e mu ("Might measure eemu convsf too?" -> "Yes", after the proposal).
+- **Physics:** the ZG definition of e mu mu / mu mu mu applied to e e mu (MET < 40 GeV, 0 b jets, m(ee) off-Z by 10 GeV, |m(e e mu) - mZ| < 10 GeV) selects Z -> e e gamma*, gamma* -> mu mu with one muon lost: it measures the **muon** conversion (the object of the mu mu mu ConvSF 0.947), in Z -> e e events. It is a cross-check of the mu mu mu SF and gives the size of the conversion background in e e mu. The conversion background of the ttZ CR itself is expected to be ttgamma with gamma -> e (an electron conversion, the e mu mu SF 0.759); which SF applies to e e mu is decided after the production (yields and truth composition of 2E1MU/TTZ and 2E1MU/ZG).
+- **Implementation:** SKNano `HcToWA_Run3` cb8a1ab (local clone, compile-checked, pushed): region ZG in channel 2E1MU (`TriLepton.h` InChannel, `TriLepton.cc` inReg[kZG] without the SR-channel restriction); the 2E1MU preselection now requires OS electrons with m(ee) > 12 GeV (as the dimuon pairs), the 60 < m(ee) < 120 GeV window moved into inReg[kTTZ] (TTZ content unchanged; 2E1MU cutflow bins 3-4 now count m(ee) > 12). Histograms 2E1MU/ZG/<lane> with the TTZ lanes (Central, DYGVeto, data nonprompt).
+- **Open:** `TriLepton/python/measConvSF.py` handles 1E2MU / 3MU only; extend it to 2E1MU (data MuonEG, no SR loop) once the production exists (after 2026-11-30); AN `tab:TriLepRegions` e e mu column gets the ZG row.
 
 ## 2026-11-29 (user decisions: ConvSF kept; ttZ CR as blinded-GoF region, an-writer)
 
