@@ -3,7 +3,7 @@ decisions C1-C6 of 2026-11-27). Not an analyzer: it reads the outputs of the C++
 
   python TriLepton/python/measConvSF.py [--style an|pw] [--no-plots]
 
-Input: SKNanoOutput/TriLepton/<tag>/2024/<sample>.root (tag Run1E2Mu_Run3Mu_V2; Run1E2Mu_Run3Mu = first production
+Input: SKNanoOutput/TriLepton/<tag>/2024/<sample>.root (default tag: the final production with the HcToWA b-tag map; Run1E2Mu_Run3Mu_V2 / Run1E2Mu_Run3Mu = earlier productions, the first
 without the Z-candidate, non-Z lepton and leading-jet histograms), histogram <CH>/ZG/<lane>/trilep_mass
 (CH = 1E2MU, 3MU). Data: MuonEG (1E2MU), Muon0/1 (3MU), lanes Central (all leptons tight) and
 Nonprompt, Nonprompt_Up, Nonprompt_Down (loose-not-tight, fake weight with the rates Central,
@@ -39,7 +39,7 @@ import plotter  # noqa: E402
 
 ROOT.gROOT.SetBatch(True)
 ERA = "2024"
-TAG = "Run1E2Mu_Run3Mu_V2"  # production with ZCand_mass, nonZLep_pt/eta, jets_1_pt/eta (2026-11-27); --tag to change
+TAG = "Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_HcToWABTagEff"  # final production (HcToWA b-tag map); user 2026-11-29: its ConvSF for this round
 IN = REPO / "SKNanoOutput" / "TriLepton" / TAG / ERA
 RES = REPO / "TriLepton" / "results" / ERA
 CHANNELS = ["1E2MU", "3MU"]
