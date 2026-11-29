@@ -24,17 +24,23 @@ Class selection (classes.json): signal = passSR of TTToHcToWAToMuMu-<point>, all
 DY 2J, weight weight_genpu x weight_fake, events with weight <= 0 dropped (P5); diboson = passSR of WZ / ZZ
 (P6); ttX = passSR of ttZ / ttW / ttH / tZq. Physical weight = weight_genpu (x weight_fake), already
 including the prescale N (P11 (1)).
+--prescale YAML (TriLepton data/TrainTreePrescale.yaml format) applies the analyzer's training prescale offline:
+an entry of sample s is kept iff splitmix64(event) % N_s == 0 (TriLepton.cc SplitMix64) and its weight is scaled
+by N_s / N_old (N_old = the input's `prescale` field, which must divide N_s). So an unprescaled Train production
+(all N = 1, e.g. the first KNU Train test) gives the same training set as a production with those prescales.
+ev_entry stays the index in the input RNTuple.
 Background band membership and mA draw: python/bands.py (union of the band's template windows with their
 pairing; once per band, an event may enter two bands; mA drawn from the band's signal points with
 probabilities proportional to the per-channel signal weight totals, by a hash of (sample, channel, entry,
 event, band)). The class rescaling per network and split (P11 (2)) is done at training time (weights.py).
 
-Run: micromamba run -n PNet python ParticleNet/python/build_dataset.py --input-dir DIR --out-dir DIR
+Run: micromamba run -n PNet python ParticleNet/python/build_dataset.py --input-dir DIR --out-dir DIR [--prescale YAML]
 """
 import argparse
 import json
 import logging
 import os
+import re
 import shutil
 import sys
 import time
@@ -65,6 +71,43 @@ def select(arr, cls):
     return m
 
 
+def splitmix64(x):
+    """TriLepton.cc SplitMix64 (splitmix64 finalizer), vectorized on uint64."""
+    x = np.asarray(x, dtype=np.uint64)
+    with np.errstate(over="ignore"):
+        x = x + np.uint64(0x9E3779B97F4A7C15)
+        x = (x ^ (x >> np.uint64(30))) * np.uint64(0xBF58476D1CE4E5B9)
+        x = (x ^ (x >> np.uint64(27))) * np.uint64(0x94D049BB133111EB)
+    return x ^ (x >> np.uint64(31))
+
+
+def read_prescale(path):
+    """(default, {sample: N}) of a TrainTreePrescale.yaml ("default: N", "samples:" then "  name: N" lines)."""
+    default, values, in_samples = 1, {}, False
+    for line in open(path).read().splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not in_samples:
+            m = re.match(r"^default:\s*(\d+)\s*(#.*)?$", line)
+            if m:
+                default = int(m.group(1))
+            elif re.match(r"^samples:\s*$", line):
+                in_samples = True
+            else:
+                raise ValueError(f"unexpected line in {path}: {line!r}")
+        else:
+            m = re.match(r"^\s+([^:#\s]+):\s*(\d+)\s*(#.*)?$", line)
+            if not m:
+                raise ValueError(f"unexpected line in {path}: {line!r}")
+            values[m.group(1)] = int(m.group(2))
+    return default, values
+
+
+def prescale_of(sample, default, values):
+    """The analyzer's key rule: full name (Skim_TriLep_<sample>), else the name without the prefix, else default."""
+    return values.get("Skim_TriLep_" + sample, values.get(sample, default))
+
+
 def weight(arr, cls):
     w = ak.to_numpy(arr["weight_genpu"]).astype(np.float64)
     if cls["weight"] == "genpu_fake":
@@ -82,6 +125,8 @@ def main():
     ap.add_argument("--windows", default=os.path.join(CFG, "windows.json"))
     ap.add_argument("--bands", default=os.path.join(CFG, "bands.json"))
     ap.add_argument("--points", nargs="*", default=None, help="restrict to these mass points")
+    ap.add_argument("--prescale", default=None,
+                    help="TrainTreePrescale.yaml applied offline (analyzer rule, weights x N / N_old)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     t0 = time.time()
@@ -90,6 +135,7 @@ def main():
     bands = Bands(args.bands)
     allwin = Windows(args.windows, args.points)
     fpat, npat = ccfg["file_pattern"], ccfg["ntuple_pattern"]
+    ps_default, ps_values = read_prescale(args.prescale) if args.prescale else (1, {})
     path = lambda s: os.path.join(args.input_dir, fpat.format(sample=s))
     sig_cls = [c for c in ccfg["classes"] if c["samples"] == "signal"]
     assert len(sig_cls) == 1 and sig_cls[0]["label"] == 0
@@ -130,6 +176,15 @@ def main():
                 cst["prescale"] = [int(v) for v in np.unique(ak.to_numpy(arr["prescale"]))]
             m = select(arr, cls)
             w = weight(arr, cls)
+            n_new = prescale_of(sample, ps_default, ps_values)
+            if args.prescale:
+                cst["prescale_offline"] = n_new
+            if n_new != 1 and len(arr):
+                n_old = np.unique(ak.to_numpy(arr["prescale"]))
+                if len(n_old) != 1 or n_new % int(n_old[0]):
+                    raise ValueError(f"{sample} {ch}: input prescale {n_old.tolist()} does not divide {n_new}")
+                m &= splitmix64(ak.to_numpy(arr["event"])) % np.uint64(n_new) == 0
+                w = w * (n_new / int(n_old[0]))
             if cls.get("drop_nonpositive"):
                 cst["dropped_nonpositive"] = int((m & (w <= 0)).sum())
                 m &= w > 0

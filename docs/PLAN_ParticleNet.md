@@ -221,6 +221,12 @@ Research summary 2026-11-28 (paths under `docs/previous_analysis/`):
     prompt 9% / 26%, data LNT 8% / 14%, 1E2MU / 3MU) lie outside every template window (e.g. 3MU events whose
     pairs are both out of range). (2) **No clipping of Delta_k** in the first try.
 
+- **2026-11-29 (user): the first TrainTree test runs first after the downtime** (`KNU/hcto_prod/submit_train_test.sh`: build
+  be6e21f, 38 class samples, flags `Run1E2Mu,Run3Mu,TrainTree,TrainTest`, all prescales 1). Its output is both the prescale
+  input (`set_train_prescale.py`) and the first training input: `build_dataset.py --prescale YAML` applies the analyzer rule
+  offline (keep iff splitmix64(event) % N == 0, weight x N / N_old; N_old must divide N), so no second Train production is
+  needed before training. Synthetic check: kept entries identical to the rule, weights x N / N_old exactly.
+
 ## Steps (after the decisions)
 
 1. TrainTree lane in TriLepton (local compile check during the KNU downtime), production after
