@@ -26,6 +26,9 @@ from common import plotter
 
 ROOT.gErrorIgnoreLevel = ROOT.kWarning
 POINTS = [30, 60, 90, 110]
+# the injection toys were run on v2 (lumi 1.016); v3 differs only by the ConvSF of the final production
+# (0.758 / 0.946 vs 0.759 / 0.947, limits within 1%), not rerun
+INJ_TEMPLATES = common.TEMPLATES.parents[1] / "HcToWABTagEff_v2" / "templates"
 LABELS = {"r0": "r_{inj} = 0", "m1": "r_{inj} = -1#sigma exp.", "med": "r_{inj} = median exp.",
           "p1": "r_{inj} = +1#sigma exp."}
 COLORS = plotter.PALETTE_LONG
@@ -71,7 +74,7 @@ def main():
     for ma in POINTS:
         mp = common.masspoint(ma)
         info = json.load(open(common.SRS / "results" / "json" / sub / "mc-signal" / f"{mp}.Combined.injection.json"))
-        idir = common.TEMPLATES / mp / "Baseline/mc-signal/2024/Combined/combine_output" / sub
+        idir = INJ_TEMPLATES / mp / "Baseline/mc-signal/2024/Combined/combine_output" / sub
         pts = json.load(open(common.SRS / "results" / "json" / "points" / "Baseline" / "mc-signal" / f"{mp}.json"))
         r_med = pts["channels"]["Combined"]["r"]["exp0"]
         for label, test in info["tests"].items():

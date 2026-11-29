@@ -3,7 +3,7 @@
 
   python SignalRegion/python/plotSystShapes.py [--style an|pw] [--points 30,60,90,110]
 
-Input: SKNanoOutput/SignalRegionStudy/2024/HcToWABTagEff_v2/templates/MHc130_MA<mA>/Baseline/mc-signal/2024/
+Input: SKNanoOutput/SignalRegionStudy/2024/HcToWABTagEff_v3/templates/MHc130_MA<mA>/Baseline/mc-signal/2024/
 <SR1E2Mu|SR3Mu>/: datacard.txt (which process carries which nuisance as `shape`; nuisances turned into lnN by
 the shape? pruning are not shapes and are skipped) and shapes.root (<process>_2024, <process>_2024_<syst>Up/Down).
 One plot per (point, channel, process, nuisance): nominal, +1 sigma, -1 sigma (events per GeV) and the ratio to
