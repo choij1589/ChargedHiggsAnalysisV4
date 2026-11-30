@@ -1,0 +1,16 @@
+e e mu regions, 2024 (TriLepton/python/measEEMu.py), production Run2E1Mu_HcToWABTagEff
+
+ZG conversion SF [nominal]: 0.648 +- 0.151 (23.4%): stat 0.104, nonprompt 0.107, theory 0.027
+    yields: data 521.0, nonprompt 171.48, conv 262.92 +- 16.24, WZ 11.02, ZZ 165.41, ttX 0.26, others 2.35
+ZG conversion SF [DYG]: 0.310 +- 0.071 (22.7%): stat 0.047, nonprompt 0.051, theory 0.013
+    yields: data 521.0, nonprompt 171.48, conv 549.47 +- 16.68, WZ 11.02, ZZ 165.41, ttX 0.26, others 2.35
+    installed: e mu mu 0.758, mu mu mu 0.946
+truth ZG: converted lepton in the conversion MC: electron 0.00 (0%), muon 262.92; conversion MC categories prompt 0.00, conversion 262.92, conv+fake 0.00, fake 0.00, error 0.00
+    prompt MC categories prompt 178.89, conversion 0.08, conv+fake 0.00, fake 0.08, error 0.00; converted lepton in the prompt MC: e 0.03, mu 0.05
+truth TTZ: converted lepton in the conversion MC: electron 4.24 (44%), muon 5.31; conversion MC categories prompt 0.00, conversion 9.55, conv+fake 0.00, fake 0.00, error 0.00
+    prompt MC categories prompt 283.31, conversion 0.15, conv+fake 0.00, fake 1.66, error 0.02; converted lepton in the prompt MC: e 0.11, mu 0.04
+ttZ CR yields: data 651, nonprompt 392.82 (up 467.10, down 325.83), conv (no SF) 9.55, ttZ 126.01, tZq 37.05, ttX total 207.20, WZ 52.60, ZZ 19.42, others 5.92
+    no SF         (x1.000): conv 9.55, prediction 687.50, data / prediction 0.947
+    e mu mu SF    (x0.758): conv 7.24, prediction 685.19, data / prediction 0.950
+    mu mu mu SF   (x0.946): conv 9.03, prediction 686.98, data / prediction 0.948
+    e e mu ZG SF  (x0.648): conv 6.19, prediction 684.14, data / prediction 0.952

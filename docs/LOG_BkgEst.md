@@ -11,6 +11,24 @@ Decisions and findings for the Background estimation section of AN-26-267. Newes
 - **Mismatch (not fixed, outside the AN):** `~/Sync/workspace/SKNanoAnalyzer_Run3/HcToWA_Analyzers/data/2024/ConvSF/convsf_HcToWA.json` still holds the earlier values (0.75938 / 0.94744; md5 7cf3b118 vs 0a7752a8 of the new file). No source file of the analyzer reads it (grep), so no result depends on it; update or remove the copy at the next SKNano commit (user).
 - **Open:** unchanged from the entries below (e e mu ZG SF and the SF choice in e e mu, PLAN 3.4; eps_p, prompt subtraction, DYG overlap removal: next iteration).
 
+## 2026-11-30 (e e mu production: ttZ CR and e e mu Z gamma region)
+
+- **Production:** `KNU/hcto_prod/submit_eemu.sh`, SKNano be6e21f (validated against bcb270f), flags `Run2E1Mu,HcToWABTagEff`,
+  Skim_TriLep_MuonEG (C-I) + the 63 MC samples of the final production, 114 jobs, all outputs (71 files) copied to local
+  `SKNanoOutput/TriLepton/Run2E1Mu_HcToWABTagEff/2024/`. Script `TriLepton/python/measEEMu.py` (reuses measConvSF.py;
+  results `TriLepton/results/2024/eemu.{txt,json}`, plots `TriLepton/plots/AN/2024/EEMu/`; the installed ConvSF is untouched).
+- **e e mu ZG conversion SF: 0.648 +- 0.151 (23%)** (stat 0.104, nonprompt 0.107, theory 0.027); DYG set 0.310 +- 0.071.
+  Yields: data 521, nonprompt 171.5, conversion 262.9 (before SF), ZZ 165.4, WZ 11.0, others 2.6. The conversion MC is 100%
+  muon conversions (Z -> e e gamma*, gamma* -> mu mu), as expected: a cross-check of the mu mu mu SF 0.946 +- 0.126
+  (difference 0.30, 1.5 sigma combined). The region is only ~50% conversion (ZZ and nonprompt each ~1/3 of the data).
+- **ttZ CR (e e mu, not blinded):** data 651; prediction 684-688 for any SF (nonprompt 392.8 (+74 / -67 from the fake-rate
+  variations), ttZ 126.0, tZq 37.1, ttX total 207.2, WZ 52.6, ZZ 19.4, others 5.9, conversion 9.6 before SF);
+  **data / prediction 0.947-0.952** (no SF / e e mu SF), well inside the nonprompt uncertainty (+19 / -17%).
+  The region is nonprompt-dominated (57%), ttZ is 18%. Conversion MC in the ttZ CR: 44% electron / 56% muon conversions;
+  the SF choice moves the prediction by < 0.5% (conversion ~1% of the prediction).
+- **Open (user):** which conversion SF applies to e e mu (proposal: the e e mu ZG value 0.65 +- 0.15, measured in the same
+  channel; its uncertainty covers the e mu mu 0.758); ttZ CR GoF setup (observable, binning, nuisances).
+
 ## 2026-11-29 (e e mu conversion region, user)
 
 - **User decision:** measure the conversion SF also in e e mu ("Might measure eemu convsf too?" -> "Yes", after the proposal).
