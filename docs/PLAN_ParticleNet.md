@@ -227,6 +227,23 @@ Research summary 2026-11-28 (paths under `docs/previous_analysis/`):
   offline (keep iff splitmix64(event) % N == 0, weight x N / N_old; N_old must divide N), so no second Train production is
   needed before training. Synthetic check: kept entries identical to the rule, weights x N / N_old exactly.
 
+- **Revisions (user, 2026-11-30), after the first Train test (`KNU/hcto_prod/submit_train_test.sh`, 38 samples, 524 MB):**
+  - **P5:** nonprompt = **TTLL only** (no DY, no TTLJ), loose-not-tight with N_b >= 1, **signed weights** (the weighted CE
+    handles them; dropping w <= 0 also removed the NLO negative generator weights of DY and doubled its share). DisCo uses |w|.
+    247k events (Sigma w 1082); per band 155k / 80k / 69k. If the statistics turn out short (KS train vs test), the user
+    provides TTLL systematic-variation samples (2024 KNU has the nominal TTLL only).
+  - **P6:** diboson = genuine b-tagged WZ + ZZ **plus zero-b WZ / ZZ with rank-based b-jet promotion** (AN-25-154 method,
+    `python/promotion.py`, tables per sample and channel from the 2024 genuine events, nJets and (pT, |eta|) calibration),
+    **capped at 3 promoted per genuine event** (epoch time); genuine + promoted carry the genuine yield, split by event count.
+    830k events (207k genuine). Validation plots `ParticleNet/plots/AN/2024/promotion/` (n_b fractions within 0.5%, leading
+    b-jet pT flat after calibration; leading-jet pT of ZZ ~10% residual).
+  - **P11:** **no prescale** (all N = 1): the rule thins each sample to the heaviest per-event weight of its class (TTLL 50,
+    ttH 6, ...) and only removes statistics; the composition is in the weights. ttX 542k events.
+  - All four classes in all three bands (off-Z ttX is 11-23% (belowZ) and 26-38% (aboveZ) of the window background).
+  - Training fixes: ES pairs shuffled once (ordered ES batches made the largest class dominate the ES loss); |w| in DisCo
+    (signed weights gave nan). Data set v2 and training `SKNanoOutput/ParticleNet/2024/{datasets,models}/v2` (started 2026-11-30 22:20).
+    Reference: BDT on high-level features, onZ, signal vs background AUC 0.945 (0.74 without the mass inputs).
+
 ## Steps (after the decisions)
 
 1. TrainTree lane in TriLepton (local compile check during the KNU downtime), production after
