@@ -24,7 +24,9 @@ run, lumi, event are kept only as a consistency check (equal to the input row by
 an RNTuple without entries is not written (as the producer). A JSON sidecar <file>.json lists the model
 directory, the grid (names, mA, band) and the RNTuples written.
 
-Run: micromamba run -n PNet python ParticleNet/python/score.py --model-dir DIR --out-dir DIR [--windows F] -- FILE ...
+--bands NAME ... scores only those bands (their grid points), e.g. while the other bands still train.
+
+Run: micromamba run -n PNet python ParticleNet/python/score.py --model-dir DIR --out-dir DIR [--windows F] [--bands ...] -- FILE ...
 """
 import argparse
 import json
@@ -49,11 +51,13 @@ from bands import Bands  # noqa: E402
 CLASS_FIELDS = ["score_signal", "score_nonprompt", "score_diboson", "score_ttX"]
 
 
-def load_networks(model_dir, device):
-    """{band index: [net0..net4]}, the Bands object and one checkpoint (common model config)."""
+def load_networks(model_dir, device, only=None):
+    """{band index: [net0..net4]}, the Bands object and one checkpoint (common model config); only: band names."""
     bands = Bands(os.path.join(model_dir, "bands.json"))
     nets, ck0 = {}, None
     for b, bn in enumerate(bands.names):
+        if only and bn not in only:
+            continue
         d = os.path.join(model_dir, bn)
         if not os.path.exists(os.path.join(d, "net0", "model.pt")):
             continue
@@ -116,13 +120,18 @@ def main():
     ap.add_argument("--prefixes", nargs="+", default=["SR_"])
     ap.add_argument("--windows", default=None, help="grid windows config (default: the MC windows of the training)")
     ap.add_argument("--grid", nargs="*", default=None, help="grid point names (default: all of --windows)")
+    ap.add_argument("--bands", nargs="*", default=None,
+                    help="score only these bands (e.g. while the other bands train); default: all trained bands")
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     device = torch.device(args.device)
-    nets, bands, ck = load_networks(args.model_dir, device)
+    nets, bands, ck = load_networks(args.model_dir, device, args.bands)
     win = Windows(args.windows or ck["windows_file"], args.grid)
     gband = bands.band_of(win.mA)
+    if args.bands:  # restrict the grid to the selected bands
+        win = Windows(win.path, [win.names[i] for i in range(win.n) if gband[i] in nets])
+        gband = bands.band_of(win.mA)
     miss = sorted({win.names[i] for i in range(win.n) if gband[i] not in nets})
     if miss:
         raise ValueError(f"grid points without a trained band network: {miss}")

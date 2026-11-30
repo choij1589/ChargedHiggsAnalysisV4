@@ -108,6 +108,11 @@ Research summary 2026-11-28 (paths under `docs/previous_analysis/`):
   fold / band routing; SKNano inference (libtorch or ONNX, k-NN EdgeConv export) only for a final round once the
   networks are frozen. Input trees: production `Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_HcToWAObj` (SKNano
   1114328, submitted 2026-12-01 00:23).
+- **P12 template use: decided (user, 2026-12-01): as the previous analysis.** `LR_modified = s_sig / (s_sig + sum_i w_i s_i)`
+  (w_i = background-class fractions in the window, per channel), **fixed working point at 20% background efficiency**
+  per mass point and channel ("not only for discrimination, but also remaining background statistics for the fit"),
+  then the Baseline templates and fit. First pass: belowZ + onZ MC points (scores of `models/v2`, `--bands belowZ onZ`),
+  aboveZ when its networks finish; interpolated grid later. Implemented as method `ParticleNet` in SignalRegionStudy.
 - **P10 environment: a separate env `PNet`** (NanoV15 reverted: triton needs gcc < 16, which broke ROOT's interpreter).
   `PNet` (local, `config/env/PNet_local_explicit.txt`): python 3.14, pytorch 2.14.1 (cuda134_mkl), pytorch_geometric
   2.8.1, pytorch_cluster 1.6.3 (CUDA 13.4), triton 3.7.1, cuda-cudart-dev 13.5, uproot 5.7.8, awkward, numpy,
