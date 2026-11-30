@@ -103,6 +103,11 @@ Research summary 2026-11-28 (paths under `docs/previous_analysis/`):
   event) is not unique in the signal samples), so SignalRegionStudy `sample_reader` aligns by entry; the event key is
   only a check. Score files go to our SKNanoOutput on /pnfs for the KNU chain (or the chain runs locally). No PyG in
   SKNano's environments.
+  Confirmed (user, 2026-12-01) against inference inside SKNano: offline keeps retraining cheap (rescoring in minutes,
+  no production), scores only the mA points used (parametric network: 23 MC or 376 grid points), reuses the tested
+  fold / band routing; SKNano inference (libtorch or ONNX, k-NN EdgeConv export) only for a final round once the
+  networks are frozen. Input trees: production `Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_HcToWAObj` (SKNano
+  1114328, submitted 2026-12-01 00:23).
 - **P10 environment: a separate env `PNet`** (NanoV15 reverted: triton needs gcc < 16, which broke ROOT's interpreter).
   `PNet` (local, `config/env/PNet_local_explicit.txt`): python 3.14, pytorch 2.14.1 (cuda134_mkl), pytorch_geometric
   2.8.1, pytorch_cluster 1.6.3 (CUDA 13.4), triton 3.7.1, cuda-cudart-dev 13.5, uproot 5.7.8, awkward, numpy,
