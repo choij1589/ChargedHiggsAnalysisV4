@@ -98,7 +98,7 @@
     "muon": 0.04622387715335208
    }
   },
-  "TTZ": {
+  "SB": {
    "conversion_MC_converted_lepton": {
     "electron": 4.237365096283611,
     "muon": 5.309442583762575
@@ -123,7 +123,7 @@
    }
   }
  },
- "TTZ": {
+ "SB": {
   "yields": {
    "data": 651.0,
    "nonprompt": 392.81646814662963,

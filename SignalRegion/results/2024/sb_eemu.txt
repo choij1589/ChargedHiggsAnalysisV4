@@ -1,12 +1,12 @@
 SB_eemu fit tests (SignalRegion/python/plotSBeemu.py): saturated GoF, background-only fit
 
-pair_mass    bins 13: q_data    6.80, toys  12.96 +-  5.03 (n 500), p = 0.920 (Gaussian 0.890)
-    largest pulls: CMS_B2G25013_nonprompt_el_2024 -0.67 +- 0.70, CMS_B2G25013_nonprompt_mu_2024 -0.15 +- 0.75, CMS_B2G25013_Norm_ttZ +0.08 +- 0.98, CMS_B2G25013_Norm_conversion_SBeemu_2024 -0.08 +- 0.99; max |MC-stat pull| 0.87
-trilep_mass  bins  9: q_data   12.84, toys   9.04 +-  4.12 (n 500), p = 0.168 (Gaussian 0.178)
-    largest pulls: CMS_B2G25013_nonprompt_mu_2024 -0.82 +- 0.71, CMS_B2G25013_Norm_ttZ +0.31 +- 0.98, CMS_B2G25013_Norm_others +0.31 +- 1.02, CMS_B2G25013_Norm_WZ +0.18 +- 1.00; max |MC-stat pull| 1.17
-nonZLep_pt   bins 11: q_data    8.64, toys  10.76 +-  4.69 (n 500), p = 0.626 (Gaussian 0.675)
-    largest pulls: CMS_B2G25013_nonprompt_mu_2024 -1.12 +- 0.67, CMS_B2G25013_nonprompt_el_2024 +0.39 +- 0.75, CMS_B2G25013_Norm_others +0.32 +- 1.02, CMS_B2G25013_Norm_ttZ +0.19 +- 0.99; max |MC-stat pull| 0.98
-jets_size    bins  5: q_data    6.30, toys   5.17 +-  3.21 (n 500), p = 0.284 (Gaussian 0.362)
-    largest pulls: CMS_B2G25013_nonprompt_mu_2024 -0.59 +- 0.77, CMS_B2G25013_nonprompt_el_2024 -0.34 +- 0.81, CMS_B2G25013_Norm_ttZ +0.30 +- 0.95, CMS_B2G25013_Norm_others +0.12 +- 0.98; max |MC-stat pull| 0.74
-bjets_size   bins  2: q_data    5.78, toys   1.96 +-  2.01 (n 500), p = 0.046 (Gaussian 0.029)
-    largest pulls: CMS_B2G25013_nonprompt_mu_2024 -0.69 +- 0.78, CMS_B2G25013_Norm_ttZ +0.50 +- 0.97, CMS_B2G25013_nonprompt_el_2024 -0.32 +- 0.88, CMS_B2G25013_Norm_WZ -0.19 +- 0.98; max |MC-stat pull| 0.72
+pair_mass    bins 13: q_data    6.76, toys  13.01 +-  5.25 (n 500), p = 0.912 (Gaussian 0.883)
+    largest pulls: CMS_B2G25013_nonprompt_el_2024 -0.68 +- 0.70, CMS_pileup_13p6TeV -0.18 +- 0.94, CMS_B2G25013_nonprompt_mu_2024 -0.15 +- 0.76, CMS_B2G25013_Norm_ttZ +0.07 +- 0.98; max |MC-stat pull| 0.85
+trilep_mass  bins  9: q_data   12.64, toys   8.90 +-  4.10 (n 500), p = 0.180 (Gaussian 0.181)
+    largest pulls: CMS_B2G25013_nonprompt_mu_2024 -0.81 +- 0.72, CMS_B2G25013_Norm_ttZ +0.30 +- 0.99, CMS_B2G25013_Norm_others +0.29 +- 1.02, CMS_eff_e_id_13p6TeV +0.22 +- 0.98; max |MC-stat pull| 1.19
+nonZLep_pt   bins 11: q_data    8.58, toys  11.16 +-  4.49 (n 500), p = 0.694 (Gaussian 0.718)
+    largest pulls: CMS_B2G25013_nonprompt_mu_2024 -1.12 +- 0.68, CMS_B2G25013_nonprompt_el_2024 +0.37 +- 0.76, CMS_B2G25013_Norm_others +0.31 +- 1.02, CMS_B2G25013_Norm_ttZ +0.19 +- 0.99; max |MC-stat pull| 0.98
+jets_size    bins  5: q_data    5.94, toys   5.09 +-  3.16 (n 500), p = 0.344 (Gaussian 0.393)
+    largest pulls: CMS_scale_j_2024 +0.62 +- 0.92, CMS_B2G25013_nonprompt_mu_2024 -0.61 +- 0.77, CMS_B2G25013_nonprompt_el_2024 -0.38 +- 0.82, CMS_B2G25013_Norm_ttZ +0.22 +- 0.96; max |MC-stat pull| 0.69
+bjets_size   bins  2: q_data    4.62, toys   1.93 +-  1.85 (n 500), p = 0.094 (Gaussian 0.072)
+    largest pulls: CMS_btag_fixedWP_bc_correlated_13p6TeV +0.92 +- 0.87, CMS_B2G25013_nonprompt_mu_2024 -0.71 +- 0.78, CMS_B2G25013_nonprompt_el_2024 -0.39 +- 0.89, CMS_B2G25013_Norm_ttZ +0.37 +- 0.97; max |MC-stat pull| 0.52

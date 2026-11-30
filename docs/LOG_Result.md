@@ -2,6 +2,21 @@
 
 Decisions and findings for the Results section of AN-26-267 (expected limits, Combine diagnostics). Newest entry first.
 
+## 2026-12-01 (SB eemu fit tests with the full shape systematics)
+
+- **Input:** production `Run2E1Mu_SRTree_RunSyst_HcToWABTagEff` (SKNano 1114328: region SB, `SB_2E1MU_<lane>` RNTuples with
+  every SR lane and weight field; `KNU/hcto_prod/submit_sb_eemu.sh`, 3-file test passed: tree weight sum = histogram
+  integral). measEEMu.py on it (now on `histutils`): identical numbers (ZG SF 0.648 +- 0.151, SB data / prediction 0.95).
+- **Cards** (`SignalRegion/python/sbEEMu.py`, rewritten): templates from the SB RNTuples; every non-signal nuisance of the
+  SR1E2Mu config as a shape (18: pileup, muon / electron scale, resolution, ID, reco, trigger, JES, JER, unclustered MET,
+  4 b tag, nonprompt el / mu) + lumi / normalization lnN + conversion SF 23%; autoMCStats 5 (as the SR). The lnN proxies
+  of 2026-11-30 are gone (both electrons and the e e mu b-tag migrations are now modelled).
+- **Saturated GoF** (500 frequentist toys): m(ee) p = 0.91, m(eemu) 0.18, muon pT 0.69, N_jets 0.34, **N_b 0.094**
+  (was 0.046 with the proxies; Gaussian 0.88 / 0.18 / 0.72 / 0.39 / 0.07). N_b: the b-tag bc-correlated nuisance pulls
+  +0.92 +- 0.87 (moves events from N_b = 1 to >= 2), JES +0.62 in N_jets; nonprompt_mu -0.15 to -1.12, ttZ norm +0.07 to
+  +0.37; MC-stat pulls <= 1.19. All five observables pass (p > 0.05).
+- Results `SignalRegion/results/2024/sb_eemu.{txt,json}`, plots `SignalRegion/plots/AN/2024/SB_eemu/gof_<obs>.png`.
+
 ## 2026-11-30 (AN redundancy pass, an-writer)
 
 - **Request (user):** remove repeated numbers/statements, history narration, resolved or duplicate TODOs, and overlong captions; no change of values, physics content, \ref'd labels, SB eemu subsection, SB eemu GoF paragraph, or ParticleNet subsections. Not committed. Build: 170 -> 166 pages, no undefined or multiply defined references.
