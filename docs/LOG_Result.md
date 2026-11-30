@@ -2,6 +2,35 @@
 
 Decisions and findings for the Results section of AN-26-267 (expected limits, Combine diagnostics). Newest entry first.
 
+## 2026-12-01 (AN: SB eemu GoF with the full shape systematics; redundancy fixes, an-writer)
+
+- **Result.tex** (`ssec:Impacts`, SB eemu GoF): model description rewritten (templates from the `SB_2E1MU_<lane>` RNTuples
+  of SKNano 1114328; SR1E2Mu nuisances without the signal-only ones: 9 lnN incl. conversion SF 23%, 18 shapes;
+  electron SFs on both electrons, `TriLepton.cc:758-764`; autoMCStats 5 as the SR). lnN-proxy text, one-electron remark
+  and the TODO "systematic lanes for e e mu" removed. `tab:SBeemuGoF` from `sb_eemu.json` (2026-12-01 08:20):
+  q_data 6.8 / 12.6 / 8.6 / 5.9 / 4.6, toys 13.0+-5.3 / 8.9+-4.1 / 11.2+-4.5 / 5.1+-3.2 / 1.9+-1.8, p 0.91 / 0.18 / 0.69 /
+  0.34 / 0.094 (Gaussian 0.88 / 0.18 / 0.72 / 0.39 / 0.072); N_b p binomial +-0.013. N_b paragraph: prefit bins unchanged
+  (0.89 / 1.16), btag bc-correlated changes the N_b >= 2 prediction by +-5.4% and N_b = 1 by < 0.2% (shapes.root),
+  pulled +0.92 (sigma 0.87). Pull paragraph: nonprompt_mu -0.15 to -1.12 (0.68-0.78), nonprompt_el -0.68 to +0.37
+  (0.70-0.89), ttZ +0.07 to +0.37, JES +0.62 in N_jets, others <= 0.31; pileup constrained to 0.78 in m(eemu), all others
+  >= 0.90; MC-stat <= 1.19. The "five independent tests, 23%" sentence dropped (all pass). Five GoF PNGs replaced
+  (byte-identical to `SignalRegion/plots/AN/2024/SB_eemu/`).
+- **Finding:** the unclustered-MET Up/Down templates equal the nominal in every bin of all five cards (no MET in the SB
+  selection or observables); muon resolution is also null in m(ee), N_jets, N_b. Stated in the AN for MET only.
+- **BkgEst.tex**: SB figures now `Figures/BkgEst/2024/SBeemu/2E1MU_SB_postSF_{pair_mass,trilep_mass,nonZLep_pt}.png`
+  (old `2E1MU_TTZ_postSF_*` copies deleted; md5 identical); ZG e e mu figures re-copied (identical). %% src lines moved
+  to production `Run2E1Mu_SRTree_RunSyst_HcToWABTagEff` and `eemu.json#SB` (numbers unchanged). The implementation
+  paragraph of `ssec:BkgEst_SBeemu` ("histograms only, nominal; systematic variations not run") rewritten: SB RNTuples
+  with the SR content and variations, input of the GoF.
+- **Dataset.tex** (`ssec:MCmodelling`): MC weight corrected to sigma B L s / sum s with s the sign of the generator weight
+  (`AnalyzerCoreWeights.cc:297-317`, `AnalyzerCore.h:336` defaults usesign = true), as `ssec:EventWeights`.
+- **Conclusion.tex**: SB eemu GoF removed from the next steps; one sentence with the result (p 0.094-0.91) added after the
+  B2G tests. **ChangeLog.tex**: "normalization proxies" remark removed. **Appendix/EventSel.tex**: TODO points to the
+  `2E1MU_SB_postSF_*` plots.
+- Build: 166 pages, no undefined or multiply defined references. Not committed.
+- **Open:** none new. Still open: which conversion SF applies to e e mu (PLAN 3.4), chi2 tests of the SB distributions
+  (PLAN 3).
+
 ## 2026-12-01 (SB eemu fit tests with the full shape systematics)
 
 - **Input:** production `Run2E1Mu_SRTree_RunSyst_HcToWABTagEff` (SKNano 1114328: region SB, `SB_2E1MU_<lane>` RNTuples with

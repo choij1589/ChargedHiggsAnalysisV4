@@ -2,6 +2,17 @@
 
 Decisions and findings about the computing setup (KNU, SKNano, storage). Newest entry first. Each entry: date, what was decided or found, why, and where it is implemented.
 
+## 2026-12-01 (SR production with the ParticleNet object fields)
+
+- `KNU/hcto_prod/submit_srobj.sh` (user: "prepare the trees"; P9 offline scoring kept): SKNano 1114328, flags of the final
+  production + label HcToWAObj, 144 jobs (00:23), 87 files, 6.7 GB, copied to local
+  `SKNanoOutput/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_HcToWAObj/2024/`.
+- **Check against the final production** (`compare_production.py`, `HcToWABTagEff` vs `HcToWAObj`): every histogram of the
+  87 files identical, all 1779 RNTuples with the same entries and every common field identical; the only differences are
+  the 14 object fields (lep_*, jet_*, MET_pt/phi) present only in the new trees. RNTuples 1.6 -> 7.2 GB.
+- SB eemu production `Run2E1Mu_SRTree_RunSyst_HcToWABTagEff` (SKNano 1114328, `submit_sb_eemu.sh`) done, 71 files, 1.5 GB,
+  local; results in `LOG_Result.md` 2026-12-01.
+
 ## 2026-11-30 (after the KNU downtime: TrainTree test, validation of the optimized analyzers)
 
 - KNU back 11/30 ~17:50. `submit_train_test.sh` (the first launch died silently: `set -u` + `source setup.sh`; removed):
