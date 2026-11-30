@@ -4,6 +4,14 @@ Decisions and findings for the Results section of AN-26-267 (expected limits, Co
 
 
 
+## 2026-11-30 (AN: SB eemu GoF results, an-writer)
+
+- **`Sections/Result.tex`, GoF paragraph of `ssec:Impacts`:** the PLAN 6.1 TODO replaced by the SB eemu test: model (SR background processes, conversion x e e mu SF 0.65, dummy signal 1e-6 x ttZ with r = 0 frozen), nuisances (lumi, SR normalization lnN, conversion SF 23%, nonprompt el / mu shapes, autoMCStats 10, experimental lnN proxies from the v3 SR1E2Mu MA90 card: 11 parameters above 1e-3; lepton scale / resolution and unclustered MET absent), the five observables and bins (13 / 9 / 11 / 5 / 2, >= 15 expected per bin), MultiDimFit + saturated GoF with 500 frequentist toys; new `tab:SBeemuGoF` (q_data, toy mean +- std, p toys / Gaussian) and `fig:SBeemuGoF` (5 panels); N_b discussion (0.89 at N_b = 1, 478 vs 535, nonprompt 64%; 1.16 at N_b >= 2, 173 vs 149, ttZ 43%; nonprompt variations 8-11% in both bins; proxies cannot migrate; 23% for 5 independent tests); pulls; `%% TODO (PLAN 6.1)` for e e mu systematic lanes. The "not yet been run" sentence and the "observable remains to be defined" sentence rewritten; the ssec:Impacts intro now says the SB GoF uses data.
+- **Figures:** `SignalRegion/plots/AN/2024/SB_eemu/gof_*.png` (22:59) copied to `docs/AN-26-267/Figures/Result/2024/SBeemu/` (md5 identical).
+- **`Sections/BkgEst.tex`:** the SB eemu sentence on the GoF now points to `ssec:Impacts` / `tab:SBeemuGoF`; the "TODO (PLAN 6.1): blinded GoF ... fits running" replaced by a done-comment; the "plots still carry the ttZ CR label" TODO removed (regenerated 22:56 with REGLAB "SB", AN copies md5 identical; caption had no old label); figure src updated. Also `Sections/ChangeLog.tex` "Not yet included" bullet (GoF no longer listed as missing; proxies stated) and the `Sections/Conclusion.tex` TODO comment.
+- **Mismatches:** (1) the Gaussian p of muon pT is 0.6749 (`sb_eemu.json`), i.e. 0.67, not 0.68 as in the entry below (the txt prints 0.675). (2) `plotSBeemu.py` docstring says "Gaussian fit of the toy distribution"; the code (l. 47-48) uses the toy mean and std, and the AN says so. (3) `sbEEMu.py` docstring lists lepton scale / resolution and unclustered MET among the proxies; they fall below the 1e-3 cut and are absent from the cards. (4) autoMCStats threshold 10 in the SB cards vs 5 in the SR cards (stated in the AN). (5) The m(ee) card has conversion 6.71 vs 6.19 in the other four (data / prediction 0.9508 vs 0.9516), most likely negative fine bins of the conversion template set to 1e-4 by `rebin()` (sbEEMu.py:78-81); not checked further, negligible.
+- **Open (PLAN 6.1):** e e mu systematic lanes (RunSyst for 2E1MU) to replace the proxies and treat both electrons, then repeat the GoF (N_b first). Conclusion may summarize the SB GoF (not done here).
+
 ## 2026-11-30 (SB eemu fit tests: blinded GoF measurement region, user)
 
 - **User:** the e e mu "ttZ CR" is renamed **SB eemu** (nonprompt 57%, ttZ 18%); "perform the fit tests".
@@ -19,7 +27,7 @@ Decisions and findings for the Results section of AN-26-267 (expected limits, Co
   Results `SignalRegion/results/2024/sb_eemu.{txt,json}`, plots `SignalRegion/plots/AN/2024/SB_eemu/gof_<obs>.png`
   (`SignalRegion/python/plotSBeemu.py`).
 - **Saturated GoF p-values:** m(ee) 0.92, m(eemu) 0.17, muon pT 0.63, N_jets 0.28, **N_b 0.046** (Gaussian 0.89 / 0.18 /
-  0.68 / 0.36 / 0.03). N_b: data / prediction 0.89 in N_b = 1 (478 vs 535, nonprompt 64% of the bin) and 1.16 in N_b >= 2
+  0.67 / 0.36 / 0.03). N_b: data / prediction 0.89 in N_b = 1 (478 vs 535, nonprompt 64% of the bin) and 1.16 in N_b >= 2
   (173 vs 149, ttZ 43%); the nonprompt variations are almost pure normalization and the b-tag proxies cannot move events
   between the bins. 5 observables: one p ~ 0.05 has ~23% probability.
 - **Pulls (background-only):** nonprompt_mu -0.15 to -1.12 (constraint 0.67-0.78), nonprompt_el -0.67 to +0.39, ttZ

@@ -10,8 +10,8 @@ e e mu ZG SF 0.648, TriLepton/results/2024/eemu.json), others (the remaining pro
 Nuisances: lumi_2024 1.016 and the normalization lnN of the SR cards (WZ 12%, ZZ 4.2%, ttW 12%, ttZ 7.5%, ttH 10%,
 tZq 3.5%, others 50%), the conversion SF (its total uncertainty), nonprompt el / mu shapes (the fake-rate variation lanes);
 **experimental uncertainties as lnN proxies**: the e e mu histograms exist only in the Central lane, so each experimental
-shape nuisance of the SR1E2Mu card (v3, MHc130_MA90: pileup, lepton ID / reco / trigger / scale / resolution, b tagging,
-JES / JER, unclustered MET) enters as an asymmetric lnN with its normalization effect per process in SR1E2Mu (the
+shape nuisance of the SR1E2Mu card (v3, MHc130_MA90) with a normalization effect > 0.1% enters as an asymmetric lnN
+(11 in practice: b tagging, electron ID / reco / trigger, muon ID, pileup, JES, JER) with its normalization effect per process in SR1E2Mu (the
 electron terms counted once; e e mu has two electrons, so they are underestimated); autoMCStats 10.
 Observables (binning: merged so that every bin has >= 15 expected events): m(ee), m(e e mu), pT of the non-Z lepton (the
 muon), N_jets, N_b.

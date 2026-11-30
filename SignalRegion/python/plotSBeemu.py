@@ -4,7 +4,7 @@ the background-only nuisance pulls, per observable.
   python SignalRegion/python/plotSBeemu.py [--style an|pw]
 
 Input: SKNanoOutput/SignalRegionStudy/2024/SB_eemu/<obs>/ (higgsCombine.gof.{data,toys}.*, multidimfit.bonly.root).
-p-value: fraction of toys with q >= q_data, and from a Gaussian fit of the toy distribution (B2G recommendation).
+p-value: fraction of toys with q >= q_data, and from a Gaussian with the toy mean and standard deviation (B2G recommendation: Gaussian approximation).
 Pulls: (theta_hat - theta_0) / sigma_prefit = theta_hat for the normalized nuisances; constraint = post-fit sigma.
 Outputs: SignalRegion/results/2024/sb_eemu.{txt,json}; plots SignalRegion/plots/<AN|PW>/2024/SB_eemu/gof_<obs>.
 NanoV15 environment.
