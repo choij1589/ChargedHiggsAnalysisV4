@@ -10,6 +10,8 @@ renormalized), deterministically from a hash of (sample, channel, entry, event);
 Calibration, as before: (1) nJets shape weight genuine / promoted (unit-normalized, bins 2, 3, 4, 5, >= 6); (2) (pT, |eta|)
 weight of each promoted b jet from the unit-normalized 2D ratio of the inclusive genuine b jets and the nJets-reweighted
 promoted b jets (b-tag efficiency binning), product over the promoted jets.
+Optional cap (classes.json promotion.max_ratio): at most max_ratio x n_genuine promoted events, a uniform deterministic
+subsample after the calibration (user 2026-11-30: 3, to bound the epoch time; the class weight is unchanged).
 Normalization per (sample, channel): genuine + promoted carry the genuine yield Y_gen, split by event count
 (genuine w x n_g / (n_g + n_p); promoted w_cal x (Y_gen / sum w_cal) x n_p / (n_g + n_p)), so the per-event weights stay
 comparable and the WZ / ZZ composition of the class is the genuine one.
@@ -143,13 +145,23 @@ def calibrate(gen, zero, isb_p):
     return w_nj, w_pe, {"njets_weight": wnj_tab.tolist(), "pteta_weight": wpe_tab.tolist()}
 
 
-def run(gen, zero, sample, ch_id):
+def run(gen, zero, sample, ch_id, max_ratio=None):
     """Promote and calibrate one (sample, channel). gen / zero: dicts with arr, w, entry.
-    Returns (promoted arr, promoted weights, genuine weight scale, info)."""
+    max_ratio: keep at most max_ratio x n_genuine promoted events (uniform, deterministic subsample by a hash of
+    (sample, channel, entry, event); the calibration tables use all zero-b events).
+    Returns (promoted arr, promoted weights, genuine weight scale, kept entries, info)."""
     t = measure(gen)
     isb_p, nb_p = promote(zero, t, sample, ch_id)
     w_nj, w_pe, cal = calibrate(gen, zero, isb_p)
     w_cal = zero["w"] * w_nj * w_pe
+    n_all = len(w_cal)
+    keep = np.ones(n_all, bool)
+    if max_ratio and n_all > max_ratio * len(gen["w"]):
+        u = uniform_hash(sample + "#subsample", ch_id, zero["entry"],
+                         ak.to_numpy(zero["arr"]["event"]).astype(np.uint64), 9)
+        keep = u < max_ratio * len(gen["w"]) / n_all
+        zero = {"arr": zero["arr"][keep], "w": zero["w"][keep], "entry": zero["entry"][keep]}
+        isb_p, nb_p, w_nj, w_pe, w_cal = isb_p[keep], nb_p[keep], w_nj[keep], w_pe[keep], w_cal[keep]
     ng, npr = len(gen["w"]), len(w_cal)
     ygen = gen["w"].sum()
     f_g, f_p = ng / (ng + npr), npr / (ng + npr)
@@ -157,11 +169,11 @@ def run(gen, zero, sample, ch_id):
     arr = ak.with_field(zero["arr"], isb_p, "jet_isBtagged")
     arr = ak.with_field(arr, nb_p.astype(ak.to_numpy(zero["arr"]["nBJets"]).dtype), "nBJets")
     nb_gen = ak.to_numpy(ak.sum(ak.values_astype(gen["arr"]["jet_isBtagged"], bool), axis=1))
-    info = {"n_genuine": ng, "n_promoted": npr, "Y_genuine": float(ygen), "genuine_scale": f_g,
+    info = {"n_genuine": ng, "n_promoted": npr, "n_zero_b": n_all, "max_ratio": max_ratio, "Y_genuine": float(ygen), "genuine_scale": f_g,
             "p1": {str(k): v for k, v in t["p1"].items()},
             "rank1": {str(k): (v / v.sum()).round(4).tolist()[:8] if v.sum() > 0 else [] for k, v in t["rank1"].items()},
             "nb_fraction_genuine": {"1": float(gen["w"][nb_gen == 1].sum() / ygen), "2+": float(gen["w"][nb_gen >= 2].sum() / ygen)},
             "nb_fraction_promoted": {"1": float(w_prom[nb_p == 1].sum() / w_prom.sum()), "2": float(w_prom[nb_p == 2].sum() / w_prom.sum())},
             "w_nj_range": [float(w_nj.min()), float(w_nj.max())], "w_pteta_range": [float(w_pe.min()), float(w_pe.max())],
             **cal}
-    return arr, w_prom, f_g, info
+    return arr, w_prom, f_g, zero["entry"], info

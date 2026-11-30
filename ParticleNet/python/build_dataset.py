@@ -208,16 +208,17 @@ def main():
         gen, zero, sample, ch = pr.get("gen"), pr["zero"], pr["sample"], pr["ch"]
         if gen is None or not len(zero["w"]):
             continue
-        parr, pw, f_g, info = promotion.run(gen, zero, sample, pnet_io.CHANNEL_ID[ch])
+        pcfg = pr["cls"]["promotion"] if isinstance(pr["cls"]["promotion"], dict) else {}
+        parr, pw, f_g, pentry, info = promotion.run(gen, zero, sample, pnet_io.CHANNEL_ID[ch], pcfg.get("max_ratio"))
         gen["w"] = gen["w"] * f_g
         name = sample + "#promoted"
         if name not in samples:
             samples.append(name)
             sstats[name] = {"class": pr["cls"]["name"], "file": sstats[sample]["file"], "channels": {}}
-        sstats[name]["channels"][ch] = {"read": len(zero["w"]), "selected": len(pw), "sumw": float(pw.sum())}
+        sstats[name]["channels"][ch] = {"read": len(zero["w"]), "selected": len(pw), "sumw": float(pw.sum())}  # read = zero-b
         sstats[sample]["channels"][ch]["sumw_after_promotion"] = float(gen["w"].sum())
         blocks.append({"cls": pr["cls"], "sample": name, "si": samples.index(name), "ip": -1, "ch": ch, "arr": parr,
-                       "w": pw, "entry": zero["entry"], "ec": pnet_io.event_columns(parr)})
+                       "w": pw, "entry": pentry, "ec": pnet_io.event_columns(parr)})
         promo_info.setdefault(sample, {})[ch] = info
         logging.info("promotion %s %s: genuine %d (scale %.3f), promoted %d, weights nJets %s, pT-eta %s", sample, ch,
                      info["n_genuine"], f_g, info["n_promoted"], info["w_nj_range"], info["w_pteta_range"])
