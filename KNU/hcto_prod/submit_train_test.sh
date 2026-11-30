@@ -9,7 +9,7 @@
 #    applies the same prescales offline).
 # Output: /pnfs/knu.ac.kr/data/cms/store/user/choij/SKNanoOutput/TriLepton/Run1E2Mu_Run3Mu_TrainTree_TrainTest/2024/
 # Run detached on knu1:  nohup setsid bash submit_train_test.sh > submit_train_test.out 2>&1 &
-set -u
+# no set -u: setup.sh reads unset variables (the shell exits silently while sourcing it)
 LOG=/d0/scratch/choij/hcto_prod/build_train_test.log
 cd /d0/scratch/choij/SKNanoAnalyzer || exit 1
 echo "== $(date) git"; git status --short; git log --oneline -1
