@@ -104,6 +104,12 @@ def train_one(net, data, meta, cfg, out_dir, device, max_epochs=None, compile_mo
     p_3 = T(data["p_is3mu"], torch.bool)
     tr_idx = torch.nonzero(T(split == 0, torch.bool)).view(-1)
     es_idx = torch.nonzero(T(split == 1, torch.bool)).view(-1)
+    # fixed shuffle of the ES pairs: the data set is ordered by class and sample, and the ES loss is the mean of
+    # per-batch losses (and the DisCo term is per batch), so unshuffled ES batches hold one class each and the
+    # largest class dominates the ES loss (found 2026-11-30 with the promoted diboson, 68% of the ES pairs)
+    g_es = torch.Generator(device=device)
+    g_es.manual_seed(seed + 1000)
+    es_idx = es_idx[torch.randperm(len(es_idx), device=device, generator=g_es)]
 
     model = make_model(mcfg, device)
     use_compile = tcfg["compile"] if compile_model is None else compile_model

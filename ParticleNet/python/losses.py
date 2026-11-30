@@ -38,8 +38,12 @@ class DiscoLoss(torch.nn.Module):
         ce = (F.cross_entropy(logits, y, reduction="none") * w).sum() / w.abs().sum().clamp(min=1e-8)
         s = torch.softmax(logits, 1)[:, 0]
         bkg = (y != 0).to(w.dtype)
-        w1 = w * bkg
-        w2 = w * bkg * is3mu.to(w.dtype)
+        # |w| in the decorrelation term: a weighted distance correlation needs non-negative weights (with signed
+        # weights the batch normalization sum can be ~0 or negative -> nan; found 2026-11-30, belowZ, 3MU term);
+        # the cross entropy keeps the signed weights
+        wa = w.abs()
+        w1 = wa * bkg
+        w2 = wa * bkg * is3mu.to(w.dtype)
         dc1 = distance_correlation(s, d1, w1)
         dc2 = distance_correlation(s, d2, w2)
         loss = ce + self.lam * (dc1 + dc2)

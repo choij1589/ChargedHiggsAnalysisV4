@@ -51,6 +51,7 @@ import awkward as ak
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pnet_io  # noqa: E402
 from bands import Bands, draw_mA, uniform_hash  # noqa: E402
+import promotion  # noqa: E402
 from windows import Windows  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -153,7 +154,7 @@ def main():
             jobs += [(cls, ccfg["signal_pattern"].format(masspoint=p), i) for i, p in enumerate(win.names)]
         else:
             jobs += [(cls, s, -1) for s in cls["samples"]]
-    blocks, samples, sstats = [], [], {}
+    blocks, samples, sstats, promo = [], [], {}, []
     for cls, sample, ip in jobs:
         f = path(sample)
         st = {"class": cls["name"], "file": f, "channels": {}}
@@ -188,16 +189,44 @@ def main():
             if cls.get("drop_nonpositive"):
                 cst["dropped_nonpositive"] = int((m & (w <= 0)).sum())
                 m &= w > 0
+            if cls.get("promotion"):  # zero-b events of the same sample and channel, promoted below
+                mz = ak.to_numpy(arr["allTight"]).astype(bool) & (ak.to_numpy(arr["nBJets"]) == 0)
+                promo.append({"cls": cls, "sample": sample, "ch": ch, "zero": {"arr": arr[mz], "w": w[mz],
+                              "entry": np.nonzero(mz)[0]}})
             entry = np.nonzero(m)[0]
             arr, w = arr[m], w[m]
             cst["selected"], cst["sumw"] = len(arr), float(w.sum())
             if len(arr):
                 blocks.append({"cls": cls, "sample": sample, "si": si, "ip": ip, "ch": ch, "arr": arr, "w": w,
                                "entry": entry, "ec": pnet_io.event_columns(arr)})
+                if cls.get("promotion"):
+                    promo[-1]["gen"] = blocks[-1]
+
+    # ---- rank-based b-jet promotion of zero-b events (promotion.py; per sample and channel)
+    promo_info = {}
+    for pr in promo:
+        gen, zero, sample, ch = pr.get("gen"), pr["zero"], pr["sample"], pr["ch"]
+        if gen is None or not len(zero["w"]):
+            continue
+        parr, pw, f_g, info = promotion.run(gen, zero, sample, pnet_io.CHANNEL_ID[ch])
+        gen["w"] = gen["w"] * f_g
+        name = sample + "#promoted"
+        if name not in samples:
+            samples.append(name)
+            sstats[name] = {"class": pr["cls"]["name"], "file": sstats[sample]["file"], "channels": {}}
+        sstats[name]["channels"][ch] = {"read": len(zero["w"]), "selected": len(pw), "sumw": float(pw.sum())}
+        sstats[sample]["channels"][ch]["sumw_after_promotion"] = float(gen["w"].sum())
+        blocks.append({"cls": pr["cls"], "sample": name, "si": samples.index(name), "ip": -1, "ch": ch, "arr": parr,
+                       "w": pw, "entry": zero["entry"], "ec": pnet_io.event_columns(parr)})
+        promo_info.setdefault(sample, {})[ch] = info
+        logging.info("promotion %s %s: genuine %d (scale %.3f), promoted %d, weights nJets %s, pT-eta %s", sample, ch,
+                     info["n_genuine"], f_g, info["n_promoted"], info["w_nj_range"], info["w_pteta_range"])
 
     # ---- per band
     os.makedirs(args.out_dir, exist_ok=True)
     shutil.copy(args.bands, os.path.join(args.out_dir, "bands.json"))
+    if promo_info:
+        json.dump(promo_info, open(os.path.join(args.out_dir, "promotion.json"), "w"), indent=1)
     summary = {"bands": {}, "input_dir": os.path.abspath(args.input_dir)}
     member = {}  # (sample, ch) -> [n_events, in band 0, 1, 2] for the background two-band count
     cnames = {c["label"]: c["name"] for c in sorted(ccfg["classes"], key=lambda c: c["label"])}
