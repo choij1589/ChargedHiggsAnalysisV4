@@ -2,6 +2,26 @@
 
 Decisions and findings about the computing setup (KNU, SKNano, storage). Newest entry first. Each entry: date, what was decided or found, why, and where it is implemented.
 
+## 2026-11-30 (after the KNU downtime: TrainTree test, validation of the optimized analyzers)
+
+- KNU back 11/30 ~17:50. `submit_train_test.sh` (first launch died silently: `set -u` + `source setup.sh`; removed):
+  pull + build be6e21f, TriLepton `Run1E2Mu,Run3Mu,TrainTree,TrainTest` on the 38 ParticleNet class samples, 69 jobs, all
+  done by ~20:00; 524 MB, copied to local `SKNanoOutput/TriLepton/Run1E2Mu_Run3Mu_TrainTree_TrainTest/2024/`.
+- **Validation bcb270f (REF) vs be6e21f (NEW): identical.** `submit_val.sh all` (both builds sequential in the one checkout,
+  runs self-contained; checkout back on HcToWA_Run3 be6e21f). Full skims: TriLepton MC (TTLL, WZ, DY 2J, MA90, tWZ) and data
+  (MuonEG, Muon0 era G), ClosFakeRate (TTLL, TTLJ), MeasFakeRate skims (Muon0 / EGamma0 G, QCD 20-30 MuEnr / 30-50 EMEnr);
+  trimmed (job 1, 3 files): DiLepton DiMu / EMu (TrigDZ) / ZEE (TrigSF), MeasFakeRate prompt MC, MeasTrigEff (4 setups),
+  Muon / ElectronTnPProducer. 70 file pairs in 15 comparisons, all bit-identical (histograms bin by bin, RNTuples entry by
+  entry; only `Train_*:prescale` ignored, the new field). No MeasFakeRate MET rounding difference appeared.
+  Performance (TriLepton MC, same jobs): CPU x0.376 in total (TTLL 0.29, tWZ 0.27, DY 0.50, WZ 0.69, MA90 0.44), wall x0.70;
+  peak RSS of the tWZ job 2887 -> 1306 MB (M1). RNTuple size NEW/REF 1.010 (prescale field).
+- QuantObj (half precision, NEW vs NEW+QuantObj): RNTuples 0.824 of the size; all differences within the float16 rounding
+  (eta / phi abs <= 9.8e-4 = half ulp for |x| < 4; masses rel <= 4.9e-4); histograms identical. The relative bound
+  fails only near 0 (subnormal half precision), so eta / phi need the absolute bound (README table updated).
+- Default merge (WZ, hadd -fk404) of the NEW build: 32 RNTuples with entry counts = sum of the job shards, histogram integrals equal.
+- Reports: `scripts/validation/results/20261130/`; outputs local `SKNanoOutput/Validation/`.
+- Prescale script fix: the nonprompt class of `set_train_prescale.py` lacked N_b >= 1 (build_dataset.py `lnt_b` has it).
+
 ## 2026-11-28 evening (HcToWA optimization, local only; PLAN_Optimization)
 
 - **Implemented in SKNano `HcToWA_Run3`** (local clone, compile check `scripts/sknano_check_build.sh`, no new -Wall -Wextra warnings; **not yet built or run on KNU**), one commit per step: 78d0ac2 Tier 0 (M1 Sparse SR/Train RNTuples, C1 TriLepton lepton-count pre-check before the filters, F1 MeasFakeRate PU-lane NaN, F2 opt-in ID-SF / trigger-eff maps, F3 no TrigClosure term), 58158f5 O2 (ZSTD-5 for SR/Train/TnP RNTuples), 4447fa3 Tier 1 CPU (per-event caches, bit-identical), cdc519f Tier 1 consolidation (HcToWABase, `TriLepHists.h`, `TnPCommon.h`), 513d070 O1 as option (TriLepton flag `QuantObj`), f45096c Train prescale (`data/TrainTreePrescale.yaml`, all N = 1). Module 5767 -> 5983 lines (caches + shared headers; the consolidation step itself -241).

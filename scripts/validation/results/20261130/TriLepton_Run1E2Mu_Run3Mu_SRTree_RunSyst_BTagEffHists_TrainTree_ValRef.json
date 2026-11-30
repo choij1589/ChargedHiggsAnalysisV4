@@ -1,0 +1,796 @@
+{
+ "ref_dir": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef",
+ "new_dir": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew",
+ "files": {
+  "2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 357,
+     "identical": 357,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.68,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_0.root",
+    "status": "same",
+    "hist": "0/357",
+    "rnt": "0/32",
+    "entries_ref": 7948,
+    "entries_new": 7948,
+    "mb_ref": 0.8417100000000002,
+    "mb_new": 0.8418760000000001,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 1.68
+   }
+  },
+  "2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_1.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_1.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_1.root",
+   "summary": {
+    "histogram": {
+     "compared": 357,
+     "identical": 357,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.68,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_1.root",
+    "status": "same",
+    "hist": "0/357",
+    "rnt": "0/32",
+    "entries_ref": 7393,
+    "entries_new": 7393,
+    "mb_ref": 0.7825639999999999,
+    "mb_new": 0.782724,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 1.68
+   }
+  },
+  "2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_2.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_2.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_2.root",
+   "summary": {
+    "histogram": {
+     "compared": 357,
+     "identical": 357,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.64,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_2.root",
+    "status": "same",
+    "hist": "0/357",
+    "rnt": "0/32",
+    "entries_ref": 7227,
+    "entries_new": 7227,
+    "mb_ref": 0.768892,
+    "mb_new": 0.76905,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 1.64
+   }
+  },
+  "2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_3.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_3.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_3.root",
+   "summary": {
+    "histogram": {
+     "compared": 357,
+     "identical": 357,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.63,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_3.root",
+    "status": "same",
+    "hist": "0/357",
+    "rnt": "0/32",
+    "entries_ref": 2497,
+    "entries_new": 2497,
+    "mb_ref": 0.28192,
+    "mb_new": 0.28201699999999996,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 1.63
+   }
+  },
+  "2024/Skim_TriLep_TTLL_powheg/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_TTLL_powheg/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_TTLL_powheg/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 195,
+     "identical": 195,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 4.43,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLL_powheg/hists_0.root",
+    "status": "same",
+    "hist": "0/195",
+    "rnt": "0/32",
+    "entries_ref": 161712,
+    "entries_new": 161712,
+    "mb_ref": 16.881932000000003,
+    "mb_new": 16.914958000000002,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 4.43
+   }
+  },
+  "2024/Skim_TriLep_TTLL_powheg/hists_1.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_TTLL_powheg/hists_1.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_TTLL_powheg/hists_1.root",
+   "summary": {
+    "histogram": {
+     "compared": 195,
+     "identical": 195,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 4.95,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLL_powheg/hists_1.root",
+    "status": "same",
+    "hist": "0/195",
+    "rnt": "0/32",
+    "entries_ref": 215211,
+    "entries_new": 215211,
+    "mb_ref": 22.302022,
+    "mb_new": 22.372609000000004,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 4.95
+   }
+  },
+  "2024/Skim_TriLep_TTLL_powheg/hists_2.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_TTLL_powheg/hists_2.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_TTLL_powheg/hists_2.root",
+   "summary": {
+    "histogram": {
+     "compared": 195,
+     "identical": 195,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 4.97,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLL_powheg/hists_2.root",
+    "status": "same",
+    "hist": "0/195",
+    "rnt": "0/32",
+    "entries_ref": 227586,
+    "entries_new": 227586,
+    "mb_ref": 23.599418,
+    "mb_new": 23.670631,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 4.97
+   }
+  },
+  "2024/Skim_TriLep_TTLL_powheg/hists_3.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_TTLL_powheg/hists_3.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_TTLL_powheg/hists_3.root",
+   "summary": {
+    "histogram": {
+     "compared": 195,
+     "identical": 195,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 7.95,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLL_powheg/hists_3.root",
+    "status": "same",
+    "hist": "0/195",
+    "rnt": "0/32",
+    "entries_ref": 245318,
+    "entries_new": 245318,
+    "mb_ref": 25.388287000000002,
+    "mb_new": 25.492891,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 7.95
+   }
+  },
+  "2024/Skim_TriLep_TTLL_powheg/hists_4.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_TTLL_powheg/hists_4.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_TTLL_powheg/hists_4.root",
+   "summary": {
+    "histogram": {
+     "compared": 195,
+     "identical": 195,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 6.54,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLL_powheg/hists_4.root",
+    "status": "same",
+    "hist": "0/195",
+    "rnt": "0/32",
+    "entries_ref": 215824,
+    "entries_new": 215824,
+    "mb_ref": 22.393188000000002,
+    "mb_new": 22.456037000000002,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 6.54
+   }
+  },
+  "2024/Skim_TriLep_TTLL_powheg/hists_5.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_TTLL_powheg/hists_5.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_TTLL_powheg/hists_5.root",
+   "summary": {
+    "histogram": {
+     "compared": 195,
+     "identical": 195,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 6.61,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLL_powheg/hists_5.root",
+    "status": "same",
+    "hist": "0/195",
+    "rnt": "0/32",
+    "entries_ref": 223335,
+    "entries_new": 223335,
+    "mb_ref": 23.174115999999998,
+    "mb_new": 23.246219,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 6.61
+   }
+  },
+  "2024/Skim_TriLep_TTLL_powheg/hists_6.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_TTLL_powheg/hists_6.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_TTLL_powheg/hists_6.root",
+   "summary": {
+    "histogram": {
+     "compared": 195,
+     "identical": 195,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.43,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLL_powheg/hists_6.root",
+    "status": "same",
+    "hist": "0/195",
+    "rnt": "0/32",
+    "entries_ref": 25796,
+    "entries_new": 25796,
+    "mb_ref": 2.7586989999999996,
+    "mb_new": 2.758882999999999,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 1.43
+   }
+  },
+  "2024/Skim_TriLep_TTToHcToWAToMuMu-MHc130_MA90/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_TTToHcToWAToMuMu-MHc130_MA90/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_TTToHcToWAToMuMu-MHc130_MA90/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 195,
+     "identical": 195,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 13.7,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTToHcToWAToMuMu-MHc130_MA90/hists_0.root",
+    "status": "same",
+    "hist": "0/195",
+    "rnt": "0/32",
+    "entries_ref": 1139115,
+    "entries_new": 1139115,
+    "mb_ref": 129.548658,
+    "mb_new": 130.81196100000003,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 13.7
+   }
+  },
+  "2024/Skim_TriLep_WZto3LNu/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_WZto3LNu/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_WZto3LNu/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 195,
+     "identical": 195,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 12.26,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_WZto3LNu/hists_0.root",
+    "status": "same",
+    "hist": "0/195",
+    "rnt": "0/32",
+    "entries_ref": 968625,
+    "entries_new": 968625,
+    "mb_ref": 94.11654,
+    "mb_new": 94.787973,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 12.26
+   }
+  },
+  "2024/Skim_TriLep_WZto3LNu/hists_1.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_WZto3LNu/hists_1.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_WZto3LNu/hists_1.root",
+   "summary": {
+    "histogram": {
+     "compared": 195,
+     "identical": 195,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 10.47,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_WZto3LNu/hists_1.root",
+    "status": "same",
+    "hist": "0/195",
+    "rnt": "0/32",
+    "entries_ref": 970908,
+    "entries_new": 970908,
+    "mb_ref": 94.340919,
+    "mb_new": 95.040311,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 10.47
+   }
+  },
+  "2024/Skim_TriLep_WZto3LNu/hists_2.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_WZto3LNu/hists_2.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_WZto3LNu/hists_2.root",
+   "summary": {
+    "histogram": {
+     "compared": 195,
+     "identical": 195,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 7.64,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_WZto3LNu/hists_2.root",
+    "status": "same",
+    "hist": "0/195",
+    "rnt": "0/32",
+    "entries_ref": 812636,
+    "entries_new": 812636,
+    "mb_ref": 79.15276200000001,
+    "mb_new": 79.67763099999999,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 7.64
+   }
+  },
+  "2024/Skim_TriLep_tWZ_tlepWlep/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef/2024/Skim_TriLep_tWZ_tlepWlep/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew/2024/Skim_TriLep_tWZ_tlepWlep/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 195,
+     "identical": 195,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 32,
+     "identical": 32,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 27.92,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_tWZ_tlepWlep/hists_0.root",
+    "status": "same",
+    "hist": "0/195",
+    "rnt": "0/32",
+    "entries_ref": 12076888,
+    "entries_new": 12076888,
+    "mb_ref": 1198.491013,
+    "mb_new": 1212.3256469999994,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 27.92
+   }
+  }
+ },
+ "only_ref": [],
+ "only_new": [],
+ "performance": {
+  "Skim_TriLep_DYto2Mu_2J_MLL50toInf": {
+   "ref": {
+    "jobs": 4,
+    "events": 45043740.0,
+    "cpu": 3181.775745,
+    "wall": 3067.155808256,
+    "rss_max_mb": 1043.6015625,
+    "event_total": 3014.972828823089,
+    "rntuple_fill": 0.22889308399999983,
+    "correction": 712.5723290841564,
+    "rss_job": "hists_2.root.performance.json",
+    "cpu_per_event_ms": 0.07063746804772428
+   },
+   "new": {
+    "jobs": 4,
+    "events": 45043740.0,
+    "cpu": 1578.78218,
+    "wall": 1455.1196667430002,
+    "rss_max_mb": 1052.57421875,
+    "event_total": 1407.3986930735148,
+    "rntuple_fill": 0.2955933500000001,
+    "correction": 23.45657465600007,
+    "rss_job": "hists_2.root.performance.json",
+    "cpu_per_event_ms": 0.03504997986401662
+   }
+  },
+  "Skim_TriLep_TTLL_powheg": {
+   "ref": {
+    "jobs": 7,
+    "events": 195788950.0,
+    "cpu": 20281.98538,
+    "wall": 19920.914356846,
+    "rss_max_mb": 1182.76171875,
+    "event_total": 19647.086165879417,
+    "rntuple_fill": 11.588853416999978,
+    "correction": 5693.339803876983,
+    "rss_job": "hists_3.root.performance.json",
+    "cpu_per_event_ms": 0.1035910626212562
+   },
+   "new": {
+    "jobs": 7,
+    "events": 195788950.0,
+    "cpu": 5863.437809999999,
+    "wall": 15137.653578776,
+    "rss_max_mb": 1172.4609375,
+    "event_total": 14900.204225235564,
+    "rntuple_fill": 12.144357249000029,
+    "correction": 180.65656432199984,
+    "rss_job": "hists_3.root.performance.json",
+    "cpu_per_event_ms": 0.029947746336041945
+   }
+  },
+  "Skim_TriLep_TTToHcToWAToMuMu-MHc130_MA90": {
+   "ref": {
+    "jobs": 1,
+    "events": 284573.0,
+    "cpu": 100.640771,
+    "wall": 99.43016886,
+    "rss_max_mb": 1454.7890625,
+    "event_total": 99.14208544199872,
+    "rntuple_fill": 2.82485170299984,
+    "correction": 9.201905441000468,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.3536553748950182
+   },
+   "new": {
+    "jobs": 1,
+    "events": 284573.0,
+    "cpu": 44.481735,
+    "wall": 45.446888666,
+    "rss_max_mb": 1243.11328125,
+    "event_total": 45.182919423998875,
+    "rntuple_fill": 6.066987058000131,
+    "correction": 5.328346873000065,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.15631045461094342
+   }
+  },
+  "Skim_TriLep_WZto3LNu": {
+   "ref": {
+    "jobs": 3,
+    "events": 33456065.0,
+    "cpu": 5129.950352,
+    "wall": 5050.314977155,
+    "rss_max_mb": 1311.51953125,
+    "event_total": 5005.55668731108,
+    "rntuple_fill": 13.141012773999906,
+    "correction": 645.5616317248348,
+    "rss_job": "hists_1.root.performance.json",
+    "cpu_per_event_ms": 0.15333394264986033
+   },
+   "new": {
+    "jobs": 3,
+    "events": 33456065.0,
+    "cpu": 3552.892567,
+    "wall": 4188.561468996,
+    "rss_max_mb": 1203.44921875,
+    "event_total": 4101.108361638087,
+    "rntuple_fill": 26.89387319100035,
+    "correction": 408.3727124270174,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.10619576949650235
+   }
+  },
+  "Skim_TriLep_tWZ_tlepWlep": {
+   "ref": {
+    "jobs": 1,
+    "events": 8471725.0,
+    "cpu": 2426.811955,
+    "wall": 2387.499321684,
+    "rss_max_mb": 2887.046875,
+    "event_total": 2375.316816563471,
+    "rntuple_fill": 52.383672413783465,
+    "correction": 296.4440341100493,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.2864601902209999
+   },
+   "new": {
+    "jobs": 1,
+    "events": 8471725.0,
+    "cpu": 655.268524,
+    "wall": 649.03580144,
+    "rss_max_mb": 1306.11328125,
+    "event_total": 642.2231037628759,
+    "rntuple_fill": 81.22966851176085,
+    "correction": 82.41179677400243,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.07734770946885079
+   }
+  }
+ }
+}

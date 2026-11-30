@@ -1,0 +1,144 @@
+{
+ "ref_dir": "/mnt/SKNanoOutput_Run3/Validation/MuonTnPProducer/ValRef",
+ "new_dir": "/mnt/SKNanoOutput_Run3/Validation/MuonTnPProducer/ValNew",
+ "files": {
+  "2024/DYto2Mu_4J_MLL50toInf/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/MuonTnPProducer/ValRef/2024/DYto2Mu_4J_MLL50toInf/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/MuonTnPProducer/ValNew/2024/DYto2Mu_4J_MLL50toInf/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 4,
+     "identical": 4,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 1,
+     "identical": 1,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.04,
+   "objects": {},
+   "row": {
+    "file": "2024/DYto2Mu_4J_MLL50toInf/hists_0.root",
+    "status": "same",
+    "hist": "0/4",
+    "rnt": "0/1",
+    "entries_ref": 98775,
+    "entries_new": 98775,
+    "mb_ref": 13.843749,
+    "mb_new": 13.843749,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 1.04
+   }
+  },
+  "2024/Muon0_G/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/MuonTnPProducer/ValRef/2024/Muon0_G/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/MuonTnPProducer/ValNew/2024/Muon0_G/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 4,
+     "identical": 4,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 1,
+     "identical": 1,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 0.39,
+   "objects": {},
+   "row": {
+    "file": "2024/Muon0_G/hists_0.root",
+    "status": "same",
+    "hist": "0/4",
+    "rnt": "0/1",
+    "entries_ref": 11855,
+    "entries_new": 11855,
+    "mb_ref": 1.178803,
+    "mb_new": 1.178803,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 0.39
+   }
+  }
+ },
+ "only_ref": [],
+ "only_new": [],
+ "performance": {
+  "DYto2Mu_4J_MLL50toInf": {
+   "ref": {
+    "jobs": 1,
+    "events": 142655.0,
+    "cpu": 6.668261,
+    "wall": 7.525206856,
+    "rss_max_mb": 1004.42578125,
+    "event_total": 7.005478870000021,
+    "rntuple_fill": 0.4522637610000018,
+    "correction": 0.0,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.046743969717149766
+   },
+   "new": {
+    "jobs": 1,
+    "events": 142655.0,
+    "cpu": 7.310273,
+    "wall": 7.654524384,
+    "rss_max_mb": 1019.1875,
+    "event_total": 7.188466628999974,
+    "rntuple_fill": 0.5166895040000044,
+    "correction": 0.0,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.05124442185692755
+   }
+  },
+  "Muon0_G": {
+   "ref": {
+    "jobs": 1,
+    "events": 290279.0,
+    "cpu": 3.513164,
+    "wall": 3.835756101,
+    "rss_max_mb": 968.828125,
+    "event_total": 3.4878473019999374,
+    "rntuple_fill": 0.04214493700000017,
+    "correction": 0.0,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.012102714974214463
+   },
+   "new": {
+    "jobs": 1,
+    "events": 290279.0,
+    "cpu": 3.664332,
+    "wall": 10.69517123,
+    "rss_max_mb": 988.05859375,
+    "event_total": 9.993666556000179,
+    "rntuple_fill": 0.04297592699999998,
+    "correction": 0.0,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.01262348292504797
+   }
+  }
+ }
+}

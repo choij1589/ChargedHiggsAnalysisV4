@@ -1,0 +1,237 @@
+{
+ "ref_dir": "/mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasMuFR_ValRef",
+ "new_dir": "/mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasMuFR_ValNew",
+ "files": {
+  "2024/Skim_FakeRate_Muon0_G/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasMuFR_ValRef/2024/Skim_FakeRate_Muon0_G/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasMuFR_ValNew/2024/Skim_FakeRate_Muon0_G/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 169,
+     "identical": 169,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 0.47,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_FakeRate_Muon0_G/hists_0.root",
+    "status": "same",
+    "hist": "0/169",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 0.47
+   }
+  },
+  "2024/Skim_FakeRate_Muon0_G/hists_1.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasMuFR_ValRef/2024/Skim_FakeRate_Muon0_G/hists_1.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasMuFR_ValNew/2024/Skim_FakeRate_Muon0_G/hists_1.root",
+   "summary": {
+    "histogram": {
+     "compared": 169,
+     "identical": 169,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 0.47,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_FakeRate_Muon0_G/hists_1.root",
+    "status": "same",
+    "hist": "0/169",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 0.47
+   }
+  },
+  "2024/Skim_FakeRate_Muon0_G/hists_2.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasMuFR_ValRef/2024/Skim_FakeRate_Muon0_G/hists_2.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasMuFR_ValNew/2024/Skim_FakeRate_Muon0_G/hists_2.root",
+   "summary": {
+    "histogram": {
+     "compared": 169,
+     "identical": 169,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 0.5,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_FakeRate_Muon0_G/hists_2.root",
+    "status": "same",
+    "hist": "0/169",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 0.5
+   }
+  },
+  "2024/Skim_FakeRate_QCD_PT20to30_MuEnriched/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasMuFR_ValRef/2024/Skim_FakeRate_QCD_PT20to30_MuEnriched/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasMuFR_ValNew/2024/Skim_FakeRate_QCD_PT20to30_MuEnriched/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 737,
+     "identical": 737,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.58,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_FakeRate_QCD_PT20to30_MuEnriched/hists_0.root",
+    "status": "same",
+    "hist": "0/737",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.58
+   }
+  },
+  "2024/Skim_FakeRate_QCD_PT20to30_MuEnriched/hists_1.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasMuFR_ValRef/2024/Skim_FakeRate_QCD_PT20to30_MuEnriched/hists_1.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasMuFR_ValNew/2024/Skim_FakeRate_QCD_PT20to30_MuEnriched/hists_1.root",
+   "summary": {
+    "histogram": {
+     "compared": 737,
+     "identical": 737,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.55,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_FakeRate_QCD_PT20to30_MuEnriched/hists_1.root",
+    "status": "same",
+    "hist": "0/737",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.55
+   }
+  }
+ },
+ "only_ref": [],
+ "only_new": [],
+ "performance": {
+  "Skim_FakeRate_Muon0_G": {
+   "ref": {
+    "jobs": 3,
+    "events": 9923573.0,
+    "cpu": 348.964391,
+    "wall": 403.54218057699995,
+    "rss_max_mb": 959.58203125,
+    "event_total": 383.25717478199556,
+    "rntuple_fill": 0.0,
+    "correction": 128.02329236114653,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.03516519614457414
+   },
+   "new": {
+    "jobs": 3,
+    "events": 9923573.0,
+    "cpu": 323.578089,
+    "wall": 349.666933641,
+    "rss_max_mb": 974.93359375,
+    "event_total": 319.60222903780465,
+    "rntuple_fill": 0.0,
+    "correction": 115.4078534074397,
+    "rss_job": "hists_1.root.performance.json",
+    "cpu_per_event_ms": 0.032607014529948034
+   }
+  },
+  "Skim_FakeRate_QCD_PT20to30_MuEnriched": {
+   "ref": {
+    "jobs": 2,
+    "events": 15559225.0,
+    "cpu": 1137.2131,
+    "wall": 1160.663424966,
+    "rss_max_mb": 982.12109375,
+    "event_total": 1132.677872375963,
+    "rntuple_fill": 0.0,
+    "correction": 320.77441458908083,
+    "rss_job": "hists_1.root.performance.json",
+    "cpu_per_event_ms": 0.07308931518118672
+   },
+   "new": {
+    "jobs": 2,
+    "events": 15559225.0,
+    "cpu": 1061.977359,
+    "wall": 1109.155828731,
+    "rss_max_mb": 998.140625,
+    "event_total": 1078.7432449761463,
+    "rntuple_fill": 0.0,
+    "correction": 297.76882863189485,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.06825387247758162
+   }
+  }
+ }
+}

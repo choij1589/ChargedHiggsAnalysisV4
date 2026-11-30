@@ -14,7 +14,7 @@ Classes (P4 four classes; P5 nonprompt source; P6 genuine diboson), default memb
     ttX        ttZtoLL_MLL50toInf, ttZtoLL_MLL4to50, ttWtoLNu,
                ttHtoNonbb_M125, tZq                            allTight & (nBJets >= 1)   weight_genpu
     nonprompt  TTLL_powheg, TTLJ_powheg, DYto2E_2J_*,
-               DYto2Mu_2J_*, DYto2Tau_2J_*                     ~allTight & (w > 0)        weight_genpu * weight_fake
+               DYto2Mu_2J_*, DYto2Tau_2J_*                     ~allTight & nBJets>=1 & (w > 0) weight_genpu * weight_fake
 (``w`` = the class weight; negative-weight nonprompt events are dropped from the training, P5). Other
 samples keep the value of the template (1). ``--classes FILE.yaml`` replaces the table:
     classes:
@@ -73,7 +73,7 @@ DEFAULT_CLASSES = {
     "ttX": {"samples": ["ttZtoLL_MLL50toInf", "ttZtoLL_MLL4to50", "ttWtoLNu", "ttHtoNonbb_M125", "tZq"],
             "selection": "allTight & (nBJets >= 1)", "weight": "weight_genpu"},
     "nonprompt": {"samples": ["TTLL_powheg", "TTLJ_powheg", "DYto2E_2J_*", "DYto2Mu_2J_*", "DYto2Tau_2J_*"],
-                  "selection": "~allTight & (w > 0)", "weight": "weight_genpu * weight_fake"},
+                  "selection": "~allTight & (nBJets >= 1) & (w > 0)", "weight": "weight_genpu * weight_fake"},
 }
 
 

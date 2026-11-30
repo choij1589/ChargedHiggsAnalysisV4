@@ -1,0 +1,193 @@
+{
+ "ref_dir": "/mnt/SKNanoOutput_Run3/Validation/DiLepton/RunDiMu_RunSyst_TrigDZ_ValRef",
+ "new_dir": "/mnt/SKNanoOutput_Run3/Validation/DiLepton/RunDiMu_RunSyst_TrigDZ_ValNew",
+ "files": {
+  "2024/DYto2Mu_2J_MLL50toInf/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/DiLepton/RunDiMu_RunSyst_TrigDZ_ValRef/2024/DYto2Mu_2J_MLL50toInf/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/DiLepton/RunDiMu_RunSyst_TrigDZ_ValNew/2024/DYto2Mu_2J_MLL50toInf/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 1825,
+     "identical": 1825,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 3.23,
+   "objects": {},
+   "row": {
+    "file": "2024/DYto2Mu_2J_MLL50toInf/hists_0.root",
+    "status": "same",
+    "hist": "0/1825",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 3.23
+   }
+  },
+  "2024/TTLL_powheg/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/DiLepton/RunDiMu_RunSyst_TrigDZ_ValRef/2024/TTLL_powheg/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/DiLepton/RunDiMu_RunSyst_TrigDZ_ValNew/2024/TTLL_powheg/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 1899,
+     "identical": 1899,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 3.36,
+   "objects": {},
+   "row": {
+    "file": "2024/TTLL_powheg/hists_0.root",
+    "status": "same",
+    "hist": "0/1899",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 3.36
+   }
+  },
+  "2024/WZ_pythia/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/DiLepton/RunDiMu_RunSyst_TrigDZ_ValRef/2024/WZ_pythia/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/DiLepton/RunDiMu_RunSyst_TrigDZ_ValNew/2024/WZ_pythia/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 1825,
+     "identical": 1825,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 3.29,
+   "objects": {},
+   "row": {
+    "file": "2024/WZ_pythia/hists_0.root",
+    "status": "same",
+    "hist": "0/1825",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 3.29
+   }
+  }
+ },
+ "only_ref": [],
+ "only_new": [],
+ "performance": {
+  "DYto2Mu_2J_MLL50toInf": {
+   "ref": {
+    "jobs": 1,
+    "events": 124199.0,
+    "cpu": 21.674539,
+    "wall": 23.72358745,
+    "rss_max_mb": 965.5546875,
+    "event_total": 23.110668851000142,
+    "rntuple_fill": 0.0,
+    "correction": 2.5982032470000176,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.17451460156684032
+   },
+   "new": {
+    "jobs": 1,
+    "events": 124199.0,
+    "cpu": 24.923193,
+    "wall": 31.635044564,
+    "rss_max_mb": 982.26953125,
+    "event_total": 30.737765889000407,
+    "rntuple_fill": 0.0,
+    "correction": 3.861317502999918,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.2006714466300051
+   }
+  },
+  "TTLL_powheg": {
+   "ref": {
+    "jobs": 1,
+    "events": 259260.0,
+    "cpu": 30.963075,
+    "wall": 37.385961747,
+    "rss_max_mb": 1041.99609375,
+    "event_total": 36.703512527999614,
+    "rntuple_fill": 0.0,
+    "correction": 7.978479505999901,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.11942866234667901
+   },
+   "new": {
+    "jobs": 1,
+    "events": 259260.0,
+    "cpu": 38.302114,
+    "wall": 38.568690621,
+    "rss_max_mb": 1059.6875,
+    "event_total": 38.08679700800025,
+    "rntuple_fill": 0.0,
+    "correction": 10.71713760399972,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.14773630332484766
+   }
+  },
+  "WZ_pythia": {
+   "ref": {
+    "jobs": 1,
+    "events": 55825.0,
+    "cpu": 6.326638,
+    "wall": 7.072500956,
+    "rss_max_mb": 955.99609375,
+    "event_total": 6.861530296999974,
+    "rntuple_fill": 0.0,
+    "correction": 1.82762342399999,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.1133298343036274
+   },
+   "new": {
+    "jobs": 1,
+    "events": 55825.0,
+    "cpu": 5.940177,
+    "wall": 9.294402719,
+    "rss_max_mb": 969.66015625,
+    "event_total": 8.724128901999887,
+    "rntuple_fill": 0.0,
+    "correction": 2.089223012999992,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.10640711150918049
+   }
+  }
+ }
+}

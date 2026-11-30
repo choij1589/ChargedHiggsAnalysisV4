@@ -1,0 +1,22 @@
+  done 2024/Skim_FakeRate_EGamma0_G/hists_0.root: identical
+  done 2024/Skim_FakeRate_EGamma0_G/hists_1.root: identical
+  done 2024/Skim_FakeRate_EGamma0_G/hists_2.root: identical
+  done 2024/Skim_FakeRate_EGamma0_G/hists_3.root: identical
+  done 2024/Skim_FakeRate_QCD_PT30to50_EMEnriched/hists_0.root: identical
+
+REF: /mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasElFR_ValRef
+NEW: /mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasElFR_ValNew
+file                                                     status   hist d/n  rnt d/n  entries R  entries N     MB R     MB N   comp R   comp N      s
+2024/Skim_FakeRate_EGamma0_G/hists_0.root                same        0/253      0/0          0          0     0.00     0.00                      0.7
+2024/Skim_FakeRate_EGamma0_G/hists_1.root                same        0/253      0/0          0          0     0.00     0.00                      0.7
+2024/Skim_FakeRate_EGamma0_G/hists_2.root                same        0/253      0/0          0          0     0.00     0.00                      0.7
+2024/Skim_FakeRate_EGamma0_G/hists_3.root                same        0/253      0/0          0          0     0.00     0.00                      0.7
+2024/Skim_FakeRate_QCD_PT30to50_EMEnriched/hists_0.root  same       0/1105      0/0          0          0     0.00     0.00                      2.1
+5 files compared: 5 identical, 0 within tolerance, 0 different; RNTuples on disk REF 0.0 MB, NEW 0.0 MB (NEW/REF nan); 2.4 s
+
+performance per sample (CPU and wall: sums over jobs; RSS: max over jobs):
+  sample                                        jobs R/N    events R    events N   CPU s R   CPU s N    N/R  ms/ev R  ms/ev N wall N/R  RSS MB R  RSS MB N
+  Skim_FakeRate_EGamma0_G                         4/4        7265714     7265714     420.3     460.3  1.095    0.058    0.063    0.870       955       973
+  Skim_FakeRate_QCD_PT30to50_EMEnriched           1/1         459070      459070      25.9      41.5  1.602    0.056    0.090    1.010       953       970
+  total                                                                              446.2     501.8  1.125                      0.880
+RESULT: IDENTICAL (within tolerances)

@@ -1,0 +1,47 @@
+  done 2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_0.root: identical
+  done 2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_1.root: identical
+  done 2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_2.root: identical
+  done 2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_3.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_0.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_1.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_2.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_3.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_4.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_5.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_6.root: identical
+  done 2024/Skim_TriLep_TTToHcToWAToMuMu-MHc130_MA90/hists_0.root: identical
+  done 2024/Skim_TriLep_WZto3LNu/hists_0.root: identical
+  done 2024/Skim_TriLep_WZto3LNu/hists_1.root: identical
+  done 2024/Skim_TriLep_WZto3LNu/hists_2.root: identical
+  done 2024/Skim_TriLep_tWZ_tlepWlep/hists_0.root: identical
+
+REF: /mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValRef
+NEW: /mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew
+file                                                     status   hist d/n  rnt d/n  entries R  entries N     MB R     MB N   comp R   comp N      s
+2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_0.root      same        0/357     0/32       7948       7948     0.84     0.84    LZ4-1    LZ4-1    1.7
+2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_1.root      same        0/357     0/32       7393       7393     0.78     0.78    LZ4-1    LZ4-1    1.7
+2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_2.root      same        0/357     0/32       7227       7227     0.77     0.77    LZ4-1    LZ4-1    1.6
+2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_3.root      same        0/357     0/32       2497       2497     0.28     0.28    LZ4-1    LZ4-1    1.6
+2024/Skim_TriLep_TTLL_powheg/hists_0.root                same        0/195     0/32     161712     161712    16.88    16.91    LZ4-1    LZ4-1    4.4
+2024/Skim_TriLep_TTLL_powheg/hists_1.root                same        0/195     0/32     215211     215211    22.30    22.37    LZ4-1    LZ4-1    5.0
+2024/Skim_TriLep_TTLL_powheg/hists_2.root                same        0/195     0/32     227586     227586    23.60    23.67    LZ4-1    LZ4-1    5.0
+2024/Skim_TriLep_TTLL_powheg/hists_3.root                same        0/195     0/32     245318     245318    25.39    25.49    LZ4-1    LZ4-1    8.0
+2024/Skim_TriLep_TTLL_powheg/hists_4.root                same        0/195     0/32     215824     215824    22.39    22.46    LZ4-1    LZ4-1    6.5
+2024/Skim_TriLep_TTLL_powheg/hists_5.root                same        0/195     0/32     223335     223335    23.17    23.25    LZ4-1    LZ4-1    6.6
+2024/Skim_TriLep_TTLL_powheg/hists_6.root                same        0/195     0/32      25796      25796     2.76     2.76    LZ4-1    LZ4-1    1.4
+2024/Skim_TriLep_TTToHcToWAToMuMu-MHc130_MA90/hists_0.ro same        0/195     0/32    1139115    1139115   129.55   130.81    LZ4-1    LZ4-1   13.7
+2024/Skim_TriLep_WZto3LNu/hists_0.root                   same        0/195     0/32     968625     968625    94.12    94.79    LZ4-1    LZ4-1   12.3
+2024/Skim_TriLep_WZto3LNu/hists_1.root                   same        0/195     0/32     970908     970908    94.34    95.04    LZ4-1    LZ4-1   10.5
+2024/Skim_TriLep_WZto3LNu/hists_2.root                   same        0/195     0/32     812636     812636    79.15    79.68    LZ4-1    LZ4-1    7.6
+2024/Skim_TriLep_tWZ_tlepWlep/hists_0.root               same        0/195     0/32   12076888   12076888  1198.49  1212.33    LZ4-1    LZ4-1   27.9
+16 files compared: 16 identical, 0 within tolerance, 0 different; RNTuples on disk REF 1734.8 MB, NEW 1752.2 MB (NEW/REF 1.010); 36.6 s
+
+performance per sample (CPU and wall: sums over jobs; RSS: max over jobs):
+  sample                                        jobs R/N    events R    events N   CPU s R   CPU s N    N/R  ms/ev R  ms/ev N wall N/R  RSS MB R  RSS MB N
+  Skim_TriLep_DYto2Mu_2J_MLL50toInf               4/4       45043740    45043740    3181.8    1578.8  0.496    0.071    0.035    0.474      1044      1053
+  Skim_TriLep_TTLL_powheg                         7/7      195788950   195788950   20282.0    5863.4  0.289    0.104    0.030    0.760      1183      1172
+  Skim_TriLep_TTToHcToWAToMuMu-MHc130_MA90        1/1         284573      284573     100.6      44.5  0.442    0.354    0.156    0.457      1455      1243
+  Skim_TriLep_WZto3LNu                            3/3       33456065    33456065    5130.0    3552.9  0.693    0.153    0.106    0.829      1312      1203
+  Skim_TriLep_tWZ_tlepWlep                        1/1        8471725     8471725    2426.8     655.3  0.270    0.286    0.077    0.272      2887      1306
+  total                                                                            31121.2   11694.9  0.376                      0.704
+RESULT: IDENTICAL (within tolerances)

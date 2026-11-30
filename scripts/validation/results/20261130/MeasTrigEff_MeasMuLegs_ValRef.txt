@@ -1,0 +1,13 @@
+  done 2024/EGamma0_G/hists_0.root: identical
+
+REF: /mnt/SKNanoOutput_Run3/Validation/MeasTrigEff/MeasMuLegs_ValRef
+NEW: /mnt/SKNanoOutput_Run3/Validation/MeasTrigEff/MeasMuLegs_ValNew
+file                                                     status   hist d/n  rnt d/n  entries R  entries N     MB R     MB N   comp R   comp N      s
+2024/EGamma0_G/hists_0.root                              same         0/13      0/0          0          0     0.00     0.00                      0.0
+1 files compared: 1 identical, 0 within tolerance, 0 different; RNTuples on disk REF 0.0 MB, NEW 0.0 MB (NEW/REF nan); 0.3 s
+
+performance per sample (CPU and wall: sums over jobs; RSS: max over jobs):
+  sample                                        jobs R/N    events R    events N   CPU s R   CPU s N    N/R  ms/ev R  ms/ev N wall N/R  RSS MB R  RSS MB N
+  EGamma0_G                                       1/1         411434      411434      23.7      19.8  0.833    0.058    0.048    0.804      1026      1043
+  total                                                                               23.7      19.8  0.833                      0.804
+RESULT: IDENTICAL (within tolerances)

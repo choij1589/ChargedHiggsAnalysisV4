@@ -1,0 +1,38 @@
+  done 2024/Skim_TriLep_TTLJ_powheg/hists_0.root: identical
+  done 2024/Skim_TriLep_TTLJ_powheg/hists_1.root: identical
+  done 2024/Skim_TriLep_TTLJ_powheg/hists_2.root: identical
+  done 2024/Skim_TriLep_TTLJ_powheg/hists_3.root: identical
+  done 2024/Skim_TriLep_TTLJ_powheg/hists_4.root: identical
+  done 2024/Skim_TriLep_TTLJ_powheg/hists_5.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_0.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_1.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_2.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_3.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_4.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_5.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_6.root: identical
+
+REF: /mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef
+NEW: /mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew
+file                                                     status   hist d/n  rnt d/n  entries R  entries N     MB R     MB N   comp R   comp N      s
+2024/Skim_TriLep_TTLJ_powheg/hists_0.root                same        0/708      0/0          0          0     0.00     0.00                      1.5
+2024/Skim_TriLep_TTLJ_powheg/hists_1.root                same        0/708      0/0          0          0     0.00     0.00                      1.5
+2024/Skim_TriLep_TTLJ_powheg/hists_2.root                same        0/708      0/0          0          0     0.00     0.00                      1.4
+2024/Skim_TriLep_TTLJ_powheg/hists_3.root                same        0/708      0/0          0          0     0.00     0.00                      1.4
+2024/Skim_TriLep_TTLJ_powheg/hists_4.root                same        0/708      0/0          0          0     0.00     0.00                      1.5
+2024/Skim_TriLep_TTLJ_powheg/hists_5.root                same        0/708      0/0          0          0     0.00     0.00                      1.4
+2024/Skim_TriLep_TTLL_powheg/hists_0.root                same        0/708      0/0          0          0     0.00     0.00                      1.4
+2024/Skim_TriLep_TTLL_powheg/hists_1.root                same        0/708      0/0          0          0     0.00     0.00                      1.4
+2024/Skim_TriLep_TTLL_powheg/hists_2.root                same        0/708      0/0          0          0     0.00     0.00                      1.4
+2024/Skim_TriLep_TTLL_powheg/hists_3.root                same        0/708      0/0          0          0     0.00     0.00                      1.4
+2024/Skim_TriLep_TTLL_powheg/hists_4.root                same        0/708      0/0          0          0     0.00     0.00                      1.4
+2024/Skim_TriLep_TTLL_powheg/hists_5.root                same        0/708      0/0          0          0     0.00     0.00                      1.4
+2024/Skim_TriLep_TTLL_powheg/hists_6.root                same        0/708      0/0          0          0     0.00     0.00                      1.1
+13 files compared: 13 identical, 0 within tolerance, 0 different; RNTuples on disk REF 0.0 MB, NEW 0.0 MB (NEW/REF nan); 4.2 s
+
+performance per sample (CPU and wall: sums over jobs; RSS: max over jobs):
+  sample                                        jobs R/N    events R    events N   CPU s R   CPU s N    N/R  ms/ev R  ms/ev N wall N/R  RSS MB R  RSS MB N
+  Skim_TriLep_TTLJ_powheg                         6/6      114010104   114010104    8545.8    7403.8  0.866    0.075    0.065    0.858      1029      1046
+  Skim_TriLep_TTLL_powheg                         7/7      195788950   195788950   17596.6   17628.5  1.002    0.090    0.090    0.950      1046      1059
+  total                                                                            26142.5   25032.2  0.958                      0.922
+RESULT: IDENTICAL (within tolerances)

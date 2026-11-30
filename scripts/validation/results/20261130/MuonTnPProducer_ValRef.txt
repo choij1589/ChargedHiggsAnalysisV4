@@ -1,0 +1,16 @@
+  done 2024/DYto2Mu_4J_MLL50toInf/hists_0.root: identical
+  done 2024/Muon0_G/hists_0.root: identical
+
+REF: /mnt/SKNanoOutput_Run3/Validation/MuonTnPProducer/ValRef
+NEW: /mnt/SKNanoOutput_Run3/Validation/MuonTnPProducer/ValNew
+file                                                     status   hist d/n  rnt d/n  entries R  entries N     MB R     MB N   comp R   comp N      s
+2024/DYto2Mu_4J_MLL50toInf/hists_0.root                  same          0/4      0/1      98775      98775    13.84    13.84    LZ4-1    LZ4-1    1.0
+2024/Muon0_G/hists_0.root                                same          0/4      0/1      11855      11855     1.18     1.18    LZ4-1    LZ4-1    0.4
+2 files compared: 2 identical, 0 within tolerance, 0 different; RNTuples on disk REF 15.0 MB, NEW 15.0 MB (NEW/REF 1.000); 1.3 s
+
+performance per sample (CPU and wall: sums over jobs; RSS: max over jobs):
+  sample                                        jobs R/N    events R    events N   CPU s R   CPU s N    N/R  ms/ev R  ms/ev N wall N/R  RSS MB R  RSS MB N
+  DYto2Mu_4J_MLL50toInf                           1/1         142655      142655       6.7       7.3  1.096    0.047    0.051    1.017      1004      1019
+  Muon0_G                                         1/1         290279      290279       3.5       3.7  1.043    0.012    0.013    2.788       969       988
+  total                                                                               10.2      11.0  1.078                      1.615
+RESULT: IDENTICAL (within tolerances)

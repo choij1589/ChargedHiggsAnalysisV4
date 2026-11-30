@@ -1,0 +1,19 @@
+  done 2024/DYto2Mu_2J_MLL50toInf/hists_0.root: identical
+  done 2024/TTLL_powheg/hists_0.root: identical
+  done 2024/WZ_pythia/hists_0.root: identical
+
+REF: /mnt/SKNanoOutput_Run3/Validation/DiLepton/RunDiMu_RunSyst_TrigDZ_ValRef
+NEW: /mnt/SKNanoOutput_Run3/Validation/DiLepton/RunDiMu_RunSyst_TrigDZ_ValNew
+file                                                     status   hist d/n  rnt d/n  entries R  entries N     MB R     MB N   comp R   comp N      s
+2024/DYto2Mu_2J_MLL50toInf/hists_0.root                  same       0/1825      0/0          0          0     0.00     0.00                      3.2
+2024/TTLL_powheg/hists_0.root                            same       0/1899      0/0          0          0     0.00     0.00                      3.4
+2024/WZ_pythia/hists_0.root                              same       0/1825      0/0          0          0     0.00     0.00                      3.3
+3 files compared: 3 identical, 0 within tolerance, 0 different; RNTuples on disk REF 0.0 MB, NEW 0.0 MB (NEW/REF nan); 3.6 s
+
+performance per sample (CPU and wall: sums over jobs; RSS: max over jobs):
+  sample                                        jobs R/N    events R    events N   CPU s R   CPU s N    N/R  ms/ev R  ms/ev N wall N/R  RSS MB R  RSS MB N
+  DYto2Mu_2J_MLL50toInf                           1/1         124199      124199      21.7      24.9  1.150    0.175    0.201    1.333       966       982
+  TTLL_powheg                                     1/1         259260      259260      31.0      38.3  1.237    0.119    0.148    1.032      1042      1060
+  WZ_pythia                                       1/1          55825       55825       6.3       5.9  0.939    0.113    0.106    1.314       956       970
+  total                                                                               59.0      69.2  1.173                      1.166
+RESULT: IDENTICAL (within tolerances)

@@ -1,0 +1,71 @@
+{
+ "ref_dir": "/mnt/SKNanoOutput_Run3/Validation/MeasTrigEff/MeasMuLegs_ValRef",
+ "new_dir": "/mnt/SKNanoOutput_Run3/Validation/MeasTrigEff/MeasMuLegs_ValNew",
+ "files": {
+  "2024/EGamma0_G/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/MeasTrigEff/MeasMuLegs_ValRef/2024/EGamma0_G/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/MeasTrigEff/MeasMuLegs_ValNew/2024/EGamma0_G/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 13,
+     "identical": 13,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 0.04,
+   "objects": {},
+   "row": {
+    "file": "2024/EGamma0_G/hists_0.root",
+    "status": "same",
+    "hist": "0/13",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 0.04
+   }
+  }
+ },
+ "only_ref": [],
+ "only_new": [],
+ "performance": {
+  "EGamma0_G": {
+   "ref": {
+    "jobs": 1,
+    "events": 411434.0,
+    "cpu": 23.722643,
+    "wall": 24.298002989,
+    "rss_max_mb": 1026.10546875,
+    "event_total": 23.73323362699944,
+    "rntuple_fill": 0.0,
+    "correction": 10.314130778999942,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.057658440965015045
+   },
+   "new": {
+    "jobs": 1,
+    "events": 411434.0,
+    "cpu": 19.763563,
+    "wall": 19.541272234,
+    "rss_max_mb": 1042.85546875,
+    "event_total": 19.09476743599954,
+    "rntuple_fill": 0.0,
+    "correction": 8.655457199999358,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.04803580404147446
+   }
+  }
+ }
+}

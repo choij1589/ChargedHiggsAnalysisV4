@@ -1,0 +1,38 @@
+  done 2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_0.root: identical
+  done 2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_1.root: identical
+  done 2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_2.root: identical
+  done 2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_3.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_0.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_1.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_2.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_3.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_4.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_5.root: identical
+  done 2024/Skim_TriLep_TTLL_powheg/hists_6.root: identical
+  done 2024/Skim_TriLep_TTToHcToWAToMuMu-MHc130_MA90/hists_0.root: identical
+  done 2024/Skim_TriLep_WZto3LNu/hists_0.root: identical
+  done 2024/Skim_TriLep_WZto3LNu/hists_1.root: identical
+  done 2024/Skim_TriLep_WZto3LNu/hists_2.root: identical
+  done 2024/Skim_TriLep_tWZ_tlepWlep/hists_0.root: identical
+
+REF: /mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_ValNew
+NEW: /mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_TrainTree_QuantObj_ValNewQ
+file                                                     status   hist d/n  rnt d/n  entries R  entries N     MB R     MB N   comp R   comp N      s
+2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_0.root      tol         0/357     0/32       7948       7948     0.84     0.70    LZ4-1    LZ4-1    1.1
+2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_1.root      tol         0/357     0/32       7393       7393     0.78     0.65    LZ4-1    LZ4-1    1.1
+2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_2.root      tol         0/357     0/32       7227       7227     0.77     0.64    LZ4-1    LZ4-1    1.1
+2024/Skim_TriLep_DYto2Mu_2J_MLL50toInf/hists_3.root      tol         0/357     0/32       2497       2497     0.28     0.23    LZ4-1    LZ4-1    1.1
+2024/Skim_TriLep_TTLL_powheg/hists_0.root                tol         0/195     0/32     161712     161712    16.91    13.97    LZ4-1    LZ4-1    1.1
+2024/Skim_TriLep_TTLL_powheg/hists_1.root                tol         0/195     0/32     215211     215211    22.37    18.52    LZ4-1    LZ4-1    1.3
+2024/Skim_TriLep_TTLL_powheg/hists_2.root                tol         0/195     0/32     227586     227586    23.67    19.61    LZ4-1    LZ4-1    1.3
+2024/Skim_TriLep_TTLL_powheg/hists_3.root                tol         0/195     0/32     245318     245318    25.49    21.11    LZ4-1    LZ4-1    1.4
+2024/Skim_TriLep_TTLL_powheg/hists_4.root                tol         0/195     0/32     215824     215824    22.46    18.60    LZ4-1    LZ4-1    1.3
+2024/Skim_TriLep_TTLL_powheg/hists_5.root                tol         0/195     0/32     223335     223335    23.25    19.26    LZ4-1    LZ4-1    1.3
+2024/Skim_TriLep_TTLL_powheg/hists_6.root                tol         0/195     0/32      25796      25796     2.76     2.26    LZ4-1    LZ4-1    0.9
+2024/Skim_TriLep_TTToHcToWAToMuMu-MHc130_MA90/hists_0.ro tol         0/195     0/32    1139115    1139115   130.81   109.29    LZ4-1    LZ4-1    3.4
+2024/Skim_TriLep_WZto3LNu/hists_0.root                   tol         0/195     0/32     968625     968625    94.79    78.62    LZ4-1    LZ4-1    3.5
+2024/Skim_TriLep_WZto3LNu/hists_1.root                   tol         0/195     0/32     970908     970908    95.04    78.84    LZ4-1    LZ4-1    3.5
+2024/Skim_TriLep_WZto3LNu/hists_2.root                   tol         0/195     0/32     812636     812636    79.68    66.13    LZ4-1    LZ4-1    3.1
+2024/Skim_TriLep_tWZ_tlepWlep/hists_0.root               tol         0/195     0/32   12076888   12076888  1212.33   996.06    LZ4-1    LZ4-1   20.0
+16 files compared: 0 identical, 16 within tolerance, 0 different; RNTuples on disk REF 1752.2 MB, NEW 1444.5 MB (NEW/REF 0.824); 22.8 s
+RESULT: IDENTICAL (within tolerances)

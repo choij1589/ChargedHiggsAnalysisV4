@@ -1,0 +1,16 @@
+  done 2024/DYto2E_2J_MLL50toInf/hists_0.root: identical
+  done 2024/EGamma0_G/hists_0.root: identical
+
+REF: /mnt/SKNanoOutput_Run3/Validation/ElectronTnPProducer/ValRef
+NEW: /mnt/SKNanoOutput_Run3/Validation/ElectronTnPProducer/ValNew
+file                                                     status   hist d/n  rnt d/n  entries R  entries N     MB R     MB N   comp R   comp N      s
+2024/DYto2E_2J_MLL50toInf/hists_0.root                   same          0/4      0/1      48782      48782     7.38     7.38    LZ4-1    LZ4-1    0.7
+2024/EGamma0_G/hists_0.root                              same          0/4      0/1       6815       6815     0.75     0.75    LZ4-1    LZ4-1    0.3
+2 files compared: 2 identical, 0 within tolerance, 0 different; RNTuples on disk REF 8.1 MB, NEW 8.1 MB (NEW/REF 1.000); 0.9 s
+
+performance per sample (CPU and wall: sums over jobs; RSS: max over jobs):
+  sample                                        jobs R/N    events R    events N   CPU s R   CPU s N    N/R  ms/ev R  ms/ev N wall N/R  RSS MB R  RSS MB N
+  DYto2E_2J_MLL50toInf                            1/1         131397      131397       3.8       5.5  1.442    0.029    0.042    0.564      1003      1019
+  EGamma0_G                                       1/1         411434      411434       4.9       5.5  1.120    0.012    0.013    4.708       998      1017
+  total                                                                                8.7      11.0  1.261                      1.872
+RESULT: IDENTICAL (within tolerances)

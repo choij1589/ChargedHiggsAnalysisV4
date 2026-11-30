@@ -1,0 +1,16 @@
+  done 2024/DYto2Mu_2J_MLL50toInf/hists_0.root: identical
+  done 2024/TTLL_powheg/hists_0.root: identical
+
+REF: /mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasMuFR_MeasElFR_ValRef
+NEW: /mnt/SKNanoOutput_Run3/Validation/MeasFakeRate/MeasMuFR_MeasElFR_ValNew
+file                                                     status   hist d/n  rnt d/n  entries R  entries N     MB R     MB N   comp R   comp N      s
+2024/DYto2Mu_2J_MLL50toInf/hists_0.root                  same       0/2162      0/0          0          0     0.00     0.00                      3.8
+2024/TTLL_powheg/hists_0.root                            same       0/2162      0/0          0          0     0.00     0.00                      3.8
+2 files compared: 2 identical, 0 within tolerance, 0 different; RNTuples on disk REF 0.0 MB, NEW 0.0 MB (NEW/REF nan); 4.0 s
+
+performance per sample (CPU and wall: sums over jobs; RSS: max over jobs):
+  sample                                        jobs R/N    events R    events N   CPU s R   CPU s N    N/R  ms/ev R  ms/ev N wall N/R  RSS MB R  RSS MB N
+  DYto2Mu_2J_MLL50toInf                           1/1         124199      124199      13.7      13.9  1.017    0.110    0.112    0.819       970       985
+  TTLL_powheg                                     1/1         259260      259260      41.0      40.3  0.984    0.158    0.156    0.962      1021      1036
+  total                                                                               54.7      54.2  0.992                      0.920
+RESULT: IDENTICAL (within tolerances)

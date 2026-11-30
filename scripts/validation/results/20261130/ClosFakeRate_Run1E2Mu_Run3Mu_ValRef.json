@@ -1,0 +1,517 @@
+{
+ "ref_dir": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef",
+ "new_dir": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew",
+ "files": {
+  "2024/Skim_TriLep_TTLJ_powheg/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef/2024/Skim_TriLep_TTLJ_powheg/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew/2024/Skim_TriLep_TTLJ_powheg/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 708,
+     "identical": 708,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.48,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLJ_powheg/hists_0.root",
+    "status": "same",
+    "hist": "0/708",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.48
+   }
+  },
+  "2024/Skim_TriLep_TTLJ_powheg/hists_1.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef/2024/Skim_TriLep_TTLJ_powheg/hists_1.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew/2024/Skim_TriLep_TTLJ_powheg/hists_1.root",
+   "summary": {
+    "histogram": {
+     "compared": 708,
+     "identical": 708,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.46,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLJ_powheg/hists_1.root",
+    "status": "same",
+    "hist": "0/708",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.46
+   }
+  },
+  "2024/Skim_TriLep_TTLJ_powheg/hists_2.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef/2024/Skim_TriLep_TTLJ_powheg/hists_2.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew/2024/Skim_TriLep_TTLJ_powheg/hists_2.root",
+   "summary": {
+    "histogram": {
+     "compared": 708,
+     "identical": 708,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.44,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLJ_powheg/hists_2.root",
+    "status": "same",
+    "hist": "0/708",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.44
+   }
+  },
+  "2024/Skim_TriLep_TTLJ_powheg/hists_3.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef/2024/Skim_TriLep_TTLJ_powheg/hists_3.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew/2024/Skim_TriLep_TTLJ_powheg/hists_3.root",
+   "summary": {
+    "histogram": {
+     "compared": 708,
+     "identical": 708,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.44,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLJ_powheg/hists_3.root",
+    "status": "same",
+    "hist": "0/708",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.44
+   }
+  },
+  "2024/Skim_TriLep_TTLJ_powheg/hists_4.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef/2024/Skim_TriLep_TTLJ_powheg/hists_4.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew/2024/Skim_TriLep_TTLJ_powheg/hists_4.root",
+   "summary": {
+    "histogram": {
+     "compared": 708,
+     "identical": 708,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.49,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLJ_powheg/hists_4.root",
+    "status": "same",
+    "hist": "0/708",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.49
+   }
+  },
+  "2024/Skim_TriLep_TTLJ_powheg/hists_5.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef/2024/Skim_TriLep_TTLJ_powheg/hists_5.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew/2024/Skim_TriLep_TTLJ_powheg/hists_5.root",
+   "summary": {
+    "histogram": {
+     "compared": 708,
+     "identical": 708,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.42,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLJ_powheg/hists_5.root",
+    "status": "same",
+    "hist": "0/708",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.42
+   }
+  },
+  "2024/Skim_TriLep_TTLL_powheg/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef/2024/Skim_TriLep_TTLL_powheg/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew/2024/Skim_TriLep_TTLL_powheg/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 708,
+     "identical": 708,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.43,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLL_powheg/hists_0.root",
+    "status": "same",
+    "hist": "0/708",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.43
+   }
+  },
+  "2024/Skim_TriLep_TTLL_powheg/hists_1.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef/2024/Skim_TriLep_TTLL_powheg/hists_1.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew/2024/Skim_TriLep_TTLL_powheg/hists_1.root",
+   "summary": {
+    "histogram": {
+     "compared": 708,
+     "identical": 708,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.43,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLL_powheg/hists_1.root",
+    "status": "same",
+    "hist": "0/708",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.43
+   }
+  },
+  "2024/Skim_TriLep_TTLL_powheg/hists_2.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef/2024/Skim_TriLep_TTLL_powheg/hists_2.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew/2024/Skim_TriLep_TTLL_powheg/hists_2.root",
+   "summary": {
+    "histogram": {
+     "compared": 708,
+     "identical": 708,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.42,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLL_powheg/hists_2.root",
+    "status": "same",
+    "hist": "0/708",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.42
+   }
+  },
+  "2024/Skim_TriLep_TTLL_powheg/hists_3.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef/2024/Skim_TriLep_TTLL_powheg/hists_3.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew/2024/Skim_TriLep_TTLL_powheg/hists_3.root",
+   "summary": {
+    "histogram": {
+     "compared": 708,
+     "identical": 708,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.38,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLL_powheg/hists_3.root",
+    "status": "same",
+    "hist": "0/708",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.38
+   }
+  },
+  "2024/Skim_TriLep_TTLL_powheg/hists_4.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef/2024/Skim_TriLep_TTLL_powheg/hists_4.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew/2024/Skim_TriLep_TTLL_powheg/hists_4.root",
+   "summary": {
+    "histogram": {
+     "compared": 708,
+     "identical": 708,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.38,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLL_powheg/hists_4.root",
+    "status": "same",
+    "hist": "0/708",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.38
+   }
+  },
+  "2024/Skim_TriLep_TTLL_powheg/hists_5.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef/2024/Skim_TriLep_TTLL_powheg/hists_5.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew/2024/Skim_TriLep_TTLL_powheg/hists_5.root",
+   "summary": {
+    "histogram": {
+     "compared": 708,
+     "identical": 708,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.38,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLL_powheg/hists_5.root",
+    "status": "same",
+    "hist": "0/708",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.38
+   }
+  },
+  "2024/Skim_TriLep_TTLL_powheg/hists_6.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValRef/2024/Skim_TriLep_TTLL_powheg/hists_6.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ClosFakeRate/Run1E2Mu_Run3Mu_ValNew/2024/Skim_TriLep_TTLL_powheg/hists_6.root",
+   "summary": {
+    "histogram": {
+     "compared": 708,
+     "identical": 708,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 1.05,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_TTLL_powheg/hists_6.root",
+    "status": "same",
+    "hist": "0/708",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 1.05
+   }
+  }
+ },
+ "only_ref": [],
+ "only_new": [],
+ "performance": {
+  "Skim_TriLep_TTLJ_powheg": {
+   "ref": {
+    "jobs": 6,
+    "events": 114010104.0,
+    "cpu": 8545.841068,
+    "wall": 8273.393909067001,
+    "rss_max_mb": 1029.015625,
+    "event_total": 8140.381475873809,
+    "rntuple_fill": 0.0,
+    "correction": 3157.242493263951,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.07495687459420264
+   },
+   "new": {
+    "jobs": 6,
+    "events": 114010104.0,
+    "cpu": 7403.755982000001,
+    "wall": 7098.475573258,
+    "rss_max_mb": 1046.44140625,
+    "event_total": 6979.638374047245,
+    "rntuple_fill": 0.0,
+    "correction": 2735.314320205654,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.06493947222432146
+   }
+  },
+  "Skim_TriLep_TTLL_powheg": {
+   "ref": {
+    "jobs": 7,
+    "events": 195788950.0,
+    "cpu": 17596.635902,
+    "wall": 18474.441298020003,
+    "rss_max_mb": 1045.609375,
+    "event_total": 18115.288393188326,
+    "rntuple_fill": 0.0,
+    "correction": 5991.978360212491,
+    "rss_job": "hists_3.root.performance.json",
+    "cpu_per_event_ms": 0.08987553129019796
+   },
+   "new": {
+    "jobs": 7,
+    "events": 195788950.0,
+    "cpu": 17628.451795,
+    "wall": 17551.814391321,
+    "rss_max_mb": 1059.03515625,
+    "event_total": 17261.394420708082,
+    "rntuple_fill": 0.0,
+    "correction": 5996.005848083472,
+    "rss_job": "hists_4.root.performance.json",
+    "cpu_per_event_ms": 0.09003803225360778
+   }
+  }
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "ref_dir": "/mnt/SKNanoOutput_Run3/Validation/ElectronTnPProducer/ValRef",
+ "new_dir": "/mnt/SKNanoOutput_Run3/Validation/ElectronTnPProducer/ValNew",
+ "files": {
+  "2024/DYto2E_2J_MLL50toInf/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ElectronTnPProducer/ValRef/2024/DYto2E_2J_MLL50toInf/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ElectronTnPProducer/ValNew/2024/DYto2E_2J_MLL50toInf/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 4,
+     "identical": 4,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 1,
+     "identical": 1,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 0.67,
+   "objects": {},
+   "row": {
+    "file": "2024/DYto2E_2J_MLL50toInf/hists_0.root",
+    "status": "same",
+    "hist": "0/4",
+    "rnt": "0/1",
+    "entries_ref": 48782,
+    "entries_new": 48782,
+    "mb_ref": 7.384902,
+    "mb_new": 7.384902,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 0.67
+   }
+  },
+  "2024/EGamma0_G/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/ElectronTnPProducer/ValRef/2024/EGamma0_G/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/ElectronTnPProducer/ValNew/2024/EGamma0_G/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 4,
+     "identical": 4,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 1,
+     "identical": 1,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 0.32,
+   "objects": {},
+   "row": {
+    "file": "2024/EGamma0_G/hists_0.root",
+    "status": "same",
+    "hist": "0/4",
+    "rnt": "0/1",
+    "entries_ref": 6815,
+    "entries_new": 6815,
+    "mb_ref": 0.74914,
+    "mb_new": 0.74914,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 0.32
+   }
+  }
+ },
+ "only_ref": [],
+ "only_new": [],
+ "performance": {
+  "DYto2E_2J_MLL50toInf": {
+   "ref": {
+    "jobs": 1,
+    "events": 131397.0,
+    "cpu": 3.841232,
+    "wall": 10.705109854,
+    "rss_max_mb": 1002.82421875,
+    "event_total": 10.078967290000017,
+    "rntuple_fill": 0.17441576800000075,
+    "correction": 0.0,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.02923378768160613
+   },
+   "new": {
+    "jobs": 1,
+    "events": 131397.0,
+    "cpu": 5.537723,
+    "wall": 6.032984397,
+    "rss_max_mb": 1018.765625,
+    "event_total": 5.447118846000061,
+    "rntuple_fill": 0.23600324500000047,
+    "correction": 0.0,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.04214497286848254
+   }
+  },
+  "EGamma0_G": {
+   "ref": {
+    "jobs": 1,
+    "events": 411434.0,
+    "cpu": 4.907209,
+    "wall": 4.940368593,
+    "rss_max_mb": 998.234375,
+    "event_total": 4.530050396000047,
+    "rntuple_fill": 0.026405364000000018,
+    "correction": 0.0,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.011927086725939033
+   },
+   "new": {
+    "jobs": 1,
+    "events": 411434.0,
+    "cpu": 5.498372,
+    "wall": 23.259894947,
+    "rss_max_mb": 1016.6953125,
+    "event_total": 22.480429190998915,
+    "rntuple_fill": 0.025153973999999968,
+    "correction": 0.0,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.013363922281581005
+   }
+  }
+ }
+}

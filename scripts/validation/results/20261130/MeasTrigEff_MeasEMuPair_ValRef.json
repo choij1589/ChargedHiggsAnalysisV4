@@ -1,0 +1,71 @@
+{
+ "ref_dir": "/mnt/SKNanoOutput_Run3/Validation/MeasTrigEff/MeasEMuPair_ValRef",
+ "new_dir": "/mnt/SKNanoOutput_Run3/Validation/MeasTrigEff/MeasEMuPair_ValNew",
+ "files": {
+  "2024/MuonEG_G/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/MeasTrigEff/MeasEMuPair_ValRef/2024/MuonEG_G/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/MeasTrigEff/MeasEMuPair_ValNew/2024/MuonEG_G/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 9,
+     "identical": 9,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 0.03,
+   "objects": {},
+   "row": {
+    "file": "2024/MuonEG_G/hists_0.root",
+    "status": "same",
+    "hist": "0/9",
+    "rnt": "0/0",
+    "entries_ref": 0,
+    "entries_new": 0,
+    "mb_ref": 0,
+    "mb_new": 0,
+    "comp_ref": "",
+    "comp_new": "",
+    "extra": 0,
+    "seconds": 0.03
+   }
+  }
+ },
+ "only_ref": [],
+ "only_new": [],
+ "performance": {
+  "MuonEG_G": {
+   "ref": {
+    "jobs": 1,
+    "events": 166926.0,
+    "cpu": 12.002746,
+    "wall": 13.182697145,
+    "rss_max_mb": 981.73828125,
+    "event_total": 12.820583838000147,
+    "rntuple_fill": 0.0,
+    "correction": 5.416784296999851,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.07190459245414137
+   },
+   "new": {
+    "jobs": 1,
+    "events": 166926.0,
+    "cpu": 13.875127,
+    "wall": 26.254480209,
+    "rss_max_mb": 996.92578125,
+    "event_total": 25.278723824999677,
+    "rntuple_fill": 0.0,
+    "correction": 6.551979776999911,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.08312142506260259
+   }
+  }
+ }
+}

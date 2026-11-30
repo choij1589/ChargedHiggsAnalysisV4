@@ -1,0 +1,226 @@
+{
+ "ref_dir": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_ValRef",
+ "new_dir": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_ValNew",
+ "files": {
+  "2024/Skim_TriLep_Muon0_G/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_ValRef/2024/Skim_TriLep_Muon0_G/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_ValNew/2024/Skim_TriLep_Muon0_G/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 622,
+     "identical": 622,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 1,
+     "identical": 1,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 0.88,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_Muon0_G/hists_0.root",
+    "status": "same",
+    "hist": "0/622",
+    "rnt": "0/1",
+    "entries_ref": 145,
+    "entries_new": 145,
+    "mb_ref": 0.020429,
+    "mb_new": 0.020429,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 0.88
+   }
+  },
+  "2024/Skim_TriLep_Muon0_G/hists_1.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_ValRef/2024/Skim_TriLep_Muon0_G/hists_1.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_ValNew/2024/Skim_TriLep_Muon0_G/hists_1.root",
+   "summary": {
+    "histogram": {
+     "compared": 622,
+     "identical": 622,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 1,
+     "identical": 1,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 0.87,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_Muon0_G/hists_1.root",
+    "status": "same",
+    "hist": "0/622",
+    "rnt": "0/1",
+    "entries_ref": 181,
+    "entries_new": 181,
+    "mb_ref": 0.024962,
+    "mb_new": 0.024962,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 0.87
+   }
+  },
+  "2024/Skim_TriLep_Muon0_G/hists_2.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_ValRef/2024/Skim_TriLep_Muon0_G/hists_2.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_ValNew/2024/Skim_TriLep_Muon0_G/hists_2.root",
+   "summary": {
+    "histogram": {
+     "compared": 622,
+     "identical": 622,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 1,
+     "identical": 1,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 0.87,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_Muon0_G/hists_2.root",
+    "status": "same",
+    "hist": "0/622",
+    "rnt": "0/1",
+    "entries_ref": 118,
+    "entries_new": 118,
+    "mb_ref": 0.016659,
+    "mb_new": 0.016659,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 0.87
+   }
+  },
+  "2024/Skim_TriLep_MuonEG_G/hists_0.root": {
+   "ref": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_ValRef/2024/Skim_TriLep_MuonEG_G/hists_0.root",
+   "new": "/mnt/SKNanoOutput_Run3/Validation/TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_ValNew/2024/Skim_TriLep_MuonEG_G/hists_0.root",
+   "summary": {
+    "histogram": {
+     "compared": 622,
+     "identical": 622,
+     "within_tolerance": 0,
+     "different": 0
+    },
+    "rntuple": {
+     "compared": 1,
+     "identical": 1,
+     "within_tolerance": 0,
+     "different": 0
+    }
+   },
+   "only_ref": [],
+   "only_new": [],
+   "class_mismatch": [],
+   "dirs_only_ref": [],
+   "dirs_only_new": [],
+   "n_different": 0,
+   "identical": true,
+   "seconds": 0.87,
+   "objects": {},
+   "row": {
+    "file": "2024/Skim_TriLep_MuonEG_G/hists_0.root",
+    "status": "same",
+    "hist": "0/622",
+    "rnt": "0/1",
+    "entries_ref": 863,
+    "entries_new": 863,
+    "mb_ref": 0.107299,
+    "mb_new": 0.107299,
+    "comp_ref": "LZ4-1",
+    "comp_new": "LZ4-1",
+    "extra": 0,
+    "seconds": 0.87
+   }
+  }
+ },
+ "only_ref": [],
+ "only_new": [],
+ "performance": {
+  "Skim_TriLep_Muon0_G": {
+   "ref": {
+    "jobs": 3,
+    "events": 59548540.0,
+    "cpu": 3833.1978040000004,
+    "wall": 3811.5655179630003,
+    "rss_max_mb": 1017.9921875,
+    "event_total": 3728.2363537288725,
+    "rntuple_fill": 0.006535878000000001,
+    "correction": 1683.9461531025627,
+    "rss_job": "hists_2.root.performance.json",
+    "cpu_per_event_ms": 0.06437097876790934
+   },
+   "new": {
+    "jobs": 3,
+    "events": 59548540.0,
+    "cpu": 797.96886,
+    "wall": 2441.6783640930003,
+    "rss_max_mb": 1026.81640625,
+    "event_total": 2358.3185056764833,
+    "rntuple_fill": 0.006625281,
+    "correction": 23.233830850000036,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.013400309394655184
+   }
+  },
+  "Skim_TriLep_MuonEG_G": {
+   "ref": {
+    "jobs": 1,
+    "events": 22377486.0,
+    "cpu": 1256.418687,
+    "wall": 1224.122068889,
+    "rss_max_mb": 1015.96875,
+    "event_total": 1124.2186799252709,
+    "rntuple_fill": 0.008313748,
+    "correction": 546.7164729998354,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.0561465522534569
+   },
+   "new": {
+    "jobs": 1,
+    "events": 22377486.0,
+    "cpu": 191.699726,
+    "wall": 161.245500231,
+    "rss_max_mb": 1025.5390625,
+    "event_total": 149.2659743797784,
+    "rntuple_fill": 0.008770507000000007,
+    "correction": 6.935101128000019,
+    "rss_job": "hists_0.root.performance.json",
+    "cpu_per_event_ms": 0.00856663371390334
+   }
+  }
+ }
+}
