@@ -35,8 +35,8 @@ SF_EMM, SF_MMM = INSTALLED["1E2MU"]["nominal"]["sf"], INSTALLED["3MU"]["nominal"
 
 def conv_flavour(st, samples, reg):
     """Weighted counts of converted electrons and muons in the conversion MC of region reg."""
-    lt = st.hist(samples, f"{CH}/{reg}/truth/lepton_type")
-    et = st.hist(samples, f"{CH}/{reg}/truth/electron_type_vs_genPartFlav")
+    lt = m.hist(st, samples, f"{CH}/{reg}/truth/lepton_type")
+    et = m.hist(st, samples, f"{CH}/{reg}/truth/electron_type_vs_genPartFlav")
     if lt is None or et is None:
         return {"electron": 0., "muon": 0.}
     ex = et.ProjectionX(f"px_{reg}_{abs(hash(tuple(samples)))}", 0, -1)
@@ -46,18 +46,18 @@ def conv_flavour(st, samples, reg):
 
 
 def categories(st, samples, reg):
-    h = st.hist(samples, f"{CH}/{reg}/truth/event_category")
+    h = m.hist(st, samples, f"{CH}/{reg}/truth/event_category")
     names = ["prompt", "conversion", "conv+fake", "fake", "error"]
     return {n: (h.GetBinContent(i + 1) if h else 0.) for i, n in enumerate(names)}
 
 
 def ttz_yields(st):
     p = lambda lane: f"{CH}/SB/{lane}/{m.YVAR}"
-    y = {"data": st.yld(m.DATA[CH], p("Central"))[0], "nonprompt": st.yld(m.DATA[CH], p("Nonprompt"))[0],
-         "nonprompt_up": st.yld(m.DATA[CH], p("Nonprompt_Up"))[0], "nonprompt_down": st.yld(m.DATA[CH], p("Nonprompt_Down"))[0],
-         "conv": st.yld(m.DY2J + m.TTG, p("Central"))[0]}
+    y = {"data": m.yld(st, m.DATA[CH], p("Central"))[0], "nonprompt": m.yld(st, m.DATA[CH], p("Nonprompt"))[0],
+         "nonprompt_up": m.yld(st, m.DATA[CH], p("Nonprompt_Up"))[0], "nonprompt_down": m.yld(st, m.DATA[CH], p("Nonprompt_Down"))[0],
+         "conv": m.yld(st, m.DY2J + m.TTG, p("Central"))[0]}
     for s in m.PROMPT:
-        y[s] = st.yld([s], p("Central"))[0]
+        y[s] = m.yld(st, [s], p("Central"))[0]
     y["WZ"], y["ZZ"] = y["WZto3LNu"], y["ZZto4L"]
     for cat in ("ttX", "others"):
         y[cat] = sum(y[s] for s, (c, _) in m.PROMPT.items() if c == cat)
@@ -71,11 +71,10 @@ def main():
     ap.add_argument("--style", default="an", choices=list(m.plotter.STYLES))
     ap.add_argument("--no-plots", action="store_true")
     a = ap.parse_args()
-    m.IN = m.REPO / "SKNanoOutput" / "TriLepton" / TAG / m.ERA
     m.DATA[CH] = ["MuonEG"]
     m.CHLAB[CH] = "ee#mu"
     m.REGLAB["SB"] = "SB"
-    st = m.Store()
+    st = m.histutils.Source("TriLepton", TAG, m.ERA)
     res = {"ZG": {cs_: m.measure(st, CH, cs_) for cs_ in ("nominal", "DYG")}}
     sf = res["ZG"]["nominal"]["sf"]
     conv = m.DY2J + m.TTG

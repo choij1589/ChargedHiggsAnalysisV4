@@ -97,7 +97,7 @@ def main():
     pdir = REPO / "MeasFakeRate" / "plots" / plotter.STYLES[a.style]["dir"] / M.ERA / "PromptFit" / (a.mode if a.mode != "free" else "")
     pdir.mkdir(parents=True, exist_ok=True)
     for fl in ("mu", "el"):
-        st = M.Store(fl)
+        st = M.inputs(fl)
         gate = json.loads((M.RES / fl / "gate.json").read_text())
         out, lines = {}, [f"# prompt scale from the {a.var} template fit, inclusive single-lepton region, {fl} (fitPromptScale.py)",
                           "# s_fit (prompt), k_QCD (QCD MC); Z check = data / (s_fit x MC) in the Z window; s_Z from the gate"]
@@ -105,9 +105,9 @@ def main():
             out[p] = {}
             for idn in ("tight", "loose"):
                 rel = f"{p}/Control/Inc/{idn}/{{cls}}/{a.var}"
-                d = st.get("data", rel)
-                pr = st.get("prompt", rel, ["prompt", "nonprompt"])
-                q = st.get("qcd", rel, ["prompt", "nonprompt"])
+                d = M.get(st, "data", rel)
+                pr = M.get(st, "prompt", rel, ["prompt", "nonprompt"])
+                q = M.get(st, "qcd", rel, ["prompt", "nonprompt"])
                 r = fit_one(d, pr, q, a.var, f"{fl}{p}{idn}{a.mode}", gate[p][idn]["s"], a.mode, a.bound)
                 s = r["s_ratio"]
                 zd, zde = M.zwin(st, "data", p, idn)
@@ -123,8 +123,7 @@ def main():
                 # post-fit plot
                 stack = []
                 for lab, samples, col in [g for g in __import__("plotWRegion").GROUPS]:
-                    h = __import__("plotWRegion").hsum([str(M.OUT / "MeasMuFR_MeasElFR" / M.ERA / f"{x}.root") for x in samples],
-                                                       f"{st.top}/{rel}")
+                    h = __import__("plotWRegion").hsum(st["groups"]["prompt"][0], samples, f"{st['top']}/{rel}")
                     h.Scale(s)
                     stack.append((lab, h, col))
                 qs = q.Clone(f"qs_{fl}{p}{idn}")

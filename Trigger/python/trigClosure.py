@@ -24,12 +24,17 @@ Samples: DY (MLL 10-50 and 50-inf, the flavour of the channel) and tt (TTLL powh
 Output: Trigger/results/2024/closure.txt (inclusive and binned tables, the check) and Trigger/plots/AN/2024/closure/*.png.
 """
 import argparse
+import functools
 import math
+import sys
 from pathlib import Path
 
 import ROOT
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "Common" / "Tools"))
+import histutils  # noqa: E402
+
 ERA = "2024"
 SETS = {
     "DIMU": {"flags": "RunDiMu", "trig": "DblMu",
@@ -46,25 +51,15 @@ VARS = {"DIMU": {"pt1": "leading-muon p_{T} [GeV]", "pt2": "subleading-muon p_{T
 PT_EDGES = [10, 15, 20, 25, 30, 40, 50, 70, 100, 150, 255]
 
 
+@functools.cache
+def source(ch, prod):
+    return histutils.Source("DiLepton", f"{SETS[ch]['flags']}_RunSyst_{prod}", ERA)
+
+
 def get(ch, prod, samples, name, sub=None, required=True):
-    out = None
+    """Sum over the samples; a missing histogram is fatal if required, else the result is None."""
     path = f"{ch}/Central/TrigClosure/" + (f"{sub}/" if sub else "") + name
-    for s in samples:
-        f = ROOT.TFile.Open(str(REPO / "SKNanoOutput" / "DiLepton" / f"{SETS[ch]['flags']}_RunSyst_{prod}" / ERA / f"{s}.root"))
-        h = f.Get(path)
-        if not h:
-            if not required:
-                f.Close()
-                return None
-            raise SystemExit(f"{s}: {path} missing")
-        h = h.Clone(f"{ch}_{s}_{name}")
-        h.SetDirectory(0)
-        f.Close()
-        if out is None:
-            out = h
-        else:
-            out.Add(h)
-    return out
+    return source(ch, prod).sum(samples, path, name=f"{ch}_{samples[0]}_{name}", missing="raise" if required else "none")
 
 
 def rebin(h, var):
@@ -89,13 +84,9 @@ def lane_sigma(ch, prod, samples):
     tot = {}
     for ln in ("Central", lane + "_Up", lane + "_Down"):
         tot[ln] = 0.
-        for s in samples:
-            f = ROOT.TFile.Open(str(REPO / "SKNanoOutput" / "DiLepton" / f"{SETS[ch]['flags']}_RunSyst_{prod}" / ERA / f"{s}.root"))
-            h = f.Get(f"{ch}/{ln}/muons/1/pt")
-            if not h:
-                raise SystemExit(f"{s}: {ch}/{ln}/muons/1/pt missing")
-            tot[ln] += h.Integral(0, h.GetNbinsX() + 1)
-            f.Close()
+        for s in samples:  # sum of the per-sample integrals
+            h = source(ch, prod).sum([s], f"{ch}/{ln}/muons/1/pt", missing="raise")
+            tot[ln] += histutils.integral(h)[0]
     return tot[lane + "_Up"] / tot["Central"] - 1, 1 - tot[lane + "_Down"] / tot["Central"]
 
 

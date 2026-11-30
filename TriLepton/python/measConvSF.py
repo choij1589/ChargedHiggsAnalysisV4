@@ -25,7 +25,6 @@ WZ and Z+fake CRs after the SF, for information). The SR data are blinded: never
 """
 import argparse
 import ctypes
-import glob
 import json
 import math
 import sys
@@ -35,15 +34,16 @@ import ROOT
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Common" / "Tools"))
+import histutils  # noqa: E402
 import plotter  # noqa: E402
 
 ROOT.gROOT.SetBatch(True)
 ERA = "2024"
 TAG = "Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_HcToWABTagEff"  # final production (HcToWA b-tag map); user 2026-11-29: its ConvSF for this round
-IN = REPO / "SKNanoOutput" / "TriLepton" / TAG / ERA
 RES = REPO / "TriLepton" / "results" / ERA
 CHANNELS = ["1E2MU", "3MU"]
 DATA = {"1E2MU": ["MuonEG"], "3MU": ["Muon0", "Muon1"]}
+PDS = ("MuonEG", "Muon0", "Muon1")  # data samples: one file per era period
 DY2J = [f"DYto2{f}_2J_MLL{m}" for f in ("E", "Mu", "Tau") for m in ("10to50", "50toInf")]
 TTG = ["TTG_1J", "TTG_1J_PTG100toInf", "TTG_1J_PTG200toInf"]
 DYG = ["DYGto2LG_1J_MLL4to50", "DYGto2LG_1J_MLL50toInf"] + [f"DYGto2LG_1J_MLL50_PTG{p}toInf" for p in (100, 200, 400, 600)]
@@ -77,68 +77,35 @@ REGLAB = {"ZG": "Z#gamma CR", "WZ": "WZ CR", "ZFake": "Z+fake CR"}
 COL = {"conv": "#5790fc", "nonprompt": "#f89c20", "WZ": "#e42536", "ZZ": "#964a8b", "ttX": "#9c9ca1", "others": "#7a21dd"}
 
 
-class Store:
-    """Histogram sums over samples, cached."""
+def hist(st, samples, path):
+    """Sum over the samples (data PDs: all their files) of the production st (histutils.Source);
+    missing histograms are skipped, None if none exists."""
+    files = []
+    for s in samples:
+        files += st.data_samples([f"Skim_TriLep_{s}"]) if s in PDS else [f"Skim_TriLep_{s}"]
+    return st.sum(files, path)
 
-    def __init__(self):
-        self.files = {}
 
-    def _file(self, path):
-        if path not in self.files:
-            f = ROOT.TFile.Open(str(path))
-            if not f or f.IsZombie():
-                raise SystemExit(f"cannot open {path}")
-            self.files[path] = f
-        return self.files[path]
-
-    def paths(self, sample):
-        if sample in ("MuonEG", "Muon0", "Muon1"):
-            ps = sorted(glob.glob(str(IN / f"Skim_TriLep_{sample}_*.root")))
-            if not ps:
-                raise SystemExit(f"no data files for {sample} in {IN}")
-            return ps
-        p = IN / f"Skim_TriLep_{sample}.root"
-        if not p.exists():
-            raise SystemExit(f"missing {p}")
-        return [p]
-
-    def hist(self, samples, path):
-        out = None
-        for s in samples:
-            for p in self.paths(s):
-                h = self._file(p).Get(path)
-                if not h:
-                    continue
-                if out is None:
-                    out = h.Clone(f"sum_{abs(hash((tuple(samples), path)))}")
-                    out.SetDirectory(0)
-                else:
-                    out.Add(h)
-        return out
-
-    def yld(self, samples, path):
-        h = self.hist(samples, path)
-        if h is None:
-            return 0., 0.
-        err = ctypes.c_double(0.)
-        v = h.IntegralAndError(0, h.GetNbinsX() + 1, err)
-        return v, err.value
+def yld(st, samples, path):
+    """Yield and its stat error (all bins with the flow), 0 if no histogram."""
+    h = hist(st, samples, path)
+    return histutils.integral(h) if h is not None else (0., 0.)
 
 
 def components(st, ch, conv_set):
     """Yields (value, stat error) of each component in the ZG CR."""
     p = lambda lane: f"{ch}/ZG/{lane}/{YVAR}"
     c = {}
-    c["data"] = st.yld(DATA[ch], p("Central"))
+    c["data"] = yld(st, DATA[ch], p("Central"))
     for lane in ("Nonprompt", "Nonprompt_Up", "Nonprompt_Down"):
-        c[lane] = st.yld(DATA[ch], p(lane))
+        c[lane] = yld(st, DATA[ch], p(lane))
     for s in PROMPT:
-        c[s] = st.yld([s], p("Central"))
+        c[s] = yld(st, [s], p("Central"))
     if conv_set == "nominal":
-        c["conv"] = st.yld(DY2J + TTG, p("Central"))
+        c["conv"] = yld(st, DY2J + TTG, p("Central"))
     else:
-        a = st.yld(DYG + TTG, p("Central"))
-        b = st.yld(DY2J, p("DYGVeto"))
+        a = yld(st, DYG + TTG, p("Central"))
+        b = yld(st, DY2J, p("DYGVeto"))
         c["conv"] = (a[0] + b[0], math.hypot(a[1], b[1]))
     return c
 
@@ -207,15 +174,15 @@ def write_correction(res):
 
 def plot(st, ch, reg, var, sf, style, od, tag):
     p = lambda lane: f"{ch}/{reg}/{lane}/{var}"
-    data = st.hist(DATA[ch], p("Central"))
+    data = hist(st, DATA[ch], p("Central"))
     if data is None:
         return
-    conv = st.hist(DY2J + TTG, p("Central"))
-    groups = [("Nonprompt", st.hist(DATA[ch], p("Nonprompt")), COL["nonprompt"])]
+    conv = hist(st, DY2J + TTG, p("Central"))
+    groups = [("Nonprompt", hist(st, DATA[ch], p("Nonprompt")), COL["nonprompt"])]
     for g, sel in (("WZ", ["WZto3LNu"]), ("ZZ", ["ZZto4L"]),
                    ("ttX", [s for s, (c, _) in PROMPT.items() if c == "ttX"]),
                    ("Others", [s for s, (c, _) in PROMPT.items() if c == "others"])):
-        h = st.hist(sel, p("Central"))
+        h = hist(st, sel, p("Central"))
         if h is not None:
             groups.append((g, h, COL[g if g != "Others" else "others"]))
     if conv is not None:
@@ -261,11 +228,11 @@ def cr_summary(st, res):
         for ch in CHANNELS:
             sf = res[ch]["nominal"]["sf"]
             p = lambda lane, v=YVAR: f"{ch}/{reg}/{lane}/{v}"
-            y = {"data": st.yld(DATA[ch], p("Central"))[0], "nonprompt": st.yld(DATA[ch], p("Nonprompt"))[0],
-                 "nonprompt_up": st.yld(DATA[ch], p("Nonprompt_Up"))[0], "nonprompt_down": st.yld(DATA[ch], p("Nonprompt_Down"))[0],
-                 "conv": sf * st.yld(DY2J + TTG, p("Central"))[0], "WZ": st.yld(["WZto3LNu"], p("Central"))[0],
-                 "WZ_FxFx": st.yld(["WZto3LNu_1J_amcatnloFXFX"], p("Central"))[0], "ZZ": st.yld(["ZZto4L"], p("Central"))[0],
-                 "ttX": st.yld(ttx, p("Central"))[0], "others": st.yld(oth, p("Central"))[0]}
+            y = {"data": yld(st, DATA[ch], p("Central"))[0], "nonprompt": yld(st, DATA[ch], p("Nonprompt"))[0],
+                 "nonprompt_up": yld(st, DATA[ch], p("Nonprompt_Up"))[0], "nonprompt_down": yld(st, DATA[ch], p("Nonprompt_Down"))[0],
+                 "conv": sf * yld(st, DY2J + TTG, p("Central"))[0], "WZ": yld(st, ["WZto3LNu"], p("Central"))[0],
+                 "WZ_FxFx": yld(st, ["WZto3LNu_1J_amcatnloFXFX"], p("Central"))[0], "ZZ": yld(st, ["ZZto4L"], p("Central"))[0],
+                 "ttX": yld(st, ttx, p("Central"))[0], "others": yld(st, oth, p("Central"))[0]}
             pred = sum(y[k] for k in ("nonprompt", "conv", "WZ", "ZZ", "ttX", "others"))
             y["pred"], y["ratio"] = pred, y["data"] / pred
             y["ratio_FxFx"] = y["data"] / (pred - y["WZ"] + y["WZ_FxFx"])
@@ -273,7 +240,7 @@ def cr_summary(st, res):
                          + ", ".join(f"{k} {y[k]:.1f}" for k in ("nonprompt", "conv", "WZ", "ZZ", "ttX", "others"))
                          + f"; nonprompt Total_Up/Down {y['nonprompt_up']:.1f}/{y['nonprompt_down']:.1f}")
             if reg == "WZ":
-                H = lambda smp, lane: st.hist(smp, p(lane, "jets_size"))
+                H = lambda smp, lane: hist(st, smp, p(lane, "jets_size"))
                 hs = {"d": H(DATA[ch], "Central"), "np": H(DATA[ch], "Nonprompt"), "cv": H(DY2J + TTG, "Central"),
                       "wz": H(["WZto3LNu"], "Central"), "zz": H(["ZZto4L"], "Central"), "tx": H(ttx, "Central"), "ot": H(oth, "Central")}
                 y["njets"] = {}
@@ -291,9 +258,9 @@ def cr_summary(st, res):
     for ch in CHANNELS:  # expected SR background (no SR data: blinded)
         sf = res[ch]["nominal"]["sf"]
         p = lambda lane: f"{ch}/SR/{lane}/{YVAR}"
-        y = {"nonprompt": st.yld(DATA[ch], p("Nonprompt"))[0], "conv": sf * st.yld(DY2J + TTG, p("Central"))[0],
-             "WZ": st.yld(["WZto3LNu"], p("Central"))[0], "ZZ": st.yld(["ZZto4L"], p("Central"))[0],
-             "ttX": st.yld(ttx, p("Central"))[0], "others": st.yld(oth, p("Central"))[0]}
+        y = {"nonprompt": yld(st, DATA[ch], p("Nonprompt"))[0], "conv": sf * yld(st, DY2J + TTG, p("Central"))[0],
+             "WZ": yld(st, ["WZto3LNu"], p("Central"))[0], "ZZ": yld(st, ["ZZto4L"], p("Central"))[0],
+             "ttX": yld(st, ttx, p("Central"))[0], "others": yld(st, oth, p("Central"))[0]}
         tot = sum(y.values())
         lines.append(f"SR {ch} expected background (no data, blinded): total {tot:.1f}; "
                      + ", ".join(f"{k} {v:.1f} ({100 * v / tot:.0f}%)" for k, v in y.items()))
@@ -310,10 +277,8 @@ def main():
     ap.add_argument("--no-plots", action="store_true")
     ap.add_argument("--tag", default=TAG, help="production directory under SKNanoOutput/TriLepton")
     a = ap.parse_args()
-    global IN
-    IN = REPO / "SKNanoOutput" / "TriLepton" / a.tag / ERA
     RES.mkdir(parents=True, exist_ok=True)
-    st = Store()
+    st = histutils.Source("TriLepton", a.tag, ERA)
     res = {ch: {cs_: measure(st, ch, cs_) for cs_ in ("nominal", "DYG")} for ch in CHANNELS}
     lines = ["Conversion SF, Z gamma CR, 2024 (TriLepton/python/measConvSF.py)", ""]
     for ch in CHANNELS:

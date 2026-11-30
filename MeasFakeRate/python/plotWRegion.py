@@ -14,8 +14,6 @@ import json
 import sys
 from pathlib import Path
 
-import ROOT
-
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Common" / "Tools"))
 sys.path.insert(0, str(REPO / "MeasFakeRate" / "python"))
@@ -33,21 +31,9 @@ TITLES = {"MT": "m_{T} [GeV]", "MET": "p_{T}^{miss} [GeV]"}
 LEP = {"mu": "#mu", "el": "e"}
 
 
-def hsum(files, path):
-    tot = None
-    for f in files:
-        tf = ROOT.TFile.Open(f)
-        for cls in ("prompt", "nonprompt", "data"):
-            h = tf.Get(path.format(cls=cls))
-            if not h:
-                continue
-            if tot is None:
-                tot = h.Clone(f"h{abs(hash((f, path)))}")
-                tot.SetDirectory(0)
-                tot.Reset()
-            tot.Add(h)
-        tf.Close()
-    return tot
+def hsum(src, samples, path):
+    """Sum of path (with {cls}) over the samples of src (histutils.Source) and the classes; None if none."""
+    return src.sum(samples, [path.format(cls=cls) for cls in ("prompt", "nonprompt", "data")], reset=True)
 
 
 def main():
@@ -57,22 +43,22 @@ def main():
     outdir = REPO / "MeasFakeRate" / "plots" / plotter.STYLES[a.style]["dir"] / M.ERA / "WRegion"
     lines = ["# W region (MT > 60 GeV), data / (s x prompt MC) and s x QCD MC / data, by MET (plotWRegion.py)"]
     for fl in ("mu", "el"):
-        st = M.Store(fl)
+        st = M.inputs(fl)
         gate = json.loads((M.RES / fl / "gate.json").read_text())
-        top = st.top
-        pfile = lambda s: str(M.OUT / "MeasMuFR_MeasElFR" / M.ERA / f"{s}.root")
+        top = st["top"]
+        (dsrc, dsamples), (qsrc, qsamples), (mc, _) = st["groups"]["data"], st["groups"]["qcd"], st["groups"]["prompt"]
         for p in M.FLAV[fl]["paths"]:
             for idn in ("tight", "loose"):
                 s = gate[p][idn]["s"]
                 for region, var in (("W", "MT"), ("W", "MET"), ("Inc", "MT")):
                     rel = f"{top}/{p}/Control/{region}/{idn}/{{cls}}/{var}"
-                    data = hsum(st.files["data"], rel)
+                    data = hsum(dsrc, dsamples, rel)
                     stack = []
                     for lab, samples, col in GROUPS:
-                        h = hsum([pfile(x) for x in samples], rel)
+                        h = hsum(mc, samples, rel)
                         h.Scale(s)
                         stack.append((lab, h, col))
-                    q = hsum(st.files["qcd"], rel)
+                    q = hsum(qsrc, qsamples, rel)
                     q.Scale(s)
                     stack.append(("QCD (MC)", q, QCD_COLOR))
                     cfg = {"xTitle": TITLES[var], "xRange": [60., 150.] if (region == "W" and var == "MT") else [0., 150.],

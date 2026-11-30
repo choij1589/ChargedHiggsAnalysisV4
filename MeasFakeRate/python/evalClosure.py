@@ -32,10 +32,10 @@ import ROOT
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Common" / "Tools"))
+import histutils  # noqa: E402
 import plotter  # noqa: E402
 
 ERA = "2024"
-IN = REPO / "SKNanoOutput" / "ClosFakeRate" / "Run1E2Mu_Run3Mu" / ERA
 SAMPLES = ["Skim_TriLep_TTLL_powheg", "Skim_TriLep_TTLJ_powheg"]
 RES = REPO / "MeasFakeRate" / "results" / ERA
 GROUPS = {"Stat": ("Stat_Up", "Stat_Down"), "PromptNorm": ("PromptNorm_Up", "PromptNorm_Down"),
@@ -50,25 +50,9 @@ XT = {"pair_mass": "m(#mu^{+}#mu^{-}) [GeV]", "pair_lowM_mass": "m_{low}(#mu^{+}
 CHLAB = {"1E2MU": "e#mu#mu", "3MU": "#mu#mu#mu", "3MU_onZ": "#mu#mu#mu, on-Z", "3MU_offZ": "#mu#mu#mu, off-Z"}
 
 
-class Reader:
-    def __init__(self):
-        self.files = [ROOT.TFile.Open(str(IN / f"{s}.root")) for s in SAMPLES]
-        for s, f in zip(SAMPLES, self.files):
-            if not f or f.IsZombie():
-                raise SystemExit(f"missing {IN / s}.root")
-
-    def get(self, path):
-        tot = None
-        for f in self.files:
-            h = f.Get(path)
-            if not h:
-                raise SystemExit(f"no {path}")
-            if tot is None:
-                tot = h.Clone(f"r{abs(hash(path))}")
-                tot.SetDirectory(0)
-            else:
-                tot.Add(h)
-        return tot
+def get(rd, path):
+    """Sum of path over SAMPLES in the production rd (histutils.Source); fatal if missing."""
+    return rd.sum(SAMPLES, path, missing="raise")
 
 
 def arrays(h, edges, overflow=True):
@@ -76,12 +60,10 @@ def arrays(h, edges, overflow=True):
     the overflow if `overflow`."""
     v, e2 = [], []
     for k in range(len(edges) - 1):
-        b1 = h.FindBin(edges[k] + 1e-6)
-        b2 = h.FindBin(edges[k + 1] - 1e-6) if (k < len(edges) - 2 or not overflow) else h.GetNbinsX() + 1
-        import ctypes
-        err = ctypes.c_double(0.)
-        v.append(h.IntegralAndError(b1, b2, err))
-        e2.append(err.value ** 2)
+        hi = edges[k + 1] if (k < len(edges) - 2 or not overflow) else None
+        x, err = histutils.integral(h, edges[k], hi)
+        v.append(x)
+        e2.append(err ** 2)
     return np.array(v), np.array(e2)
 
 
@@ -107,19 +89,19 @@ def merged_edges(obs, pred, var):
 
 
 def evaluate(rd, ch, var):
-    obs_h = rd.get(f"{ch}/SR/Observed/{var}")
-    pred_h = rd.get(f"{ch}/SB/MC_QCD/{var}")
+    obs_h = get(rd, f"{ch}/SR/Observed/{var}")
+    pred_h = get(rd, f"{ch}/SB/MC_QCD/{var}")
     edges = merged_edges(obs_h, pred_h, var)
     o, o2 = arrays(obs_h, edges)
     p, p2 = arrays(pred_h, edges)
-    c, _ = arrays(rd.get(f"{ch}/SB/Central/{var}"), edges)
+    c, _ = arrays(get(rd, f"{ch}/SB/Central/{var}"), edges)
     C = np.diag(o2 + p2)
     pvar = p2.copy()  # prediction-only variance (MC stat + rate groups), for the band
     rel_tot = {}
     for g, (up, dn) in GROUPS.items():
-        u, _ = arrays(rd.get(f"{ch}/SB/{up}/{var}"), edges)
+        u, _ = arrays(get(rd, f"{ch}/SB/{up}/{var}"), edges)
         if dn:
-            d, _ = arrays(rd.get(f"{ch}/SB/{dn}/{var}"), edges)
+            d, _ = arrays(get(rd, f"{ch}/SB/{dn}/{var}"), edges)
             s = np.where(c != 0, (u - d) / (2 * np.where(c != 0, c, 1.)), 0.)
             U, D, Cs = u.sum(), d.sum(), c.sum()
             rel_tot[g] = max(abs(U / Cs - 1), abs(D / Cs - 1))
@@ -145,9 +127,9 @@ def evaluate(rd, ch, var):
 
 def plot(rd, ch, var, res, style, od):
     edges = res["edges"] if res else None
-    obs = rd.get(f"{ch}/SR/Observed/{var}")
-    pp = rd.get(f"{ch}/SB_genPromptLNT/MC_QCD/{var}")
-    pn = rd.get(f"{ch}/SB_genNonpromptLNT/MC_QCD/{var}")
+    obs = get(rd, f"{ch}/SR/Observed/{var}")
+    pp = get(rd, f"{ch}/SB_genPromptLNT/MC_QCD/{var}")
+    pn = get(rd, f"{ch}/SB_genNonpromptLNT/MC_QCD/{var}")
     cfg = {"xTitle": XT.get(var, var), "dataLabel": "Observed (t#bar{t} MC)", "hasData": False,
            "rTitle": "Obs. / Pred.", "rRange": [0., 2.], "overflow": True,
            "caption": [CHLAB[ch], "rates: QCD MC"]}
@@ -163,7 +145,7 @@ def plot(rd, ch, var, res, style, od):
     band = None
     if res:
         # band = prediction uncertainty (MC stat of the prediction (+) rate groups, per bin)
-        band = plotter.prepare(rd.get(f"{ch}/SB/MC_QCD/{var}"), cfg)
+        band = plotter.prepare(get(rd, f"{ch}/SB/MC_QCD/{var}"), cfg)
         for i in range(1, band.GetNbinsX() + 1):
             band.SetBinError(i, res["pred_err"][i - 1])
         cfg["bandLabel"] = "Pred. stat. #oplus rate unc."
@@ -175,7 +157,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--style", default="an", choices=list(plotter.STYLES))
     a = ap.parse_args()
-    rd = Reader()
+    rd = histutils.Source("ClosFakeRate", "Run1E2Mu_Run3Mu", ERA)
+    for s in SAMPLES:
+        rd.file(s)  # fatal if missing
     od = REPO / "MeasFakeRate" / "plots" / plotter.STYLES[a.style]["dir"] / ERA / "Closure"
     od.mkdir(parents=True, exist_ok=True)
     out, lines = {}, ["# MC closure in tt (TTLL + TTLJ powheg skims), rates measured in QCD MC (F3, evalClosure.py)",
@@ -187,7 +171,7 @@ def main():
             r = evaluate(rd, ch, var)
             # diagnostics
             def tot(path):
-                return rd.get(path).Integral(0, 100000)
+                return histutils.integral(get(rd, path))[0]
             r["pred_data_rates"] = tot(f"{ch}/SB/Central/{var}")
             r["pred_tt_rates"] = tot(f"{ch}/SB/MC_TT/{var}")
             r["prompt_LNT_share"] = tot(f"{ch}/SB_genPromptLNT/MC_QCD/{var}") / r["N_pred"]

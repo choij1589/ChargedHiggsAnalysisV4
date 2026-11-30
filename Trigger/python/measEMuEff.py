@@ -27,7 +27,6 @@ stat errors; plus syst histograms), Trigger/results/2024/summary.txt (per-bin ta
 checks, pairwise filters); plots in Trigger/plots/<STYLE>/2024/{legs,pair}/.
 """
 import argparse
-import glob
 import math
 import sys
 from array import array
@@ -37,17 +36,17 @@ import ROOT
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "Common" / "Tools"))
+import histutils  # noqa: E402
 import plotter  # noqa: E402
 
 ROOT.gROOT.SetBatch(True)
 ROOT.TH1.AddDirectory(False)
 
-BASE = REPO / "SKNanoOutput" / "MeasTrigEff"
 DATA = {
-    "ElLeg": ("MeasElLegs_MeasDblMuPair", "Muon[01]_*.root"),
-    "MuLeg": ("MeasMuLegs", "EGamma[01]_*.root"),
-    "EMuPair": ("MeasEMuPair", "MuonEG_*.root"),
-    "DblMuPair": ("MeasElLegs_MeasDblMuPair", "Muon[01]_*.root"),
+    "ElLeg": ("MeasElLegs_MeasDblMuPair", "Muon[01]_*"),
+    "MuLeg": ("MeasMuLegs", "EGamma[01]_*"),
+    "EMuPair": ("MeasEMuPair", "MuonEG_*"),
+    "DblMuPair": ("MeasElLegs_MeasDblMuPair", "Muon[01]_*"),
 }
 MCDIR = "MeasElLegs_MeasMuLegs_MeasDblMuPair_MeasEMuPair"
 MC_NOM = ["TTLL_powheg"]
@@ -79,35 +78,21 @@ PAIRS = {  # name: (directory, numerator, data group)
 C_DATA, C_MC, C_ALT, C_SF = "#000000", "#3f90da", "#e42536", "#000000"
 
 
-class Sum:
-    """Sum of the same histogram over files (weights as stored: MCweight x lumi x PU)."""
-
-    def __init__(self, files):
-        self.files = [ROOT.TFile.Open(str(f)) for f in files]
-        if not self.files:
-            raise SystemExit("no input files")
-
-    def get(self, path):
-        out = None
-        for f in self.files:
-            h = f.Get(path)
-            if not h:
-                raise SystemExit(f"{f.GetName()}: {path} missing")
-            if out is None:
-                out = h.Clone(path.replace("/", "_") + "_sum")
-                out.Sumw2()
-            else:
-                out.Add(h)
-        return out
+def inputs(flags, samples=None, pattern=None):
+    """(histutils.Source, samples) of MeasTrigEff/<flags>/2024: the given samples or those matching the pattern."""
+    src = histutils.Source("MeasTrigEff", flags, "2024")
+    samples = samples if samples is not None else src.samples(pattern)
+    if not samples:
+        raise SystemExit(f"no input files in {src.dir}")
+    for s in samples:
+        src.file(s)  # fatal if missing
+    return src, samples
 
 
-def data_files(group):
-    d, pat = DATA[group]
-    return sorted(glob.glob(str(BASE / d / "2024" / pat)))
-
-
-def mc_files(samples):
-    return [BASE / MCDIR / "2024" / f"{s}.root" for s in samples]
+def hist(inp, path):
+    """Sum of path over the inputs (weights as stored: MCweight x lumi x PU); fatal if missing."""
+    src, samples = inp
+    return src.sum(samples, path, name=path.replace("/", "_") + "_sum", missing="raise", sumw2=True)
 
 
 def rebin2(h, xe, ye):
@@ -159,7 +144,7 @@ def eff_mc(wp, w2p, wa, w2a):
 def leg_tables(leg, dsum, mcsum, altsum):
     d, num, den, lep = LEGS[leg]
     xe, ye = BINS[leg]
-    get = lambda s, sign, ref, name: rebin2(s.get(f"{d}/{sign}/{ref}/cor/{name}"), xe, ye)
+    get = lambda s, sign, ref, name: rebin2(hist(s, f"{d}/{sign}/{ref}/cor/{name}"), xe, ye)
     H = {
         "dn": get(dsum, "os", "ref", num), "dd": get(dsum, "os", "ref", den),
         "dns": get(dsum, "ss", "ref", num), "dds": get(dsum, "ss", "ref", den),
@@ -221,9 +206,9 @@ def pair_tables(name, dsum, mcsum, altsum):
     d, num, _ = PAIRS[name]
     res = {}
     for var in ("maxeta", "pt"):
-        dn, dd = dsum.get(f"{d}/{num}_{var}"), dsum.get(f"{d}/den_{var}")
-        mn, md = mcsum.get(f"{d}/{num}_{var}"), mcsum.get(f"{d}/den_{var}")
-        an, ad = altsum.get(f"{d}/{num}_{var}"), altsum.get(f"{d}/den_{var}")
+        dn, dd = hist(dsum, f"{d}/{num}_{var}"), hist(dsum, f"{d}/den_{var}")
+        mn, md = hist(mcsum, f"{d}/{num}_{var}"), hist(mcsum, f"{d}/den_{var}")
+        an, ad = hist(altsum, f"{d}/{num}_{var}"), hist(altsum, f"{d}/den_{var}")
         if var == "maxeta":  # inclusive from the eta histograms (no under/overflow in |eta|)
             tot = lambda h: (h.Integral(0, h.GetNbinsX() + 1), sum(h.GetBinError(k) ** 2 for k in range(h.GetNbinsX() + 2)))
             (a, _), (b, _) = tot(dn), tot(dd)
@@ -351,7 +336,7 @@ def main():
     ap.add_argument("--no-plots", action="store_true")
     args = ap.parse_args()
 
-    mc, alt = Sum(mc_files(MC_NOM)), Sum(mc_files(MC_ALT))
+    mc, alt = inputs(MCDIR, MC_NOM), inputs(MCDIR, MC_ALT)
     outdir = REPO / "Trigger" / "results" / "2024"
     outdir.mkdir(parents=True, exist_ok=True)
     fout = ROOT.TFile(str(outdir / "emu_legs.root"), "RECREATE")
@@ -363,7 +348,7 @@ def main():
     dsums = {}
     for leg in LEGS:
         g = LEGS[leg][0]
-        dsums.setdefault(g, Sum(data_files(g)))
+        dsums.setdefault(g, inputs(DATA[g][0], pattern=DATA[g][1]))
         rows, _ = leg_tables(leg, dsums[g], mc, alt)
         hs = leg_hists(leg, rows)
         fout.mkdir(leg).cd()
@@ -374,7 +359,7 @@ def main():
             plot_leg(leg, rows, args.style)
     for name in PAIRS:
         g = PAIRS[name][2]
-        dsums.setdefault(g, Sum(data_files(g)))
+        dsums.setdefault(g, inputs(DATA[g][0], pattern=DATA[g][1]))
         res = pair_tables(name, dsums[g], mc, alt)
         lines += fmt_pair(name, res) + [""]
         if not args.no_plots:

@@ -7,7 +7,11 @@ The band: for every systematic source, the up and down lanes are summed over
 all samples (the source is correlated across samples), the per-bin envelope
 max(|up - nom|, |down - nom|) of the total is taken, and the sources are added in
 quadrature with the MC statistical uncertainty of the total.
+
+Also the common reader of the other modules: Source.samples (glob), Source.sum (one histogram path
+summed over files) and integral (value and error with the flow bins).
 """
+import ctypes
 import glob
 import logging
 import os
@@ -41,10 +45,14 @@ class Source:
             self._files[sample] = f
         return self._files[sample]
 
+    def samples(self, *patterns):
+        """Samples (file stems) matching the glob patterns (without .root), sorted together by path."""
+        return [Path(p).stem for p in sorted(p for pat in patterns for p in glob.glob(str(self.dir / f"{pat}.root")))]
+
     def data_samples(self, pds):
         out = []
         for pd in pds:
-            out += sorted(Path(p).stem for p in glob.glob(str(self.dir / f"{pd}_*.root")))
+            out += self.samples(f"{pd}_*")
         if not out:
             raise FileNotFoundError(f"no data files for {pds} in {self.dir}")
         return out
@@ -58,6 +66,53 @@ class Source:
         h = h.Clone(f"{sample}__{path}")
         h.SetDirectory(0)
         return h
+
+    def sum(self, samples, path, name=None, missing="skip", reset=False, sumw2=False):
+        """Sum of the histogram `path` (or of each path of a list) over the samples, added in the order
+        samples x paths; a clone, or None.
+        missing: "skip" (missing histograms are recorded as in get and skipped; None if none exists),
+        "none" (None if any is missing) or "raise" (LookupError).
+        reset: start from an empty copy of the first histogram and Add every histogram (instead of
+        cloning the first); sumw2: call Sumw2() on the copy before the others are added."""
+        paths = [path] if isinstance(path, str) else list(path)
+        out = None
+        for s in samples:
+            f = self.file(s)
+            for p in paths:
+                h = f.Get(p)
+                if not h:
+                    self.missing.add(f"{s}:{p}")
+                    if missing == "raise":
+                        raise LookupError(f"{self.dir / s}.root: {p} missing")
+                    if missing == "none":
+                        return None
+                    continue
+                if out is not None:
+                    out.Add(h)
+                    continue
+                out = h.Clone(name or f"{s}__{p}")
+                out.SetDirectory(0)
+                if sumw2:
+                    out.Sumw2()
+                if reset:
+                    out.Reset()
+                    out.Add(h)
+        return out
+
+
+def integral(h, lo=None, hi=None):
+    """(integral, error) over all bins with the flow bins (1D or 2D); for 1D, from the bin of lo + 1e-6
+    to the bin of hi - 1e-6 (lo None: from the underflow, hi None: to the overflow)."""
+    e = ctypes.c_double(0.)
+    if h.GetDimension() == 1:
+        b1 = 0 if lo is None else h.FindBin(lo + 1e-6)
+        b2 = h.GetNbinsX() + 1 if hi is None else h.FindBin(hi - 1e-6)
+        v = h.IntegralAndError(b1, b2, e)
+    elif h.GetDimension() == 2 and lo is None and hi is None:
+        v = h.IntegralAndError(0, h.GetNbinsX() + 1, 0, h.GetNbinsY() + 1, e)
+    else:
+        raise ValueError(f"integral: {h.GetName()} has dimension {h.GetDimension()} (lo/hi only for 1D)")
+    return v, e.value
 
 
 def add(hists, name):
