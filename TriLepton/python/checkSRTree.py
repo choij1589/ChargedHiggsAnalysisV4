@@ -23,7 +23,6 @@ import ROOT
 ROOT.gROOT.SetBatch(True)
 REPO = Path(__file__).resolve().parents[2]
 BASE = REPO / "SKNanoOutput" / "TriLepton"
-CHS = ["1E2MU", "3MU"]
 
 
 def walk(d, prefix=""):

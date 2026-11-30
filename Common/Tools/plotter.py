@@ -21,7 +21,6 @@ is built. The layout constants follow the V3 standard (V3 CLAUDE.md, "Plotting
 Style"), with the logy bug of V3's ComparisonCanvas fixed.
 """
 import json
-import os
 from pathlib import Path
 
 import ROOT

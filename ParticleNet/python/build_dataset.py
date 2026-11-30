@@ -50,7 +50,7 @@ import awkward as ak
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pnet_io  # noqa: E402
-from bands import Bands, draw_mA, uniform_hash  # noqa: E402
+from bands import Bands, draw_mA, splitmix64, uniform_hash  # noqa: E402
 import promotion  # noqa: E402
 from windows import Windows  # noqa: E402
 
@@ -70,16 +70,6 @@ def select(arr, cls):
     if cls.get("categories") is not None:
         m &= np.isin(ak.to_numpy(arr["category"]), cls["categories"])
     return m
-
-
-def splitmix64(x):
-    """TriLepton.cc SplitMix64 (splitmix64 finalizer), vectorized on uint64."""
-    x = np.asarray(x, dtype=np.uint64)
-    with np.errstate(over="ignore"):
-        x = x + np.uint64(0x9E3779B97F4A7C15)
-        x = (x ^ (x >> np.uint64(30))) * np.uint64(0xBF58476D1CE4E5B9)
-        x = (x ^ (x >> np.uint64(27))) * np.uint64(0x94D049BB133111EB)
-    return x ^ (x >> np.uint64(31))
 
 
 def read_prescale(path):

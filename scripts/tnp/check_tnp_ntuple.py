@@ -21,7 +21,6 @@ Runs in the NanoV15 environment; Python 3.9 compatible.
   check_tnp_ntuple.py --lepton muon FILE [FILE ...]
 """
 import argparse
-import math
 import sys
 
 MU_TAG = ("tag_isTight && tag_pt > 26 && abs(tag_eta) < 2.4 && tag_IsoMu24"

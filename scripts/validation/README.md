@@ -1,9 +1,11 @@
-# Validation of the optimized HcToWA analyzers (KNU, after the 11/30 downtime)
+# Validation of the optimized HcToWA analyzers (KNU)
 
-Reference build **bcb270f** (SKNano `HcToWA_Run3`, before the optimization) against the new build
-**f45096c** (`78d0ac2` Tier 0, `58158f5` ZSTD-5, `4447fa3` CPU caches, `cdc519f` consolidation, `513d070`
-QuantObj option, `f45096c` Train prescale), same input files, entry by entry and bin by bin
-(`docs/PLAN_Optimization.md`, Validation). Then the Train prescales from the first Train test.
+Reference build against a new build of SKNano `HcToWA_Run3` on the same input files, entry by entry and bin by bin
+(`docs/PLAN_Optimization.md`). **Done 2026-11-30:** bcb270f (before the optimization) vs be6e21f (`78d0ac2` Tier 0,
+`4447fa3` CPU caches, `cdc519f` consolidation, `f45096c` Train prescale, `face22f` O2 reverted, `24b5a23` QuantObj
+half precision, `6b1a017` / `cb8a1ab` e e mu regions): all analyzers bit-identical; reports
+`results/20261130/`, numbers in `docs/LOG_Computing.md` 2026-11-30. The procedure below is kept for the next
+framework or analyzer change.
 
 | script | what |
 |---|---|
@@ -61,9 +63,8 @@ Output tags: /pnfs is write-once, so REF and NEW get a label flag (no analyzer e
 `HcToWABTagEff`): `ValRef` / `ValNew` (+ `ValNewQ` for QuantObj). Same `-n` and sample list for REF and
 NEW (identical job split, so the `hists_<i>` and `.performance.json` match job by job).
 
-**Use `--no-hadd` for the TriLepton validation** (see "Conflicts" below): the job shards are published
-as written (the merge's `hadd -fk404` re-compresses every RNTuple to LZ4-4, which hides O2 and fails
-on QuantObj columns), and the `.performance.json` side files are staged out next to them
+**Use `--no-hadd` for the TriLepton validation:** the job shards are published as written (the merge's
+`hadd -fk404` re-compresses every RNTuple to LZ4-4), and the `.performance.json` side files are staged out next to them
 (`$SKNANO_OUTPUT/TriLepton/<flags>/2024/<sample>/hists_<i>.root[.performance.json]`). Compare with
 `compare_production.py ... --recursive`. Run one NEW sample (WZ) also with the default merge, to check
 the hadd path of the new build.
@@ -77,7 +78,7 @@ the hadd path of the new build.
 | MeasFakeRate | `Skim_FakeRate_Muon0 -p G,Skim_FakeRate_QCD_PT20to30_MuEnriched` (MeasMuFR); `Skim_FakeRate_EGamma0 -p G,Skim_FakeRate_QCD_PT30to50_EMEnriched` (MeasElFR); `DYto2Mu_2J_MLL50toInf,TTLL_powheg` (MeasMuFR,MeasElFR) | as `hcto_prod/submit_measfr.sh` + `ValRef` | -100 | prompt MC: trimmed jobs |
 | ClosFakeRate | `Skim_TriLep_TTLL_powheg,Skim_TriLep_TTLJ_powheg` | `Run1E2Mu,Run3Mu,ValRef` | -100 | |
 | MeasTrigEff | `Muon0 -p G` (MeasElLegs,MeasDblMuPair), `EGamma0 -p G` (MeasMuLegs), `MuonEG -p G` (MeasEMuPair), `TTLL_powheg,DYto2Mu_2J_MLL50toInf` (all four) | as `hcto_prod/submit_trig.sh` + `ValRef` | -100 | unskimmed: trimmed jobs |
-| MuonTnPProducer | `Muon0 -p G`, `DYto2Mu_4J_MLL50toInf` | label only (`--userflags ValRef`) | -250 / -100 | `--no-hadd` always (as `submit_tnp.sh`); RNTuples: ZSTD-5 in NEW |
+| MuonTnPProducer | `Muon0 -p G`, `DYto2Mu_4J_MLL50toInf` | label only (`--userflags ValRef`) | -250 / -100 | `--no-hadd` always (as `submit_tnp.sh`) |
 | ElectronTnPProducer | `EGamma0 -p G`, `DYto2E_2J_MLL50toInf` | label only | -250 / -100 | same |
 
 Unskimmed inputs (thousands of files): generate with `--no_exec --no-hadd`, keep the first K files of
@@ -105,10 +106,10 @@ Run exact first; every difference outside this table means a bisect (section 4).
 | MeasFakeRate PU lanes (78d0ac2) | `*/Lanes/Pileup*` | events with nominal PU weight 0 were NaN (none in the current production: no NaN bin in any MeasFakeRate output) | NaN vs number is reported as a difference: inspect |
 | TriLepton SR weight factor order (4447fa3) | `SR_*:weight*`, the SR histograms | possibly the last float bit | if only these differ: `--allow 'SR_*:weight*=rel:5e-7' --allow '*/SR/*=rel:1e-6'` |
 | QuantObj half precision (24b5a23, ValNew vs ValNewQ) | `lep_eta/phi/mass, jet_eta/phi/mass, MET_phi` (float16) | abs <= 9.8e-4 (eta, phi: half ulp for \|x\| < 4; relative fails near 0), rel <= 4.9e-4 (masses) | `--allow '*:*_eta=abs:9.8e-4' --allow '*:*_phi=abs:9.8e-4' --allow '*:*_mass=rel:4.9e-4'` (validated 2026-11-30: 16/16 within, size 0.824) |
-| ZSTD-5 (58158f5), Sparse clusters (78d0ac2) | SR_*, Train_*, TnP RNTuples | storage only (pages `ZSTD-5` instead of `LZ4-1`, more clusters) | none: printed in the storage table |
+| Sparse clusters (78d0ac2) | SR_*, Train_* RNTuples | storage only (more clusters) | none: printed in the storage table |
 
 Data must stay identical (no MC-only code touched it). `compare_outputs.py` also lists RNTuple sizes,
-compression and column encodings (e.g. `lep_eta: SplitReal32 -> Real32Quant(16)`), and key-matches the
+compression and column encodings (e.g. `lep_eta: SplitReal32 -> Real16`), and key-matches the
 entries if the order changed.
 
 Performance: `compare_production.py` reads the `.performance.json` of both sides (with `--no-hadd`
@@ -118,20 +119,21 @@ CPU s / event; M1 (Sparse) lowers the peak RSS of the tWZ jobs (production ~1.2 
 
 ## 4. Bisect on a difference
 
-Content suspects: `78d0ac2` (pre-check before the filters, opt-in SF maps), `4447fa3` (caches),
-`cdc519f` (consolidation). `58158f5` changes only the compression, `513d070` acts only with QuantObj,
-`f45096c` only adds `prescale` (N = 1). Build 4447fa3 first: identical to REF -> culprit cdc519f (or
-later); different -> build 78d0ac2. Per step: build (one at a time, ~20 s incremental locally, minutes to
+Order the commits between REF and NEW by how much content they can change and bisect (for the 2026-11-30
+validation: `78d0ac2` pre-check and opt-in SF maps, `4447fa3` caches, `cdc519f` consolidation). Per step: build (one at a time, ~20 s incremental locally, minutes to
 40 min on /d0), generate the failing sample with `--no_exec --no-hadd` and a new label (e.g. `ValB4447`),
 trim job 1 to the few files that showed the difference (the report gives the entry and event key),
-`condor_run`, `compare_outputs.py`. `git bisect start f45096c bcb270f` / `git bisect good|bad` keeps the
+`condor_run`, `compare_outputs.py`. `git bisect start NEW REF` / `git bisect good|bad` keeps the
 bookkeeping. Return the checkout to `HcToWA_Run3` and rebuild at the end.
 
 If MC jet- or lepton-smeared quantities differ in every event while data agree, check the RNG order
 first (78d0ac2 moved the leptons before the event filters; the JER draws reseed per event from
 PuppiMET_pt and the electron smearing is counter-based, so this is not expected).
 
-## 5. Train prescales (after the NEW Train test)
+## 5. Train prescales
+
+Not used since 2026-11-30 (user: no prescale, all N = 1, `docs/PLAN_ParticleNet.md` P11; the nonprompt class there is
+now TTLL only). The tool stays for a later use.
 
 ```bash
 python set_train_prescale.py --input $P/<flags>_ValNew/2024 \
@@ -150,28 +152,13 @@ Stand-in test on the final production's SR trees (2026-11-28, `--stand-in`): dib
 (125164 kept), ttX ttZ(>50) 1, ttZ(4-50) 2, ttW 2, ttH 6, tZq 3 (287168 kept), signal 1 everywhere
 (1387580): the P11 preview numbers.
 
-## Conflicts with the validation plan found while writing these tools
+## Findings while writing these tools (2026-11-28)
 
-1. **The merge undoes O2.** `scripts/sknano_merge.py` merges with `hadd -fk404`; ROOT 6.40.02's
-   RNTupleMerger then rewrites every RNTuple page with LZ4-4 (404). The final production's SR RNTuples
-   are 404 although the jobs wrote LZ4-1 (401); a ZSTD-5 job file merged this way is 404 too (local test,
-   ROOT 6.40.02, content identical). O2's size gain therefore appears only in `--no-hadd` / index-mode
-   outputs.
-2. **The merge fails on QuantObj.** The same merger cannot re-compress `Real32Quant` columns: `hadd
-   -fk404` (and `-f404`, `-f505`) on a file with a 16-bit quantized float field aborts with
-   `R__unzip_header: error in header` / "Could NOT merge RNTuples" (local, ROOT 6.40.02, both for a scalar
-   and a vector<float> field, LZ4 and ZSTD inputs); half precision (Real16) merges fine; it works only
-   when no re-compression is needed (`-fk` alone, or `-fk401` on a 401 input). A QuantObj production with
-   the default merge will fail at the hadd node. Options (user): `--no-hadd` / `--merge-mode index`,
-   or the merge with `hadd -fk` (then `_validate_output`'s 404 check must change), or SR/Train written at 404.
-3. **(run, lumi, event) is not unique in the signal samples:** all 23 TTToHcToWAToMuMu points have
+1. The merge (`hadd -fk404`, ROOT 6.40.02) rewrites every RNTuple page as LZ4-4, so a per-RNTuple compression
+   choice has no effect on merged outputs (why O2 was reverted), and it aborts on 16-bit quantized
+   (`Real32Quant`) columns (`R__unzip_header: error in header`); half precision (Real16) merges (why QuantObj is
+   half precision only).
+2. **(run, lumi, event) is not unique in the signal samples:** all 23 TTToHcToWAToMuMu points have
    run = 1, lumi = 1 and repeat event numbers across files (MA90 `SR_1E2MU_Central`: 26842 entries with
-   4978 distinct keys; `SR_3MU_Central`: 42379 with 4999; the other 22 points alike). `compare_outputs.py` handles it (entries sharing
-   a key are matched by their rank in the first three float fields), but a join of score friend
-   RNTuples on the event key (PLAN_ParticleNet P9) would mix events; the background samples checked
-   are unique.
-4. No field or histogram renames: the string literals of `HcToWA_Analyzers` differ between bcb270f and
-   f45096c only in log / error messages, data-file paths, `prescale`, `QuantObj` and the removed dead
-   names (`TrigClosure` correction lookup, `ElectronIDSFProxy`); the DiLepton `Central/TrigClosure/*`
-   diagnostic histograms are still booked. A naive comparison therefore fails only on Train's
-   `prescale` (and on QuantObj / MeasFakeRate as expected).
+   4978 distinct keys; `SR_3MU_Central`: 42379 with 4999). `compare_outputs.py` matches entries sharing a key
+   by their rank in the first three float fields; ParticleNet score files are row-aligned (PLAN_ParticleNet P9).

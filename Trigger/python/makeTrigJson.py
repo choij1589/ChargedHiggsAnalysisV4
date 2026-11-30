@@ -23,7 +23,6 @@ pT is the corrected pT (T4). Flow: clamp in |eta| and pT. The electron ECAL-gap 
 clipped to [0, 1]. The per-event efficiency (T1) and SF are built in HcToWABase.
 """
 import argparse
-import json
 import math
 import re
 from pathlib import Path

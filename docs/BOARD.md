@@ -1,53 +1,65 @@
 # BOARD
 
-Feasibility study of B2G-25-013 with the **2024 data set alone** (NanoAODv15, RNTuple, SKNano 2.0 at KNU). Decisions and their reasons are in `docs/LOG_<Section>.md`; this board only tracks state. Updated 2026-11-29.
+Feasibility study of B2G-25-013 with the **2024 data set alone** (NanoAODv15, RNTuple, SKNano 2.0 at KNU). Decisions
+and their reasons are in `docs/LOG_<Section>.md`, plans in `docs/PLAN_<Milestone>.md`; this board only tracks state.
+Updated 2026-11-30.
 
 ## Done
 
-- SKNano 2.0 is installed at KNU in container-less mode: builds, ctest 7/7, submits from knu1. Patches are listed in `LOG_Computing.md`.
-- Jobs read the inputs over xrootd, through the `/d0` input view (411k links; signal under `RNTuple/TTToHcToWA_AToMuMu/`).
-- `CommonSampleInfo.json` (2024) is complete for all 127 KNU MC samples and the 5 data PDs:
-  - cross sections from `config/xsec_2024.csv` (AN-25-154, MATRIX, LHCHWG arXiv:2402.09955, XSDB);
-  - nmc, sumW and sumsign from GetEffLumi, checked against RNTuplizer.
-- 2024 luminosity: 109.82 /fb (PPD table), set in the SKNano `HLT_Path.json`.
-- Plotting library `Common/Tools/plotter.py` (styles `an`/`pw`) and the DiLepton plot scripts (`docs/PLAN_Plotting.md`).
-- DiLepton analyzer (`HcToWA_Analyzers`, branch `HcToWA_Run3`, uncommitted) built and validated; DIMU, EMU and ZEE productions complete in `/pnfs/knu.ac.kr/data/cms/store/user/choij/SKNanoOutput/DiLepton/` (moved from /d0 2026-11-25).
-- AN-26-267 is renamed, scoped to 2024, and builds (84 pages, 2026-11-27). Sections 1-4 (Introduction, Datasets, Object identification, Trigger) and their appendices finalized 2026-11-27 (an-writer): every TODO answerable from the outputs closed; 36 remain, each tagged user decision / later phase / not obtainable (`LOG_Dataset.md`, `LOG_ObjectID.md`, `LOG_Trigger.md` 2026-11-27).
-- The `an-writer` agent and the `/an-section-update` skill are in place.
+- **0** SKNano 2.0 at KNU (container-less, local patches in `LOG_Computing.md`), input view, `CommonSampleInfo.json`
+  for 127 MC samples + 5 data PDs, 2024 luminosity 109.82 /fb (`LOG_Dataset.md`).
+- **2.1** Skims Skim_TriLep and Skim_FakeRate, 2026-11-27 (`LOG_Computing.md`).
+- **2.2** DiLepton control regions with all corrections: data/MC DIMU 0.992, EMU 0.957, ZEE 0.983 (`PLAN_DiLepton.md`).
+- **2.3-2.5** Lepton ID SFs (`PLAN_LeptonID.md`); trigger SFs, closure checks pass (`PLAN_Trigger.md`); b-tag
+  efficiencies of our selection (HcToWA map, approved 2026-11-28, `LOG_ObjectID.md`).
+- **3.1-3.3** Fake rates and MC closure (mu mu mu pass, e mu mu yield test fails at 1.07 sigma, kept) (`PLAN_BkgEst.md`).
+- **3.4** ConvSF on the final production: e mu mu 0.758 +- 0.078, mu mu mu 0.946 +- 0.126 (used in v3); e e mu ZG
+  region 0.648 +- 0.151 (`PLAN_ConvSF.md`, `LOG_BkgEst.md`).
+- **3.5-3.6** WZ: no N_jet SF, 12% lnN correlated between channels; Z+fake CR 0.987 / 0.997, WZ CR 0.915 / 0.920
+  (`LOG_BkgEst.md`).
+- **SB eemu** (e e mu sideband, renamed from "ttZ CR", user 2026-11-30): final validation of the background model,
+  data/prediction 0.95; saturated GoF with lnN proxies, p = 0.92 / 0.17 / 0.63 / 0.28 / 0.046 (m(ee), m(eemu), muon
+  pT, N_jets, N_b) (`LOG_BkgEst.md`, `LOG_Result.md` 2026-11-30).
+- **4** Signal at mH+ = 130 GeV, templates, mA interpolation (376-point fine grid, closure 0.95-1.06) (`PLAN_Signal.md`,
+  `LOG_TmpCnstrct.md`).
+- **6.1** Baseline expected limits (v3, `HcToWABTagEff_v3`): 0.96-2.3e-6 off the Z, 5.8e-6 at mA = 90; ratio to
+  B2G-25-013 1.06-1.65; impacts, Asimov GoF, signal injection (v2, no bias) (`LOG_Result.md`).
+- **Tools:** plotting library `Common/Tools/plotter.py` (`PLAN_Plotting.md`); analyzer optimization validated on KNU
+  (bit-identical, TriLepton CPU x0.38) (`PLAN_Optimization.md`).
+- **AN-26-267** up to date outside ParticleNet (an-writer, latest 2026-11-30: SB eemu results and GoF); the
+  `an-writer` agent and `/an-section-update` skill.
 
 ## On-going
 
-- Skims (phase 2.1, 3.1): done 2026-11-27 (see Next step). Skim_TriLep and Skim_FakeRate (data + QCD) submitted 2026-11-26 (`hcto_prod/submit_skims.sh`, `LOG_Computing.md`). Skim_TriLep: first production removed 2026-11-25 (user: TnP first). Skim code patched and tested; resubmitted after the ID measurement. Skims compressed with ZSTD level 5 (user, 2026-11-25; 0.71 of the LZ4-1 size) (`LOG_Computing.md`).
-- Phase 2.3, lepton ID SFs: plan in `docs/PLAN_LeptonID.md` (ntuples from our NanoAODv15, tnp_tamsa fits, POG 2024 setups); all decisions settled (L1-L8). Steps 1-2 done: `MuonTnPProducer` / `ElectronTnPProducer`, RNTuple->TTree conversion, tnp_tamsa configs and condor chain validated on test files (`LOG_ObjectID.md`, `LOG_Computing.md`). L4 revised 2026-11-25: measured on scale/smear-corrected pT. Step 3 done (TnP RNTuples on /pnfs). tnp_tamsa ported to NanoV15 (reads RNTuples, legacy RooFit backend; validated against CMSSW 6.26). Step 4 done: production fits of all 7 configs, fit checks and refits (`LOG_ObjectID.md` 2026-11-25). POG working points agree with the official 2024 SFs (muons to ~3e-4, electrons ~0.5-0.9%). Electrons: EGM alternative signal and EGM 2024 uncertainty rule (`combineElectronEGM.py`, `sf_egm.root`), uncertainties now match EGM's. Step 5 (user review of the SF maps, `LeptonID/plots/AN/2024/`) pending. Results stay on /d0 until the review, then go to /pnfs SKNanoOutput/TnP/2024/. Step 6: SFs applied in DiLepton (LepIDSF production done 2026-11-26: data/MC DIMU 0.944, EMU 0.941, ZEE 0.983; plots `DiLepton/plots/AN/2024/*_LepIDSF/`); final check by the user pending.
-
-- Phase 2.4, trigger SFs: plan `docs/PLAN_Trigger.md`; decisions T1-T7 settled, step-2 decisions by the user 2026-11-26. Steps 1-2 done (legs, pairwise filters); step 3 done 2026-11-26: per-event SF in HcToWABase/DiLepton, TrigSF production (MC), DiLepton data/MC now DIMU 0.992, EMU 0.957, ZEE 0.983. Closure is a check (user): uncertainty from the measurements with the DZ spread (DblMu +0.18/-0.14%, EMu +0.31/-1.55%); EMU closure passes, DIMU inclusive fails (0.86% vs 0.21%) but closes under the TnP tag condition (IsoMu24 fired: 1.000 / 1.003, 4-file test); C_data = C_MC assumed (user), check on the IsoMu24 subset (`LOG_Trigger.md`). TrigDZ production done 2026-11-27 (lanes with the DZ uncertainty, closure subsets): all checks pass (DIMU on the IsoMu24 subset: DY 0.9987, tt 1.0018 vs sigma 0.20/0.27%; EMU tt 0.9968 vs 1.85%; C_MC 0.993/0.991); DiLepton plots on TrigDZ (DIMU, EMU; ZEE TrigSF). Open: AN text (still has the closure term); trilepton closure (signal, WZ) later.
-
-- Phase 3, backgrounds: **finalized for the feasibility study 2026-11-27** (AN `Sections/BkgEst.tex`, `Appendix/BkgEst.tex`, 126-page AN builds). ConvSF e mu mu 0.759 +- 0.078, mu mu mu 0.947 +- 0.126 (accepted, JSON installed); Z+fake CR 0.99 / 1.00; WZ CR 0.92, no N_jet SF, WZ normalization 12% lnN correlated between channels (user); TriLepton V2 production (Z candidate, non-Z lepton, leading jet) identical numbers. SR data blinded. Open (`LOG_BkgEst.md` top), next iteration after the limits: eps_p treatment, prompt subtraction of the fake rates, DYGto2LG comparison with a parent-photon overlap removal; later phases: SR nonprompt sources, nonprompt nuisance shape effects, WZ after ParticleNet.
-
-- Phase 3.1-3.3, fake rates and closure: plan `docs/PLAN_BkgEst.md` (2026-11-25; StatComm: closure as pass/fail, uncertainty from measurement variations; new efficient MeasFakeRate analyzer); implemented and tested (`MeasFakeRate`, `Skim_FakeRate`, 2026-11-26); decided F5 (prompt normalization, no floor), F6 (skim data and QCD only), F9 (no trigger matching anywhere, 2026-11-26); F7, F8 decided 2026-11-27 (V4 bins, electron |eta_SC| 1.444, no merging, a negative bin takes the previous pT bin's rate; electrons EMEnriched + bcToE, disjoint, muons MuEnriched); F1-F4 after the first rates.
+- **ParticleNet training v2** (local GPU, 15 networks = 3 mA bands x 5 folds, started 2026-11-30 22:20):
+  `SKNanoOutput/ParticleNet/2024/{datasets,models}/v2`, log `models/train_v2.log` (`PLAN_ParticleNet.md`).
+- **SB eemu production with systematic lanes** being submitted: SKNano 1114328 (region TTZ renamed SB, `SB_2E1MU_<lane>` RNTuples with
+  SRTree + RunSyst), `KNU/hcto_prod/submit_sb_eemu.sh` (test, then prod) -> `.../TriLepton/Run2E1Mu_SRTree_RunSyst_HcToWABTagEff/2024/`.
 
 ## Next step
 
-- **State at the KNU downtime (11/28 20:00 - 11/30 20:00):**
-  - Purge repaired (Nano, NanoV15, libtorch, PDF sets, SKNano rebuilt; cmsstyle back). Final TriLepton production with the HcToWA b-tag map (87 outputs) and DiLepton EMU MC: done, checked, copied locally.
-  - First 2024 Baseline expected limits (23 points, lumi 1.016): 0.96-2.3e-6 off the Z, 5.8e-6 at mA = 90; ratio to B2G-25-013 Run2+Run3 1.06-1.65 (Baseline region). Impacts, GoF (Asimov) at 4 points; FitDiagnostics only MA60 (rest cancelled at 18:00). mA interpolation gate passed (user). AN TmpCnstrct / SystUnc / Result / ObjectID b-tag updated (an-writer; not committed).
-  - ParticleNet: plan with decisions P1-P11 (`PLAN_ParticleNet.md`); PNet env (local GPU); TriLepton TrainTree + object fields (SKNano bcb270f).
-  - Analyzer optimization Tier 0/1, ZSTD, QuantObj option, Train prescale (SKNano f45096c, compile-checked only; `PLAN_Optimization.md`).
-- **Done locally during the downtime (2026-11-28 evening, user: "Do your work locally"):** B2G statistics tests on the v2 datacards (FitDiagnostics pulls in 9 s per point without shape saving; signal injection 4 points x 4 r_inj + backgrounds x10: no bias; +-1 sigma templates of all shape nuisances) (`LOG_Result.md`); interp-signal fine grid 376 points / 88 groups, closure at the MC points 0.95-1.05 (plots `SignalRegion/plots/AN/2024/limits/*_interp`); ParticleNet dataset / training / scoring code with a synthetic bench (`PLAN_ParticleNet.md`); validation and prescale tooling `scripts/validation/` (`PLAN_Optimization.md`).
-- **User decisions 2026-11-28 evening:** stay with LZ4-4 (O2 removed); QuantObj = half precision only; ParticleNet = three band networks (mA 15-80 / 80-100 / 100-125), parametric with random background mA, no per-mA windows; no jet charge (as before); **ttZ control region (e e mu, AN-25-154 definition) added as the final validation region** of the background model (analyzer, AN BkgEst). In progress: SKNano changes (local), ParticleNet rework, AN BkgEst / Result / SystUnc (an-writer).
-- **AN updated outside ParticleNet (2026-11-28 night, an-writer x5; 165 pages, clean build):** abstract (109.82 /fb, limits 0.96-2.3e-6 off Z, 5.8e-6 at mA = 90), Introduction scope, Summary, ChangeLog v1; EventSel baseline selection from the code, SR yields (final production: 1162 / 1400) and cutflow; Sections 2-4 trilepton thresholds, eemu trigger and MuonEG for the ttZ CR, b-tag figures in plotter style; TmpCnstrct fine grid (376 / 88), interpolation closure appendix table, low-mA fluctuations with no smoothing; BkgEst / SystUnc / Result numbers moved to the final production (+0.1-0.4%), per-flavour nonprompt sizes. Left: ParticleNet subsections, ttZ CR yields (production), CR figures still from the earlier production, user decisions (ConvSF re-install 0.758 / 0.946 vs installed 0.759 / 0.947, interpolation nuisances vs the two fit definitions, tt xsec reference, ttZ CR uncertainties and GoF role, CMS-DP-2026-003 title).
-- **2026-11-30: TrainTree test done (38 samples, 524 MB, local); validation bcb270f vs be6e21f bit-identical for all analyzers (TriLepton CPU x0.38, tWZ RSS 2.9 -> 1.3 GB; QuantObj within float16 rounding, 0.82 size) (`LOG_Computing.md`).** ParticleNet setup revised (TTLL-only nonprompt with signed weights, diboson promotion capped 3x, no prescale; `PLAN_ParticleNet.md`); training v2 running locally (15 networks). KNU: e e mu production (ttZ CR, e e mu ZG) submitted 22:25, 114 jobs.
-- **Next (after 11/30), order (user 2026-11-29): TrainTree test first**, so the local ParticleNet work and the KNU jobs run concurrently:
-  1. `KNU/hcto_prod/submit_train_test.sh` on knu1 (detached): pull + build HcToWA_Run3 (be6e21f), TriLepton `Run1E2Mu,Run3Mu,TrainTree,TrainTest` on the 38 class samples (prescales all 1 = complete Train_<CH>).
-  2. `set_train_prescale.py` on the output -> `TrainTreePrescale.yaml` (commit, later productions); copy the Train output locally (~6 GB; local disk 91 GB free) and start the local datasets / training (`build_dataset.py --prescale` applies the same prescales offline, tested on the synthetic trees 2026-11-29).
-  3. Meanwhile on KNU: validation bcb270f vs the new build (`scripts/validation/README.md`; the Train test did not wait for it); production with Run2E1Mu (ttZ CR, e e mu Z gamma), e e mu ConvSF; blinded GoF in the ttZ CR; stage the local Combine / interp products to /pnfs if needed.
-- **On-going (2026-11-27 night): signal and Baseline limits** (`docs/PLAN_Signal.md`; decisions S1-S5, S7, S8 settled, `LOG_TmpCnstrct.md`): step A TriLepton SR tree mode (RNTuple, systematic lanes, per-flavour nonprompt), b-tag efficiencies (DiLepton option on TTLL), signal theory sums; step B `SignalRegionStudy` repository (submodule; KNU clone `/d0/scratch/choij/SignalRegionStudy`), CMSSW_16_0_0 + Combine v11.1.0 builds (local `~/local/workspace`, KNU in the clone), port of SignalRegionStudyV4 incl. mA interpolation (1D at mH+ = 130); gates G1-G3. Open for the user: 2024 lumi uncertainty (S6, TWiki down); interpolation uncertainty size (gate on S2).
-- Order (user, 2026-11-25): implement and test Skim_FakeRate + MeasFakeRate (PLAN_BkgEst step 1); then 1. finalize DiLepton and its AN sections, 2. skims (Skim_TriLep and Skim_FakeRate together), 3. fake-rate measurement and closure.
+1. SB eemu production, then repeat the SB GoF with the shape systematics instead of the lnN proxies (N_b first).
+2. ParticleNet: training checks (P8: train vs held-out KS / AUC, fold consistency; P5 data check), scoring of the SR
+   RNTuples (P9), templates with the score, limits compared with the Baseline and B2G-25-013 (phase 5, 6.4).
+3. AN: ParticleNet subsections.
+4. Next iteration (user, after the limits): eps_p treatment, prompt subtraction of the fake rates, DYGto2LG with a DY
+   overlap removal on the parent photon.
 
-- User review of the DiLepton plots (`DiLepton/plots/AN/2024/`, TrigDZ production (ZEE TrigSF), all corrections in Central; findings in `LOG_ObjectID.md`, `LOG_Trigger.md`): data/MC DIMU 0.992, EMU 0.957, ZEE 0.983; PU modelling open.
-- Fake-rate measurement production (PLAN_BkgEst step 2) done 2026-11-27 09:03 (`hcto_prod/submit_measfr.sh`, 971 jobs, all status 0; outputs synced; `LOG_BkgEst.md`). Rates script `MeasFakeRate/python/measFakeRate.py` (gate + rates, 2026-11-27; results `MeasFakeRate/results/2024/{mu,el}/`): prompt scale from the MT template fit bounded to the Z-window scale +-30%, uncertainty |s_fit/s_Z - 1| (user 2026-11-27); bin-by-bin rate uncertainty accepted (user); tt rerun without the top pT weight done 10:58 (effect < 0.7%), final rates by `MeasFakeRate/run_rates.sh`; AN fake-rate part being finalized (an-writer, without the Z+nonprompt plots); rates, plots and correctionlib JSON (`MeasFakeRate/results/2024/fakerate_HcToWA.json`) ready for the user review (step-3 gate). Decided 2026-11-27: F2 (no transfer correction), F3 (closure: yield + shape tests with QCD-MC rates), no top pT reweighting (MeasFakeRate tt rerun 10:17), MT/MET shape closed. F1 (one shape nuisance per flavour, central +- bin-by-bin total) and F4 (eps_p = 1, quantified) decided; all F decisions settled. F4 quantified by the closure only (user). MC closure done 2026-11-27 (`ClosFakeRate` analyzer, `evalClosure.py`): mu mu mu PASS, e mu mu FAIL in the yield test (1.084 +- 0.079, 1.07 sigma; shape PASS); documented in AN-26-267 (106 pages); e mu mu kept as is for the feasibility study (user 2026-11-27); prompt subtraction method revisited in the next revision round, after the full limit calculation. AN BkgEst nonprompt subsection drafted (numbers pending). Next: prompt scales, Z/W-region data/MC, nPV check (step-2 gate), then the rates.
-- Skims complete 2026-11-27 07:48 (`LOG_Computing.md`): Skim_TriLep data/MC and Skim_FakeRate data/QCD, all DAGs status 0, 155 skim JSONs (16653 trees). Fixes: columns common to the job's files (data), 19 MC files regenerated, 3 FakeRate data trees accepted (user), stage-out with `--posc`, retries and checksum (user, 2026-11-27). Next: fake-rate measurement (MeasFakeRate on the skims + prompt MC).
-- Still open for the user (`LOG_Dataset.md`): DY 10-50 (XSDB per-flavour records lack the /3) and s-channel single top (2.360/1.477 from the cited NNLO reference vs AN-25-154's 3.7/2.322).
+## Open user decisions
+
+- SB eemu: conversion SF applied to e e mu (proposal: the e e mu ZG value 0.65 +- 0.15); nonprompt / conversion
+  uncertainties in its distribution tests (AN-25-154's 30% / 20% or the 2024 nuisances) (`LOG_BkgEst.md`).
+- tt cross-section reference and uncertainty (placeholder 1.044) (`LOG_SystUnc.md`, `LOG_Result.md`).
+- Interpolation nuisances: cover the frozen-n vs free-n fit difference, or the limit-level closure is enough
+  (`LOG_TmpCnstrct.md`).
+- Lepton ID SFs: review of the SF maps and the final check in the DiLepton regions; electron SF uncertainty above
+  300 GeV (`LOG_ObjectID.md`).
+- Pileup: 2024 recommendation and the residual nPV shift (`LOG_ObjectID.md`).
+- Samples (PLAN 0.3, `LOG_Dataset.md`): DY 10-50 cross section (XSDB per-flavour records lack the /3), s-channel
+  single top (2.360 / 1.477 vs AN-25-154's 3.7 / 2.322), gg->ZZ / gg->ZH samples, signal NanoAOD global tag, brilcalc
+  check of the processed lumi sections.
+- Smaller: signal PDF prescription for the Hessian set 325300 (envelope vs quadrature, < 0.1%) (`LOG_SystUnc.md`);
+  Ele23 turn-on SF dependence on the pT definition (`LOG_Trigger.md`).
 
 ## Phase index
 

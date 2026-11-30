@@ -15,6 +15,12 @@ KNU/**/*.out
 KNU/**/*.err
 KNU/**/*.log
 KNU/**/condor_log*
+# tnp_tamsa per-fit job wrappers (condor.jds, run.sh) generated in each results directory
+KNU/TnP/**/fits_*.d/
+# backup copies of edited files (kept in git history instead)
+*.orig
+*.pre_*
+*.bak
 KNU/hcto_prod/sknano_orig_stageout/config/
 KNU/hcto_prod/pnfs_move/move.jds
 

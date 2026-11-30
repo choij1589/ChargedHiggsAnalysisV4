@@ -26,10 +26,9 @@ import zlib
 
 import numpy as np
 
-M64 = np.uint64(0xFFFFFFFFFFFFFFFF)
-
 
 def splitmix64(x):
+    """TriLepton.cc SplitMix64 (splitmix64 finalizer), vectorized on uint64."""
     x = np.asarray(x, dtype=np.uint64)
     with np.errstate(over="ignore"):
         x = x + np.uint64(0x9E3779B97F4A7C15)

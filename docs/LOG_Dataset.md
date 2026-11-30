@@ -20,8 +20,7 @@ Decisions and findings for the Dataset section of AN-26-267: samples, cross sect
 
 ## 2026-11-27 (AN: WZ normalization and DYGto2LG use updated, an-writer)
 
-- `docs/AN-26-267/Sections/Dataset.tex`: the WZ paragraph (old l.290) no longer says WZ is corrected by N_jet SFs. It now states POWHEG WZ with the MATRIX NNLO normalization, no jet-multiplicity correction, a 10% normalization uncertainty shared by both channels, and a reference to `ssec:WZCR` (LOG_BkgEst 2026-11-27, decided by the user). The DYGto2LG user-decision TODO (old l.170) is replaced by C1 (c): DY 2J + TTG nominal, DYGto2LG as a cross-check deferred to the next iteration (src line, plus a visible sentence in the conversion-modelling paragraph referring to `ssec:ZGCR`). Dataset.tex builds alone (rc 0, only cross-file references undefined).
-
+- `docs/AN-26-267/Sections/Dataset.tex`: the WZ paragraph (old l.290) no longer says WZ is corrected by N_jet SFs. It now states POWHEG WZ with the MATRIX NNLO normalization, no jet-multiplicity correction, a 10% normalization uncertainty shared by both channels (changed to 12%, correlated, the same day: `LOG_BkgEst.md` 2026-11-27), and a reference to `ssec:WZCR` (LOG_BkgEst 2026-11-27, decided by the user). The DYGto2LG user-decision TODO (old l.170) is replaced by C1 (c): DY 2J + TTG nominal, DYGto2LG as a cross-check deferred to the next iteration (src line, plus a visible sentence in the conversion-modelling paragraph referring to `ssec:ZGCR`). Dataset.tex builds alone (rc 0, only cross-file references undefined).
 
 ## 2026-11-27 (AN: Sections 1-2 and the Dataset appendix finalized)
 
@@ -45,10 +44,7 @@ Decisions and findings for the Dataset section of AN-26-267: samples, cross sect
   - The trigger table lacked the Ele8 PFJet30 path that the fake-rate code uses.
   - `RNTuplizer/unfinished_tasks.txt` maps 20 of the 41 data CRAB tasks to their input datasets; all 20 agree with `tab:Datasets`.
 - **Luminosity check**: brilcalc is not available on knu1 (`which brilcalc` empty; `/cvmfs/cms-bril.cern.ch` has the brilconda environments and `cms-lumi-pog/Normtags/normtag_PHYSICS.json`, but `brilws` is not importable). What would be run once installed (e.g. `pip install --user brilws` in brilconda310, user decision): a JSON of the (run, lumi) pairs of the processed files per PD (from the RNTuples), intersected with the Golden JSON, then `brilcalc lumi -c web --normtag /cvmfs/cms-bril.cern.ch/cms-lumi-pog/Normtags/normtag_PHYSICS.json -u /fb -i <json>`; a short query, no condor needed.
-- **Open**:
-  - user decision: DY MLL-10-50 per-flavour cross section (PLAN 0.3); s-channel single top (PLAN 0.3); DYGto2LG in the conversion estimate (PLAN 3.4); gg->ZZ / gg->ZH samples for the full analysis (PLAN 0.3); brilws installation for the luminosity check (PLAN 0.3); GT of the signal NanoAOD step (PLAN 0.3); comparison of the private signal with central 2022/23 samples (PLAN 4.1).
-  - later phase: prescales and nonprompt-rate paths after the fake-rate measurement (PLAN 2.4, 3.1); conversion-electron definition (PLAN 3.4); nPV mismatch after pileup reweighting (PLAN 2.2).
-  - not obtainable from the outputs: input datasets of the other 21 data CRAB tasks (no input file names in the NanoAOD ParameterSets, no CRAB logs on /pnfs) (PLAN 0.3).
+- **Open**: carried to the 2026-11-28 night entry (DYGto2LG settled by C1 (c) the same day; prescales, nonprompt-rate paths and the conversion-lepton definition closed or narrowed 2026-11-28 night). Not obtainable: input datasets of the other 21 data CRAB tasks (no input file names in the NanoAOD ParameterSets, no CRAB logs on /pnfs).
 
 ## 2026-11-25 (AN: trigger table)
 
@@ -56,10 +52,7 @@ Decisions and findings for the Dataset section of AN-26-267: samples, cross sect
 - **Sources**: KNU `2024/Trigger/HLT_Path.json` (all 14 paths present), `tnp_tamsa/config/HcToWA_{Muon,Electron}_2024.py` (`expr`), `HcToWA_Analyzers/src/MeasTrigEff.cc:20-28`.
 - **Mismatch**: the 2026-11-24 table (from AN-25-154) listed `Ele32_WPTight_Gsf` and the three analysis paths for the efficiency measurements; the 2024 code uses Ele30 for the muon legs (T7), the Ele32/Ele115/Photon200 OR for the electron ID tag, and the paths without pairwise filters as references.
 - Rest of the section checked against `config/xsec_2024.csv` (unchanged since 2026-11-24) and `HLT_Path.json` (`Full` 109820 /pb): no change.
-- **Open**:
-  - prescales of the 2024 paths (HLT_Path.json gives the full luminosity for every path, including the prescaled single-lepton ones) (PLAN 2.4, 3.1);
-  - nonprompt-rate paths still carried over from AN-25-154 (PLAN 3.1);
-  - unchanged from earlier entries: DY MLL-10-50, s-channel single top, WZ FxFx m_ll cut, generator versions / PDF / mt, CMSSW release, skim efficiencies (PLAN 0.3, 2.1, 3.5).
+- **Open**: superseded by the 2026-11-27 and 2026-11-28 night entries (nonprompt-rate paths confirmed, prescales narrowed, WZ FxFx m_ll / generators / CMSSW release / skim efficiencies closed); DY MLL-10-50 and s-channel single top still open.
 
 ## 2026-11-24 (AN: trilepton skim, pileup figure)
 
@@ -67,7 +60,7 @@ Decisions and findings for the Dataset section of AN-26-267: samples, cross sect
 - **Sources**: KNU `HcToWA_Analyzers/src/Skim_TriLep.cc:14-31`, `include/HcToWA/Skim_TriLep.h:25-28`, `/d0/scratch/choij/hcto_prod/submit_skim_trilep.sh` (sample list), `LOG_Computing.md` (Skim_TriLep).
 - **Difference from AN-25-154**: the old note says the signal samples were not skimmed; in 2024 they are.
 - The pileup paragraph's "Fig. XXX" now points to `fig:app-DiLeptonPileup` and `ssec:EventWeights` (ObjectID); the PU mismatch stays open (`LOG_ObjectID.md`).
-- **Open**: skim efficiency per sample once the production is complete (PLAN 2.1).
+- Skim efficiency per sample: done 2026-11-27 (`config/skims/skim_efficiency_2024.txt`).
 
 ## 2026-11-24 (signal normalization, groups)
 
@@ -83,15 +76,8 @@ Decisions and findings for the Dataset section of AN-26-267: samples, cross sect
   - Global tags read from the NanoAOD `ParameterSets` of one data and one MC file: `150X_dataRun3_v2`, `150X_mcRun3_2024_realistic_v4`.
   - Data set names from DAS: each PD/era has exactly one `MINIv6NANOv15` MINIAOD data set (versions v1-v3); KNU NEvents are 0.89-0.99 of DAS, consistent with the Golden JSON mask.
   - All nine Run 3 trigger paths of AN-25-154 exist in the 2024 NanoAOD.
-- **Mismatches**:
-  - Signal: SKNano normalizes to `(923.6/831.76)*0.015` pb (then /3 in `preprocess.py`), while AN-25-154 and `collectLimits.py` use σtt(13 TeV) = 833.9 pb (0.26%).
-  - `xsec_2024.csv` labels TTTT "LO"; AN-25-154 says NLO QCD (amcatnlo sample, same XSDB value).
-- **Open**:
-  - Not verifiable from 2024 metadata, left as XXX in the AN: CMSSW release of the private NanoAOD; generator versions, PDF set, mt of the Summer24 samples; signal gridpack/MG version, mt and widths; OSSF m_ll cut of WZto3LNu/ZZto4L (PLAN 0.3, 3.5).
-  - CRAB inputDataset of each data task to be confirmed (PLAN 0.3).
-  - Role of the new DYGto2LG samples in the conversion estimate (PLAN 3.4).
-  - Pileup reweighting and nPV plots for 2024 (PLAN 2.2); final trigger list (PLAN 2.4).
-  - Still flagged (unchanged): DY MLL-10-50, s-channel single top; WZ FxFx m_ll cut.
+- **Mismatches** (both resolved the same day, entry "signal normalization, groups": signal xsec = 5 fb x filter efficiency; TTTT NLO QCD).
+- **Open**: superseded by later entries (release, generators, signal cards and m_ll cuts filled 2026-11-27; trigger list 2026-11-25; DYGto2LG C1 (c) 2026-11-27; CRAB inputs 20 of 41 confirmed, rest not obtainable); still open: pileup / nPV (PLAN 2.2), DY MLL-10-50, s-channel single top.
 
 ## 2026-11-24 (flagged cross sections)
 
@@ -99,7 +85,7 @@ Decisions and findings for the Dataset section of AN-26-267: samples, cross sect
   - WZ FxFx = MATRIX NNLO 5.32 pb; the POWHEG sample stays the default WZ.
   - W+jets (6 samples) = MATRIX NNLO 21216.7 pb per flavour.
   - tWZ (3 samples) = 2024 XSDB values.
-- **Private signal global tag**: the same as the central production (user), so no check is needed.
+- **Private signal global tag**: the same as the central production (user), so no check is needed. (Questioned 2026-11-27: the signal NanoAOD ParameterSets hold only the v26 / v2 GTs; open.)
 - **DY MLL-10-50, 6 samples: XSDB is wrong for the per-flavour samples.**
   - The 2024 per-flavour records (21140 FxFx, 17230 MLM, "Automatically computed") equal the 2022 all-flavour DYto2L records (20950, 17380).
   - The MLL-50 per-flavour record was "Manually fixed" to 6688/3 = 2244; the 10-50 records lack that /3.
@@ -134,7 +120,7 @@ Decisions and findings for the Dataset section of AN-26-267: samples, cross sect
   The XSDB value is kept as a cross-check column. The downstream `KFactors.json` of the previous analysis is not used, so no K-factor is applied twice.
 - **XSDB caveat**: for decay-specific samples XSDB often gives the production cross section without the branching ratio: ttbar 762.1 pb for all TTto*, tW 35.99 pb, ggH 23.16 pb, VBF H 4.224 pb, W+jets about 68k pb per flavour.
 - **Decided (user)**:
-  - **WZto3LNu (POWHEG) = 5.32 pb**: MATRIX NNLO QCD for m_OSSF>4 GeV, l=e,mu,tau. The Run 3 WZ normalization is corrected again by the Nj SF. AN-25-154 used 5.315 x 1.10 = 5.847 pb, where 5.315 is XSDB's value for the FxFx sample and already equals the NNLO value (+10%; relevant to forNextIteration N10).
+  - **WZto3LNu (POWHEG) = 5.32 pb**: MATRIX NNLO QCD for m_OSSF>4 GeV, l=e,mu,tau. (The Run 3 WZ N_jet SF is not used in 2024: `LOG_BkgEst.md` 2026-11-27, 12% normalization lnN instead.) AN-25-154 used 5.315 x 1.10 = 5.847 pb, where 5.315 is XSDB's value for the FxFx sample and already equals the NNLO value (+10%; relevant to forNextIteration N10).
   - **ZZto4L = 1.674 pb** (superseded 1.61 pb, see below).
   - **W+H, W-H, ZH**: LHCHWG 13.6 TeV interim recommendations, arXiv:2402.09955 (LHCHWG-2024-001), mH = 125 GeV, NNLO QCD + NLO EW: W+H 0.8889, W-H 0.5677 (Table 3), ZH 0.9439 pb including gg->ZH 0.1360 (Table 4), each x BR(H->non-bb).
   - **BR(H->bb) = 0.5824** (YR4) for all Higgs samples. ttH = 0.5700 x (1-0.5824) = 0.2380 pb (arXiv:2402.09955 Table 5), replacing AN-25-154's 0.24111, which implied BR(bb) ~ 0.577.
@@ -153,10 +139,8 @@ Decisions and findings for the Dataset section of AN-26-267: samples, cross sect
   - **gg-initiated samples for the full analysis** (not produced for the feasibility study):
     - gg->ZZ: MCFM continuum `GluGlu2Zto{4E,4Mu,4Tau,2E2Mu,2E2Tau,2Mu2Tau}_TuneCP5_13p6TeV_mcfm-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM`. Not the `Par-M-125` variants, which contain the Higgs already in GluGluH-Hto2Zto4L. With them, ZZto4L would go back to qqbar only (1.50 pb).
     - gg->ZH: only decay-exclusive samples exist (`GluGluZH-Zto2L-Hto{2Wto2L2Nu,2WtoLNu2Q,2Mu,...}`).
-  - **s-channel single top**: AN-25-154 3.7 / 2.322 pb vs the 2024 shared entries 2.36 / 1.477 pb and XSDB LO 2.28 / 1.43 pb.
-  - **DY 10-50 and W+jets**: 2024 XSDB per-flavour values are about 3 times the per-flavour expectation. Check the generator cuts.
-  - **tWZ**: the 2024 XSDB values are 11-17% below AN-25-154 (2022 samples).
-  - **WZ FxFx**: does its generator m_ll cut match m_OSSF>4 GeV?
+  - **s-channel single top**: AN-25-154 3.7 / 2.322 pb vs the 2024 shared entries 2.36 / 1.477 pb and XSDB LO 2.28 / 1.43 pb (analysis in the "flagged cross sections" entry).
+  - DY 10-50 / W+jets, tWZ: settled in the "flagged cross sections" entry (W+jets MATRIX, tWZ 2024 XSDB; DY 10-50 still flagged). WZ FxFx m_ll: closed 2026-11-27 (`mll_sf = 4.0`).
 
 ## 2026-11-24
 
@@ -165,20 +149,19 @@ Decisions and findings for the Dataset section of AN-26-267: samples, cross sect
   - MC: 103 RunIII2024Summer24 datasets.
   - signal: 23 private points, MHc-130 only, MA 15-125 in steps of 5 GeV.
 - **PPD 2024 table (26 Jun 2025)**:
-  - Golden lumi per era C-I sums to 109.82 /fb. SKNano's `HLT_Path.json` says 108.95 /fb and the Lumi POG value quoted in the AN-25-154 docs is 110.11 /fb. **Open**: pin one value and its source, then use brilcalc on the lumi sections actually processed.
+  - Golden lumi per era C-I sums to 109.82 /fb. SKNano's `HLT_Path.json` said 108.95 /fb and the Lumi POG value quoted in the AN-25-154 docs is 110.11 /fb. Pinned to 109.82 /fb (user, "luminosity" entry); the brilcalc check is still open.
   - Use the highest version of reprocessed C-E and every prompt version of F-I.
-  - NANO v15 GT `150X_dataRun3_v2` / `150X_mcRun3_2024_realistic_v4`. **Open**: the GT of the private production is not yet checked.
+  - NANO v15 GT `150X_dataRun3_v2` / `150X_mcRun3_2024_realistic_v4`. GT of the private production: see "flagged cross sections" and 2026-11-27.
 - **CommonSampleInfo.json (2024)**: `scripts/sample_info/build_commonsampleinfo_2024.py` added 109 entries (85 MC, 23 signal, MuonEG). The old→new alias map is `config/sample_aliases_2024.json`. Cross-section sources:
   - same process as the previous analysis: the 2022/2023 value;
   - DY and W split by lepton flavour in 2024: the previous inclusive value / 3 (lepton universality); 4-jet MLM samples are normalized to the same value;
   - TTG re-binned (inclusive, PTG>100, PTG>200): sums of the previous PTG bins, assuming the same PTG>10 generator cut;
-  - signal: previous convention, `(923.6/831.76)*0.015` pb with `filterEff` kept separately (filter efficiency from RNTuplizer QC);
+  - signal: previous convention `(923.6/831.76)*0.015` pb (superseded by 5 fb x filter efficiency, "signal normalization" entry);
   - `TTJJ_powheg` placeholder -1 replaced by 419.7 pb (`923.6*0.6741^2`).
-  - **Open**: 47 entries keep `xsec = -1` (no source in the previous analysis): QCD pT-binned EM/Mu/bcToE (new binning), DYGto2LG, VH (W+H, W-H, ZH), WZto3LNu-1Jets-4FS FxFx, TTLL-CPV. They need XSDB / MATRIX / LHCHWG values.
-  - **Not changed**: existing 2024 entries whose xsec differs from the previous analysis, because the file is shared with other analyses. Examples: WZto3LNu 5.24 vs 5.315 pb, ZZto4L 1.47 vs 1.529 pb, ST s-channel 2.36 vs 3.7 pb, ttH 0.238 vs 0.241 pb. To be decided per process.
+  - The 47 entries with `xsec = -1` and the per-process differences from the previous analysis (WZto3LNu, ZZto4L, ST s-channel, ttH): resolved by the `config/xsec_2024.csv` scheme ("cross sections" entry).
 - **nmc/sumW/sumsign from GetEffLumi** (TTLL_powheg checked):
   - nmc equals RNTuplizer's event count exactly, and sumW agrees with genEventSumw to 4e-8.
   - The existing entry (tamsa) has 470.1M events = the base dataset only. KNU has base `v2-v3` (470,080,053 in DAS) + `ext1-v2` (198,944,999), less 3 files = 668,765,792.
   - The "duplicate lumis" RNTuplizer reports for this sample are the ext restarting at lumi 1, not double counting.
   - Updater: `scripts/sample_info/update_from_getefflumi.py`. It checks against RNTuplizer and only warns on a difference from the existing entry.
-- **Data NEvents**: the existing Muon0/Muon1/EGamma0/EGamma1 entries do not match the KNU files. For Muon0, eras C, H and I match; D, E, F, G and I_v2 are short by 25k-273k events on KNU. To be replaced by GetEffLumi values (`--allow-nevents-change`).
+- **Data NEvents**: the existing Muon0/Muon1/EGamma0/EGamma1 entries did not match the KNU files (Muon0 D, E, F, G and I_v2 short by 25k-273k events on KNU); replaced by GetEffLumi values ("cross sections" entry).

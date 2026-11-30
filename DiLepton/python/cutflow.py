@@ -13,7 +13,6 @@ channel 3 lepton multiplicity, 4 trigger, 5 lepton kinematics, 6 >= 2 jets (EMU)
 Writes DiLepton/plots/AN/2024/<channel>/cutflow.md.
 """
 import argparse
-import json
 import sys
 from pathlib import Path
 

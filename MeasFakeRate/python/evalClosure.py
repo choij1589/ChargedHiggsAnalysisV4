@@ -22,7 +22,6 @@ prediction from events whose loose-not-tight lepton is prompt (eps_p = 1, F4), S
 Output: MeasFakeRate/results/2024/closure.{txt,json}; plots MeasFakeRate/plots/AN/2024/Closure/.
 """
 import argparse
-import array
 import json
 import math
 import sys
@@ -84,10 +83,6 @@ def arrays(h, edges, overflow=True):
         v.append(h.IntegralAndError(b1, b2, err))
         e2.append(err.value ** 2)
     return np.array(v), np.array(e2)
-
-
-def neff(v, e2):
-    return np.where(e2 > 0, v * v / np.where(e2 > 0, e2, 1.), 0.)
 
 
 def merged_edges(obs, pred, var):

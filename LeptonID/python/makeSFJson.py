@@ -20,7 +20,6 @@ Checks: every non-gap cell has 0 < sf, finite uncertainties; the JSON is read ba
 with correctionlib and evaluated at every cell centre against the input histograms.
 """
 import argparse
-import json
 import math
 from pathlib import Path
 
