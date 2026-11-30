@@ -75,7 +75,7 @@ def main():
     m.IN = m.REPO / "SKNanoOutput" / "TriLepton" / TAG / m.ERA
     m.DATA[CH] = ["MuonEG"]
     m.CHLAB[CH] = "ee#mu"
-    m.REGLAB["TTZ"] = "t#bar{t}Z CR"
+    m.REGLAB["TTZ"] = "SB"
     st = m.Store()
     res = {"ZG": {cs_: m.measure(st, CH, cs_) for cs_ in ("nominal", "DYG")}}
     sf = res["ZG"]["nominal"]["sf"]

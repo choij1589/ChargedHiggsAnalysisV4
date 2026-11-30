@@ -4,6 +4,29 @@ Decisions and findings for the Results section of AN-26-267 (expected limits, Co
 
 
 
+## 2026-11-30 (SB eemu fit tests: blinded GoF measurement region, user)
+
+- **User:** the e e mu "ttZ CR" is renamed **SB eemu** (nonprompt 57%, ttZ 18%); "perform the fit tests".
+- **Cards:** `SignalRegion/python/sbEEMu.py` -> `SKNanoOutput/SignalRegionStudy/2024/SB_eemu/<obs>/` (production
+  Run2E1Mu_HcToWABTagEff). Processes as the SR cards (nonprompt, WZ, ZZ, ttW, ttZ, ttH, tZq, conversion x e e mu ZG SF 0.648,
+  others) plus a dummy signal (1e-6 x ttZ, r = 0 frozen: background-only model). Nuisances: lumi 1.016, SR normalization lnN,
+  conversion SF 23%, nonprompt el / mu shapes (fake-rate lanes), autoMCStats 10; **experimental uncertainties as lnN proxies**
+  (normalization effect per process of each experimental shape nuisance in the v3 SR1E2Mu MA90 card): the e e mu histograms
+  have the Central lane only, so b-tag migrations between N_b bins (and other shape effects) are not modelled.
+  Observables / bins (>= 15 expected per bin): m(ee) 13, m(eemu) 9, muon pT 11, N_jets 5, N_b 2.
+- **Fits:** `SignalRegion/scripts/runSBeemu.sh` (local Combine): MultiDimFit background-only with robustHesse (FitDiagnostics
+  hangs in Hesse with the frozen POI), saturated GoF on data and 500 frequentist toys (5 seeds x 100).
+  Results `SignalRegion/results/2024/sb_eemu.{txt,json}`, plots `SignalRegion/plots/AN/2024/SB_eemu/gof_<obs>.png`
+  (`SignalRegion/python/plotSBeemu.py`).
+- **Saturated GoF p-values:** m(ee) 0.92, m(eemu) 0.17, muon pT 0.63, N_jets 0.28, **N_b 0.046** (Gaussian 0.89 / 0.18 /
+  0.68 / 0.36 / 0.03). N_b: data / prediction 0.89 in N_b = 1 (478 vs 535, nonprompt 64% of the bin) and 1.16 in N_b >= 2
+  (173 vs 149, ttZ 43%); the nonprompt variations are almost pure normalization and the b-tag proxies cannot move events
+  between the bins. 5 observables: one p ~ 0.05 has ~23% probability.
+- **Pulls (background-only):** nonprompt_mu -0.15 to -1.12 (constraint 0.67-0.78), nonprompt_el -0.67 to +0.39, ttZ
+  normalization +0.08 to +0.50, all others |pull| <= 0.31; MC-stat pulls <= 1.17. Prefers less nonprompt (data / prediction 0.95).
+- **Open:** systematic lanes in e e mu (next production: RunSyst for 2E1MU, so b-tag / JES shapes replace the proxies; analyzer
+  key kTTZ -> SB name), a second-electron treatment of the electron ID / reco proxies.
+
 ## 2026-11-29 (AN Results on the v3 limit inputs, an-writer)
 
 - **Inputs:** SignalRegionStudy b322809, output tag `HcToWABTagEff_v3` = v2 (lumi_2024 1.016) + ConvSF of the final TriLepton production (user 2026-11-29, `LOG_BkgEst.md`), run locally: `results/json/BR/2024/limits.2024[.SR1E2Mu|.SR3Mu].Asymptotic.Baseline[.interp-signal].json` (2026-11-29 11:19), `results/json/points/Baseline/{mc-signal,interp-signal}/`, `fitdiag/`, `impacts_asimov/`, `gof/` (11:21-11:22); `SignalRegion/plots/AN/2024/limits/comparison.txt` (11:19, main repo 8cdeae5). v2 values from `git -C SignalRegionStudy show b322809~1:...`.

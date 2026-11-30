@@ -2,6 +2,22 @@
 
 Decisions and findings for the Background estimation section of AN-26-267. Newest entry first.
 
+## 2026-11-30 (ttZ CR renamed SB eemu, user; first e e mu results in the AN, an-writer)
+
+- **Decided (user, 2026-11-30):** the e e mu "ttZ CR" is renamed the **e e mu sideband, SB eemu** (TeX `SB$_{\Pe\Pe\Pgm}$`): it is nonprompt-dominated (57%), not ttZ-enriched (18%). Role unchanged: final validation of the background model and measurement region of the B2G blinded GoF. Selection unchanged (SKNano be6e21f `TriLepton.cc:718` inReg[kTTZ]; code names `2E1MU/TTZ` kept).
+- **AN edited (not built, not committed):**
+  - `Sections/BkgEst.tex`: label `ssec:BkgEst_TTZCR` -> `ssec:BkgEst_SBeemu` (title "e e mu sideband: validation of the background model"); region list (three CRs + one sideband), `tab:TriLepRegions` header / row / caption; SB subsection: naming sentence, composition item with the 2024 shares (57% nonprompt, 30% ttX vs 53-56% / 31% in the SR), stale "proposed, not decided" GoF sentence removed, "no 2024 result" sentence removed, new `Results` paragraph, `tab:SBeemuYields` (data 651; nonprompt 393 +74 -67; ttZ 126.0; tZq 37.1; other ttX 44.1; WZ 52.6; ZZ 19.4; conversion 6.2 with the e e mu SF; others 5.9; total 684.1; data/pred 0.95, 0.947-0.952 for any SF) and `fig:SBeemu`; `ssec:ZGCR` e e mu paragraph: PLAN 3.4 TODO replaced by the measurement (0.65 +- 0.15: stat 0.10, nonprompt 0.11, theory 0.027; composition; 100% muon conversions; 1.5 sigma from mu mu mu 0.95 +- 0.13; DYG 0.310 +- 0.071), new `fig:ZGCREEMu`, e e mu row in `tab:CvSF`; `%% TODO (user decision, PLAN 3.4)` for the SF applied to e e mu kept.
+  - `Sections/Result.tex` GoF paragraph: measurement region SB eemu; `%% TODO (PLAN 6.1)` for the SB eemu GoF numbers (fits running); an end-of-line `%% src` moved to its own line.
+  - `Sections/{Dataset,Trigger,EventSel,Conclusion,ChangeLog}.tex`, `Appendix/EventSel.tex`: wording; SB defined at first main-text use (Dataset.tex:9); labels `ssec:TTZCR` -> `ssec:SBeemuPN`, `appendix:TTZCR` -> `appendix:SBeemu` (no other references); Conclusion gets the SB result and the e e mu ConvSF.
+  - Figures copied (byte-identical, `cmp`): `TriLepton/plots/AN/2024/EEMu/2E1MU_TTZ_postSF_{pair_mass,trilep_mass,nonZLep_pt}.png` -> `docs/AN-26-267/Figures/BkgEst/2024/SBeemu/`; `2E1MU_ZG_{preSF,postSF}_trilep_mass.png` -> `.../ZGCR/`.
+- **Mismatches found:**
+  - The EEMu plots carry the region label "ttZ CR" (`TriLepton/python/measEEMu.py:78`, `REGLAB["TTZ"]`); the AN caption says it is the former name. Regenerate with the new label and re-copy (PLAN 3).
+  - "+19 / -17%" is the fake-rate variation of the nonprompt estimate; on the total SB prediction it is +10.9 / -9.8% (AN quotes both). Data/pred 0.95 (stat. 3.9%) is inside.
+  - The previous AN text expected the SB conversion background to be ttgamma electron conversions; the truth gives 44% electron / 56% muon conversions (`eemu.json#truth.TTZ`); text corrected.
+  - The SF is quoted 0.65 +- 0.15 (two significant digits of the uncertainty; 0.648 +- 0.151 in `eemu.txt`). The 1.5 sigma to mu mu mu treats the two uncertainties as uncorrelated, but both nonprompt components use the muon fake rates (partly correlated).
+  - The 2026-11-30 production entry below sits under a 2026-11-29 entry (log not strictly newest-first); left as is.
+- **Open:** which conversion SF applies to e e mu (user, PLAN 3.4; the SB numbers use the e e mu value, < 0.5% effect); chi2/ndf and p-values of the SB distributions not computed (PLAN 3); SB uncertainties in that test (user, PLAN 3.4 / 3.6); SB GoF numbers (PLAN 6.1, fits running); further SB distributions in `appendix:SBeemu` (PLAN 3; measEEMu.py does not plot jets_1_eta); ParticleNet scores in SB (PLAN 5.3).
+
 ## 2026-11-29 (ConvSF of the final production used for the limits, user; AN by an-writer)
 
 - **Decided (user):** "as we measure new ConvSF, let's use the final version for the limit for this round". Supersedes the decision "Keep. Just note that should be installed in the next iteration." (entry below). The ConvSF measured on the final TriLepton production (e mu mu 0.758 +- 0.078, mu mu mu 0.946 +- 0.126) is applied in the SR templates (SignalRegionStudy output tag `HcToWABTagEff_v3`, SRS b322809) and in the CR yields and figures.
