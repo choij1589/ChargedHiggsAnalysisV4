@@ -59,6 +59,8 @@ Updated 2026-12-02.
 
 ## Open user decisions
 
+- Old local data (`/mnt/SKNanoOutput_Run3`, not duplicates): delete `HcToWABTagEff_v1` (45 MB),
+  `ParticleNet/2024/datasets/v1` (2.1 GB), `Validation/TriLepton` (4.8 GB)? (`LOG_Computing.md` 2026-12-02).
 - Feasibility verdict (PLAN 6.4): the AN states the comparison with B2G-25-013, the verdict is a TODO.
 - Nonprompt pass / fail migration size: envelope with DY (set) or TT-only closure (`LOG_SystUnc.md`).
 - SB eemu: conversion SF applied to e e mu (proposal: the e e mu ZG value 0.65 +- 0.15); nonprompt / conversion
@@ -88,5 +90,3 @@ Used by the `%% TODO` tags in AN-26-267 (e.g. "PLAN 2.6").
 | 4 | Signal at mH+ = 130 GeV: shape fits (4.1), grid density (4.2), A-candidate assignment (4.3) |
 | 5 | ParticleNet: retrain with 2024 (5.1), parameterized in mA (5.2), output categories (5.3) |
 | 6 | Statistics: 2024-only expected limits (6.1), combination option (6.2), uncertainty breakdown and LEE (6.3), feasibility verdict (6.4) |
-- Old local data (`/mnt/SKNanoOutput_Run3`, not duplicates): delete `HcToWABTagEff_v1` (45 MB),
-  `ParticleNet/2024/datasets/v1` (2.1 GB), `Validation/TriLepton` (4.8 GB)? (`LOG_Computing.md` 2026-12-02).
