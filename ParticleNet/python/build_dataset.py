@@ -20,8 +20,8 @@ class and writes, for every band of configs/bands.json (belowZ, onZ, aboveZ), <o
 background events in two bands).
 
 Class selection (classes.json): signal = passSR of TTToHcToWAToMuMu-<point>, all events of the band's points
-(no window requirement), mA = the generated value; nonprompt = not allTight and nBJets >= 1 of TTLL / TTLJ /
-DY 2J, weight weight_genpu x weight_fake, events with weight <= 0 dropped (P5); diboson = passSR of WZ / ZZ
+(no window requirement), mA = the generated value; nonprompt = not allTight and nBJets >= 1 of the samples listed
+(TTLL only since 2026-11-30), weight weight_genpu x weight_fake, signed (drop_nonpositive false; P5); diboson = passSR of WZ / ZZ
 (P6); ttX = passSR of ttZ / ttW / ttH / tZq. Physical weight = weight_genpu (x weight_fake), already
 including the prescale N (P11 (1)).
 --prescale YAML (TriLepton data/TrainTreePrescale.yaml format) applies the analyzer's training prescale offline:

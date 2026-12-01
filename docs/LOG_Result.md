@@ -2,6 +2,30 @@
 
 Decisions and findings for the Results section of AN-26-267 (expected limits, Combine diagnostics). Newest entry first.
 
+## 2026-12-01 (AN: ParticleNet limits, comparison with B2G-25-013, scope texts, an-writer)
+
+- **AN** `Sections/Result.tex`: intro names both template sets; new `ssec:LimitsPN` with `tab:ExpLimitsPN` (Combined median,
+  68/95% intervals, single channels, Baseline median, ratios to Baseline and to B2G-25-013) and `fig:ExpLimitsPN`
+  (brazil_{Combined,SR1E2Mu,SR3Mu}_ParticleNet); `ssec:Impacts` states that the B2G tests use the dimuon-mass-only
+  templates; `ssec:Feasibility` adds the ParticleNet comparison and `fig:CompareMethods` (compare_methods.png).
+  `Sections/Introduction.tex` scope, `Sections/Conclusion.tex` (new "ParticleNet" paragraph, next steps),
+  `Sections/ChangeLog.tex` (v1 items, "not yet included" list) updated. `Sections/BkgEst.tex`: two TODOs now point to the
+  post-cut composition in `ssec:OnZTemplates`.
+- **Sources:** `SignalRegionStudy/results/json/BR/2024/limits.2024[.SR1E2Mu|.SR3Mu].Asymptotic.{ParticleNet,Baseline}.json`
+  (12:35), `results/json/pnet/2024/summary.json#ratio_pnet_reference, reference_exp0`; figures from
+  `SignalRegion/plots/AN/2024/limits/` (12:35; the Baseline figures already in the AN are byte-identical to the 12:35
+  regeneration).
+- **Numbers:** Combined PN / Baseline 0.563 (MA50) - 0.854 (MA15), median 0.708; median limits 0.82e-6 (MA15) - 1.68e-6
+  (MA115) off MA80-95, 3.64e-6 at MA90, 2.23e-6 at MA95; 68% band +42-67% / -29-39%; vs B2G-25-013 0.622-1.108 (median
+  0.945, 14 of 20 below 1) outside MA85-95, 1.135-1.183 at MA85-95.
+- **Finding:** single channels PN / Baseline 0.57-0.90 (e mu mu) and 0.60-0.88 (mu mu mu) except **SR1E2Mu MA15 = 1.18**
+  (1.82e-6 vs 1.54e-6): 2.0 background events after the cut, eps_B 22%, nonprompt shape -> lnN. Stated in the AN.
+- **Not changed (outside the an-writer scope):** the abstract in `AN-26-267.tex` still quotes Baseline-only results and
+  carries the TODO to add ParticleNet and update the limit range / B2G comparison.
+- Build: 178 pages (was 166), no undefined or multiply defined references. Not committed.
+- **Open:** B2G tests (fitdiag, impacts, injection) with the PN datacards (PLAN 6.1); PN limits on the 376-point grid
+  (PLAN 5.2, 6.1); low post-cut statistics (user); abstract update (user / AN repository).
+
 ## 2026-12-01 (ParticleNet expected limits, MA15-125)
 
 - **Setup:** networks v2 belowZ/onZ (5 folds), friend scores `v2_belowZ_onZ` on the production
@@ -17,7 +41,7 @@ Decisions and findings for the Results section of AN-26-267 (expected limits, Co
   WP / binning need revisiting (user keeps the 20% WP).
 - **aboveZ (MA100-125)**, network v2 aboveZ (test AUC 0.833-0.839 over the folds; window AUC all-bkg 0.78-0.83, max dCor
   0.12; min train/test KS p 0.03), scores `v2_aboveZ` (`chain.json particlenet.scores.tags`, per-point score tag):
-  Combined / Baseline 0.68-0.84, versus B2G-25-013 0.79-1.11; n_core 7-15, no shape -> lnN. All 23 points: 0.56-0.85.
+  Combined / Baseline 0.68-0.84, versus B2G-25-013 0.79-1.11; n_core 7-15, shape -> lnN only for conversion (as Baseline). All 23 points: 0.56-0.85.
 - **Pending:** AN subsection; copy of the score friends to /pnfs (chain.json default base) for KNU runs.
 
 ## 2026-12-01 (AN: SB eemu GoF with the full shape systematics; redundancy fixes, an-writer)

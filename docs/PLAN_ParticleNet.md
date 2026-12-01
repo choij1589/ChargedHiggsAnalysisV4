@@ -2,7 +2,7 @@
 
 Milestone: a ParticleNet classifier for the 2024 signal regions, parametric in mA over the full range
 (15-125 GeV at mH+ = 130 GeV), trained on the local GPU, and its score used in the templates
-(PLAN phase 5). Status: training v2 running (2026-11-30). Dated findings in `LOG_EventSel.md` / `LOG_TmpCnstrct.md` /
+(PLAN phase 5). Status: v2 trained, scored, limits at the 23 MC points done (2026-12-01); mA interpolation next. Dated findings in `LOG_EventSel.md` / `LOG_TmpCnstrct.md` /
 `LOG_Computing.md`.
 
 ## User decisions (2026-11-28)
@@ -142,14 +142,15 @@ Research summary 2026-11-28 (paths under `docs/previous_analysis/`):
   model / losses / weights modules; configs `bands.json`, `windows_grid.json` (376 grid windows), `classes.json`,
   `training.json`): synthetic bench all pass (`test/results/synthetic_bench_bands_20261128.json`); cost 3.3-6.2 h at
   40 epochs, 10-19 h at 120 epochs for 15 trainings (`test/results/cost_estimate_bands_20261128.json`).
-- **On-going:** data set v2 and training `SKNanoOutput/ParticleNet/2024/{datasets,models}/v2` (started 2026-11-30
-  22:20, 15 networks). Reference: BDT on high-level features, onZ, signal vs background AUC 0.945 (0.74 without the
-  mass inputs).
+- **Done (2026-12-01):** v2 (15 networks, 120 epochs; test AUC 0.81-0.85; still improving slowly at epoch 120),
+  offline scores `v2_belowZ_onZ`, `v2_aboveZ` (local and /pnfs), P5 data check, limits at the 23 MC points
+  (ParticleNet / Baseline 0.56-0.85; `LOG_Result.md`). Reference: BDT on high-level features, onZ, signal vs background
+  AUC 0.945 (0.74 without the mass inputs).
 
 ## Steps
 
 1. TrainTree lane in TriLepton: done (above).
 2. Dataset builder (graphs, mA assignment, classes, weights, folds) and its validation: done (v2).
-3. Local training (fixed hyperparameters), monitoring of loss / AUC per band and class: running.
+3. Local training (fixed hyperparameters), monitoring of loss / AUC per band and class: done (v2).
 4. Inference on the SR RNTuples, templates with the score (working point per grid point), limits; compare
    with the Baseline limits and B2G-25-013.

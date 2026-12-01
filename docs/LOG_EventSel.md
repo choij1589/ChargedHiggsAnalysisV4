@@ -2,6 +2,35 @@
 
 Decisions and findings for the Search strategy and event selection section of AN-26-267: baseline selection, signal and control region definitions, signal-region yields and cutflow, signal-model text (shared with TmpCnstrct), on-Z discrimination (ParticleNet). Newest entry first.
 
+## 2026-12-01 (AN: ParticleNet classifier, an-writer)
+
+- **AN** `Sections/EventSel.tex`: `ssec:OnZ` retitled "Background discrimination with ParticleNet" (label kept) and written
+  for the 2024 parametric networks (full mA range, previous per-point classifiers not used); `ssec:ParticleNet` (bands,
+  training trees and classes, promotion, band membership and mA draw, `tab:PNTraining`, graph / model / hyperparameters,
+  loss `eq:PNLoss` with Delta_k, 5-fold cross-training, training performance, `fig:PNTraining`, offline scoring); new
+  `ssec:PNDataCheck` (P5 data check, `fig:PNDataCheck` at MA30/60/95/115); `ssec:SBeemuPN` now planned work. Intro
+  and baseline-selection sentences no longer say "on-Z" only. `Appendix/EventSel.tex` `ssec:appendix-ParametricPN`:
+  `tab:app-PNPoints` (per point window AUCs, dCor, KS) and `fig:app-PNPromotion` (WZ / ZZ x 2 channels: n_b, leading
+  b-jet pT, leading-jet pT). `Sections/Dataset.tex`: "these background samples are also used in the training" corrected
+  to the training samples of `ParticleNet/configs/classes.json`.
+- **Sources:** `ParticleNet/configs/{bands,classes,training}.json`, `python/{model,losses,windows,pnet_io,promotion,score,train}.py`;
+  `ParticleNet/results/2024/training.{txt,json}` (12:46); `/mnt/SKNanoOutput_Run3/ParticleNet/2024/datasets/v2/summary.json`
+  (entries per band and class), `models/v2/<band>/net<j>/history.json` (lr 1e-4 at all epochs, best ES loss at epochs
+  116-120, ES AUC +0.003-0.006 from epoch 100 to 120); `plots/AN/2024/promotion/promotion_summary.json` (207366 genuine,
+  n_b fractions within 0.0042). Figures copied to `docs/AN-26-267/Figures/EventSel/2024/ParticleNet/{training,datacheck,promotion}/`.
+- **Numbers:** test AUC 0.842-0.850 / 0.813-0.822 / 0.833-0.839 (belowZ / onZ / aboveZ), train - test <= 0.007; window AUC
+  all-bkg 0.76-0.84, diboson 0.77-0.91, ttX 0.64-0.81; max dCor 0.12 for mA >= 80, up to 0.26 below (Delta_2 for mA < 60;
+  Delta_1 < 0.07 there); min KS p 0.002-0.17 (minimum of 20 tests per point).
+- **Mismatches / findings:**
+  - `bands.json` aboveZ is [100, 155) (the 2024 grid stops at 125); the AN writes 100-125 GeV.
+  - `build_dataset.py` docstring still describes the old nonprompt class (TTLL + TTLJ + DY 2J, weights <= 0 dropped);
+    `classes.json` (TTLL only, signed weights, user 2026-11-30) is what ran. The AN follows `classes.json`.
+  - `docs/PLAN_ParticleNet.md` status line still says "training v2 running".
+  - Promotion plots: the ratio-pad y title is clipped ("moted / genuine", `plotPromotion.py`), cosmetic.
+- **Open:** mass-sculpting plots of the background classes under score cuts (PLAN 5.3); ParticleNet scores in SB eemu
+  (PLAN 5.3); DY in the nonprompt class (user, next iteration, PLAN 5.1); training not converged at 120 epochs
+  (longer training or larger LR, user).
+
 ## 2026-11-29 (SR yields with the ConvSF of the final production, an-writer)
 
 - **Updated** `Sections/EventSel.tex` `tab:SRYields`: conversion row and totals with the ConvSF of the final production (user decision 2026-11-29, `LOG_BkgEst.md`): the 2026-11-28 sums (ConvSF 0.75938 / 0.94744) rescaled by 0.75848 / 0.75938 = 0.99881 (e mu mu) and 0.94563 / 0.94744 = 0.99809 (mu mu mu).

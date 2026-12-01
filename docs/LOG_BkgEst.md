@@ -2,6 +2,17 @@
 
 Decisions and findings for the Background estimation section of AN-26-267. Newest entry first.
 
+## 2026-12-01 (AN: P5 data check written, an-writer)
+
+- **AN** `Sections/EventSel.tex` new `ssec:PNDataCheck` (text and `fig:PNDataCheck`, MA30 / 60 / 95 / 115) from
+  `ParticleNet/results/2024/datacheck.{txt,json}`: KS p < 0.05 in 5 of 46 (TTLL + TTLJ + DY; median p 0.42) vs 19 of 46
+  (TTLL alone, incl. all ten mu mu mu windows at mA >= 80), DY 30-60% of the mu mu mu LNT MC there, pass fraction data
+  0.12-0.22, data - MC +0.030 on average (-0.042 to +0.180). `BkgEst.tex` TODOs on the post-cut composition point to
+  `ssec:OnZTemplates`.
+- **Mismatch:** the entry below quotes "Sigma w data / MC 0.8-1.25 per window"; `datacheck.txt` gives 0.60 (MA15 SR1E2Mu)
+  - 1.53 (MA20 SR3Mu), 0.68-1.27 for the 40 windows with at least 100 data events. The AN quotes the file values.
+- **Open:** DY in the nonprompt training class (user, next iteration, PLAN 5.1).
+
 ## 2026-12-01 (ParticleNet P5 data check: nonprompt scores in loose-not-tight data)
 
 - **Check** (`ParticleNet/python/plotDataCheck.py`; `ParticleNet/results/2024/datacheck.{txt,json}`, plots
@@ -11,7 +22,7 @@ Decisions and findings for the Background estimation section of AN-26-267. Newes
   the network of its test fold, scores `scores/v2_train`), per mass point (events in the template window) and channel.
 - **TTLL alone** (the nonprompt training class, P5): 19 of 46 channel-points with KS p < 0.05, all in SR3Mu at mA >= 80
   and both channels around mA 45-80; data pass the WP more often (fraction 0.12-0.20 vs 0.07-0.19, mean +0.032).
-- **TTLL + TTLJ + DY 2J:** yields agree with the data (Sigma w data / MC 0.8-1.25 per window without any normalization;
+- **TTLL + TTLJ + DY 2J:** yields agree with the data (Sigma w data / MC 0.60-1.53 per window, 0.68-1.27 for the 40 windows with >= 100 data events, without any normalization;
   fake rates closing), shapes agree: 5 of 46 with p < 0.05 (MA45 both channels, MA50 and MA55 SR3Mu, MA100 SR1E2Mu),
   median p 0.42; pass fraction data - MC +0.030 (range -0.04 to +0.18). DY is 30-60% of the mu mu mu loose-not-tight
   yield in the windows at mA >= 80 (TTLL 0.40-0.70), TTLJ negligible.

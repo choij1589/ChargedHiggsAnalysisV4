@@ -2,6 +2,26 @@
 
 Decisions and findings for the Template construction section of AN-26-267 (signal modelling, binning, templates, mu mu mu A-candidate choice). Newest entry first.
 
+## 2026-12-01 (AN: templates with the ParticleNet selection, an-writer)
+
+- **AN** `Sections/TmpCnstrct.tex`: section intro now names both template sets; `ssec:OnZTemplates` retitled "Templates
+  with the ParticleNet selection" (label kept): LR_modified `eq:LRmodified`, class fractions, fixed 20% WP (P12), effect on
+  the composition, propagation of the cut to all variations, datacards, low post-cut statistics, `tab:PNWorkingPoints`
+  (threshold, eps_S, eps_B, B, n_core per point and channel), interpolation not done yet (TODO PLAN 5.2, 6.1). Validation
+  paragraph: the 69 PN validation summaries have no issue or warning.
+- **Sources:** `SignalRegionStudy/results/json/pnet/2024/summary.json` and `wp/<mp>.json`; `python/measPnetThresholds.py`,
+  `pnet_scores.py`, `configs/chain.json#particlenet`; `docs/PORT.md` section 11; datacards
+  `SKNanoOutput/SignalRegionStudy/2024/HcToWAPNet_v1/templates/` vs `HcToWABTagEff_v3` (nuisance names/types).
+- **Numbers:** eps_S 0.54-0.76 (e mu mu) / 0.57-0.72 (mu mu mu); eps_B 20.0-20.5% except e mu mu MA15 22.2%, MA30 22.7%;
+  w_nonprompt 0.39-0.82 / 0.56-0.80; nonprompt share 0.37-0.75 -> 0.33-0.66 (e mu mu), 0.54-0.74 -> 0.37-0.65 (mu mu mu);
+  floor fallback 22 of 34 channel-points below 100 GeV, 2 of 12 above; min n_eff 2-14 below 100 GeV; extra shape -> lnN:
+  nonprompt e mu mu MA15-35 and mu mu mu MA15-20, tZq at MA15-50 / MA65.
+- **Findings:** the PN datacards have the Baseline nuisance list except MA15 SR1E2Mu (no conversion process after the cut)
+  and MA15/MA20 SR3Mu (no nonprompt_el). PORT.md section 11 says "no shape -> lnN" for aboveZ; the conversion fallback is
+  present there as in the Baseline (meant: no fallback beyond conversion).
+- **Open:** low post-cut statistics below 100 GeV with the fixed 20% WP (user, PLAN 5.3 / 6.1; also in LOG_Result);
+  ParticleNet templates on the 376-point grid with efficiency / width interpolation and its nuisances (PLAN 5.2, 6.1).
+
 ## 2026-11-29 (v3 templates, an-writer)
 
 - Templates of the limits are now `HcToWABTagEff_v3` (v2 + ConvSF of the final production, user 2026-11-29; SRS b322809). Checked on the local copies: mc-signal `binning.json` identical to v2 at all 46 channel templates, `lowstat.json` identical to v1, signal yields identical, window background yields lower by at most 0.03 events (`tab:TemplateBinning` unchanged); interp-signal binning and signal yields identical to v2 (1504 JSONs); validation summaries of v3: 69 mc-signal, 264 interp seed, 864 member, no issue or warning.
