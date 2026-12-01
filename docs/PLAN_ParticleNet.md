@@ -189,8 +189,8 @@ Research summary 2026-11-28 (paths under `docs/previous_analysis/`):
    - 6.1 Mechanics at the 23 MC points: PNetSource cut region pass / fail; template method ParticleNetFail (inverted
      cut, own adaptive binning); method ParticleNetPF = combineCards of the pass and fail datacards per channel and
      Combined; limits; compare with ParticleNet (pass only) and Baseline.
-   - 6.2 Migration nuisances (open, user): the fit transfers the fail-region constraints to the pass region only through
-     the modelled pass fraction; a yield-conserving pass/fail migration (anti-correlated lnN) per background class
-     (nonprompt, diboson, ttX, conversion/others) and signal, sized from data/prediction pass fractions where available
-     (nonprompt: the LNT sideband, P5) or a fixed value.
+   - 6.2 Migration nuisances: MC backgrounds need none (Asimov fit: the fail region leaves their normalizations at the
+     prior; the cut acts as an event selection, user 2026-12-01). Nonprompt (option (a), user): MC closure of the
+     fake-rate pass fraction (checkNonpromptMigration.py), lnN CMS_B2G25013_PNet_np_migration_<channel> anti-correlated
+     between pass and fail; limits change <= 1.1% (TT closure) / <= 3.9% (envelope with DY) (LOG_SystUnc 2026-12-01).
    - 6.3 Interpolated grid: members' fail signal = Baseline yield x (1 - eps) with the same eps model (5.3).

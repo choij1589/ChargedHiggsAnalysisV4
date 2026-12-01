@@ -2,6 +2,28 @@
 
 Decisions and findings for the Systematic uncertainties section of AN-26-267: the nuisance parameters of the datacards, their sources, sizes, correlation naming and impacts. Newest entry first.
 
+## 2026-12-01 (ParticleNet: nonprompt pass / fail migration, efficiency interpolation)
+
+- **Nonprompt migration** (user, option (a) of PLAN_ParticleNet 6.2): MC closure of the fake-rate method on the
+  ParticleNet pass fraction, `ParticleNet/python/checkNonpromptMigration.py` -> `ParticleNet/results/2024/np_migration.txt`
+  (TTLL + TTLJ) and `np_migration_dy.txt` (+ DY 2J). Tight passSR (weight_genpu) vs LNT N_b >= 1 x weight_fake, in each
+  point's window with its cut. k = f_tight / f_LNT pooled per band: TT only e mu mu 1.10 / 1.13 / 1.02, mu mu mu 0.97 / 1.00 /
+  0.89 (belowZ / onZ / aboveZ; smallest point errors 0.04-0.05); fail side 0.98-1.02. With DY the closure is not
+  testable: DY MC has 0-26 tight events per window (negative or zero yields: mu mu mu MA110 / MA120 have none) while its
+  LNT x fake weight predicts up to 146 events and passes the cut 2x as often as TT (0.27-0.29 vs 0.12 at mu mu mu MA110-120);
+  k with DY: 1.05 / 0.93 / 1.00 (e mu mu), 1.15 / 0.87 / 0.61 (mu mu mu), errors 0.07-0.20.
+- **Implementation:** lnN CMS_B2G25013_PNet_np_migration_<channel> on nonprompt, 1 + delta on pass, 1 - delta Y_pass / Y_fail on
+  fail (nonprompt total kept), `nuisance edit add` in the ParticleNetPF cards (`combinePassFail.py`, delta from
+  `chain.json particlenet.np_migration` per channel and band).
+- **Sizes and effect on the Combined expected limits (23 points):** TT-only delta (e mu mu 0.11 / 0.13 / 0.05, mu mu mu
+  0.06 / 0.06 / 0.12): limits change <= 1.1%; envelope incl. the DY variant (e mu mu 0.14 / 0.20 / 0.12, mu mu mu 0.16 /
+  0.16 / 0.40): <= 3.9% (MA90), PF / pass-only stays 0.89-0.99. Set in chain.json: the envelope (conservative, proposal
+  to the user).
+- **Efficiency interpolation (user 2026-12-01: proposal accepted):** CMS_interp_eff_pnet lnN on the interpolated signal,
+  per channel and band = LOO interior rms floored at 1%: e mu mu 1.2 / 1.0 / 1.0%, mu mu mu 1.6 / 1.0 / 1.3%; edge seeds
+  (76, 78, 96, 98) e mu mu 2.4%, mu mu mu 4.3%. Shape: the cut terms (d_scale, d_res rms) added in quadrature to the
+  Baseline CMS_interp scale / res (user).
+
 ## 2026-11-29 (v3 datacards, an-writer)
 
 - `Sections/SystUnc.tex` src lines moved to `HcToWABTagEff_v3` (ConvSF of the final production, user 2026-11-29): lumi_2024 1.016 in all 69 v3 datacards (828 entries, grep); conversion lnN 1.103 / 1.133 unchanged (Total_Up/Central 1.1033 / 1.1328 of the installed `configs/convsf_HcToWA.2024.json`); `lowstat.json` and `binning.json` of v3 byte-identical to v1/v2, so the shape-to-lnN fallbacks and the yield-change table stay valid (conversion templates x 0.99881 / 0.99809 only).

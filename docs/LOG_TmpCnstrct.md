@@ -2,6 +2,19 @@
 
 Decisions and findings for the Template construction section of AN-26-267 (signal modelling, binning, templates, mu mu mu A-candidate choice). Newest entry first.
 
+## 2026-12-01 (ParticleNet gate 5.3-5.4: user decisions, pass / fail constraint check)
+
+- **Decisions (user):** the cut-induced shape terms (d_scale rms 0.024-0.045, d_res 0.005-0.016) are added in quadrature
+  to the Baseline CMS_interp scale / res terms for the ParticleNet templates; the grid members get a fail signal =
+  Baseline yield x (1 - eps) (pass / fail on the grid).
+- **Background and the cut (user question: the cut is an event selection, is an uncertainty needed?).** Asimov
+  background-only FitDiagnostics, Combined, pass-only vs pass + fail, at MA40 / MA90 / MA120 (local, workdir
+  HcToWAPNet_v1, `combine_output/fitdiag/`): the MC-background normalizations stay at their prior (post-fit sigma >= 0.96
+  of the prior with pass + fail); only the nonprompt nuisances are constrained by the fail region: nonprompt_mu 0.81-0.91
+  -> 0.54-0.67, nonprompt_el 0.87-0.97 -> 0.71-0.88. So for the MC backgrounds the cut acts as an event selection,
+  covered by the propagated object and weight systematics (as AN-25-154, no score term for backgrounds); the nonprompt
+  rate is controlled by the fail region through the data-driven pass fraction (open: migration term, PLAN 6.2).
+
 ## 2026-12-01 (ParticleNet interpolation: seed working points and efficiency model, gate 5.3-5.4)
 
 - **Seed scores** `v2_seeds` (88 seeds, 87 files, local `/mnt/SKNanoOutput_Run3/ParticleNet/2024/scores/v2_seeds`), **seed
