@@ -199,3 +199,10 @@ Research summary 2026-11-28 (paths under `docs/previous_analysis/`):
      between pass and fail; limits change <= 1.1% (TT closure) / <= 3.9% (envelope with DY) (LOG_SystUnc 2026-12-01).
    - 6.3 Interpolated grid: members' fail signal = Baseline yield x (1 - eps) with the same eps model (5.3). Done with
      5.5 (above).
+   - 6.4 B2G statistical tests with the ParticleNetPF datacards (Combined, Asimov, MA30/60/90/110; done 2026-12-02,
+     SignalRegionStudy `scripts/runB2GTests.sh --method ParticleNetPF`, SRS d9a86da / d60e7a9): fits converge
+     (status 0, covQual 3); r = 1 +0.22/-0.20 (MA30) to +0.42/-0.39 (MA90); at MA90 nonprompt_mu 0.54, migration
+     SR3Mu / SR1E2Mu 0.83 / 0.86 (MA110: 0.57, SR3Mu migration 0.65); injection (r0, -1 sigma, median, +1 sigma; 500
+     toys): pull means -0.12 to +0.06, widths 0.97-1.09, except MA30 r0 (width 0.78: fits at a lower bound on r just
+     below 0, open); backgrounds x10 pull means -0.18 +- 0.05 (MA30, open), +0.06, +0.09, -0.04, widths 0.98-1.05;
+     Asimov GoF p = 1 (LOG_Result 2026-12-02).

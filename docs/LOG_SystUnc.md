@@ -2,6 +2,27 @@
 
 Decisions and findings for the Systematic uncertainties section of AN-26-267: the nuisance parameters of the datacards, their sources, sizes, correlation naming and impacts. Newest entry first.
 
+## 2026-12-02 (AN: impacts with the ParticleNet pass / fail datacards, an-writer)
+
+- **AN** `Sections/SystUnc.tex` `ssec:SystImpacts`: the ParticleNetPF impacts (Combined, Asimov r = 1, MA30/60/90/110)
+  are the primary ones, with ranking paragraph and `fig:SystImpactsPF` (noMCStat, `Figures/SystUnc/2024/ParticleNetPF/`);
+  the Baseline ranking kept under `\paragraph{Reference selection.}`, its figure `fig:SystImpacts` moved to
+  `Appendix/Result.tex` (`ssec:appendix_impacts`). `ssec:SystPN`: the PLAN 6.3 TODO on the ParticleNet-nuisance impacts
+  replaced by a pointer to `ssec:SystImpacts` and a narrower TODO (interp_eff_pnet impact at a grid point).
+  `ssec:MCStatSyst`: prop_bin counts with pass / fail added (74-121).
+- **Sources:** `SignalRegionStudy/results/json/impacts_asimov/ParticleNetPF/mc-signal/MHc130_MA*.Combined.impacts{,_filtered}.json`
+  (2026-12-01 23:17, SRS d9a86da), ranked by `impact_r` with python3 (2026-12-02); plots
+  `SignalRegion/plots/AN/2024/impacts/ParticleNetPF/` (plotImpacts.py, 07:39).
+- **Numbers:** MA30/60/110: Norm_ttbar_xsec first (0.044), btag bc correlated 0.029-0.040, nonprompt_mu 0.029-0.042
+  (Baseline 0.041-0.072), lumi 0.017-0.019, scale_j 0.013-0.031; np_migration 0.0033-0.0181 (largest SR3Mu at MA110,
+  delta 0.40, constrained to 0.65). MA90: np_migration_SR3Mu 0.084 first, nonprompt_mu 0.071, np_migration_SR1E2Mu
+  0.071, btag 0.069, pileup 0.058, Norm_others 0.051, Norm_ttZ 0.050, ttbar_xsec 0.044. prop_bin max 0.018 / 0.035 /
+  0.078 / 0.017. Theory: ps_fsr <= 0.014, QCDScale <= 0.0022, pdf <= 8e-5. No `CMS_B2G25013_interp_eff_pnet_*` in the
+  mc-signal datacards.
+- **Open:** interp_eff_pnet impact at an interpolated point (PLAN 6.3); migration size envelope vs TT-only (user, PLAN
+  6.2): with the envelope the migration terms lead the MA90 ranking; tt cross-section reference (user; the placeholder
+  leads the ranking away from the Z).
+
 ## 2026-12-01 (AN: ParticleNet nuisances, an-writer)
 
 - **AN** `Sections/SystUnc.tex`: new subsection `ssec:SystPN` "Uncertainties of the ParticleNet selection" (after

@@ -2,6 +2,72 @@
 
 Decisions and findings for the Results section of AN-26-267 (expected limits, Combine diagnostics). Newest entry first.
 
+## 2026-12-02 (AN: B2G statistical tests with the ParticleNet pass / fail datacards, an-writer)
+
+- **AN** `Sections/Result.tex` `ssec:Impacts` rewritten: the tests with the ParticleNetPF datacards (Combined, Asimov,
+  MA30/60/90/110) are the primary ones; the Baseline results are kept as one reference sentence per paragraph (impacts,
+  pulls and constraints, injection, backgrounds x10, Asimov GoF); the SB eemu data GoF is unchanged. Shape-template
+  paragraph: states that the drawn templates are the Baseline ones, pass / fail not drawn (new TODO, PLAN 6.1).
+  `ssec:LimitsPN`: the PLAN 6.1 TODO (B2G tests with the pass / fail datacards) removed and replaced by a pointer to
+  `ssec:Impacts`; `ssec:Feasibility`: caveat "tests not yet run" replaced by the pointer.
+  `Appendix/Result.tex`: intro (pass / fail first, dimuon-mass-only as the reference selection); new label
+  `ssec:appendix_impacts` with `fig:app-ImpactsPF` (full impacts incl. prop_bin, top 25) and the Baseline impacts figure
+  `fig:SystImpacts` moved here from SystUnc (label kept); new `tab:app-FitDiagConstraintsPF`, `tab:app-InjectionPF`
+  (16 tests + 4 x10), `fig:app-InjectionPFSummary`, `fig:app-InjectionPFExample` (MA30 r0, MA90 med; pull and dr),
+  `fig:app-InjectionPFBkgx10` (summary, MA30 r0 pull and dr); Baseline tables / figures relabelled "reference selection".
+  `Sections/Introduction.tex` (scope: tests with pass / fail and Baseline; TODO narrowed to 6.2, 6.4),
+  `Sections/Conclusion.tex` (PF impact sentence; new paragraph "Statistical tests"; caveat and next steps updated; TODO
+  narrowed), `Sections/ChangeLog.tex` (item dated 2026-12-02; "Not yet included" updated).
+  Figures copied: `Figures/SystUnc/2024/ParticleNetPF/MHc130_MA{30,60,90,110}{,_noMCStat}.png`,
+  `Figures/Result/2024/injection/ParticleNetPF/{summary,MHc130_MA30_r0_{pull,dr},MHc130_MA90_med_{pull,dr}}.png`,
+  `Figures/Result/2024/injection_bkgx10/ParticleNetPF/{summary,MHc130_MA30_r0_{pull,dr}}.png` (from
+  `SignalRegion/plots/AN/2024/{impacts,injection,injection_bkgx10}/ParticleNetPF/`, 2026-12-02 07:39 / 07:47).
+- **Sources** (read with python3, 2026-12-02): `SignalRegionStudy/results/json/{fitdiag,impacts_asimov,gof,injection,
+  injection_bkgx10}/ParticleNetPF/mc-signal/MHc130_MA*.Combined.*.json` (SRS d9a86da / d60e7a9; datacards
+  `SKNanoOutput/SignalRegionStudy/2024/HcToWAPNet_v1/templates/MHc130_MA*/ParticleNetPF/mc-signal/2024/Combined/`);
+  `results/json/points/ParticleNetPF/mc-signal/` (median expected r 0.188 / 0.279 / 0.723 / 0.262); bin counts from the
+  pass / fail `binning.json` (35 / 40 / 66 / 58); MA30 r0 toys from
+  `/mnt/SKNanoOutput_Run3/.../MHc130_MA30/ParticleNetPF/.../combine_output/injection/fitDiagnostics.inj_r0_s*.root`
+  (NanoV15 ROOT, read only).
+- **Numbers:** fits status 0 / covQual 3 everywhere; r = 1 -0.197/+0.223, -0.211/+0.233, -0.392/+0.415,
+  -0.210/+0.234 (0.66-0.92 x Baseline; MA90 / others 1.8-1.9). s+b constraints nonprompt_mu 0.76 / 0.69 / 0.54 / 0.57,
+  nonprompt_el 0.99 / 0.92 / 0.72 / 0.80, np_migration_SR3Mu 0.97 / 0.95 / 0.84 / 0.65, SR1E2Mu 0.98 / 0.97 / 0.86 /
+  0.98, others >= 0.89 (pileup MA60). b-only pulls up to +1.90 (MA30 Norm_others), r = 1 is 5.3 / 3.6 / 1.4 / 3.8 x
+  the median expected r. Injection: 15 of 16 tests pull mean -0.12..+0.04, width 0.97-1.09, |<r - r_inj>| <= 8% of its
+  spread; failures r0 6.0 / 6.8 / 0.2 / 3.2%, <= 1.2% with signal. Backgrounds x10: pull means -0.18 +- 0.05 (MA30),
+  +0.06, +0.09, -0.04; widths 0.98-1.05; failures 2.4 / 0.4 / 0 / 0.2%; MA30 <r - r_inj> -0.029 +- 0.010 vs spread
+  0.218 (13%). Asimov GoF p = 1, toy medians 37.5 / 42.4 / 67.0 / 62.9 vs 35 / 40 / 66 / 58 bins.
+- **Finding (MA30, r_inj = 0, not x10):** pull width 0.78 +- 0.03 and <r - r_inj> = -0.022 +- 0.005 (23% of the spread
+  0.098). 110 of the 470 converged toys end at -0.06 <= r < -0.03 with median rLoErr 0.010 (others 0.079); all 30
+  failures are at r < 0, 18 in the same interval. Written in the AN as consistent with a lower bound of r slightly below
+  zero (a bin's expected yield vanishing), not verified bin by bin.
+- **Mismatches:**
+  - Orchestrator summary and `docs/PLAN_ParticleNet.md` step 6.4: "at MA90 nonprompt_mu and the SR3Mu migration
+    constrained to 0.57 / 0.65 (0.568 / 0.646)". These are the MA110 values (impacts postfit half-widths 0.568 / 0.646);
+    at MA90 they are 0.540 / 0.832 (impacts) and 0.543 / 0.836 (FitDiagnostics). The AN uses the JSON values.
+  - Orchestrator summary of the x10 pull means: +0.046 (MA60), +0.088 (MA90), -0.043 (MA110); the JSONs (07:43-07:46)
+    give pull_gauss +0.056, +0.090, -0.039 (raw means +0.054, +0.090, -0.038). AN follows the JSONs.
+  - Orchestrator: "all four tests unbiased" at r_inj = 0 etc.; true for the pull means, but the MA30 r0 width (0.78) is
+    outside the 0.97-1.09 of the other tests (finding above).
+  - Fit-diagnostics MC-stat counts (69-94 with prefit error > 0) differ from the prop_bin* counts of the impacts JSONs
+    (74-121), unlike the Baseline (equal except MA30): the per-process parameters have no prefit error in the fit output
+    (collectFitDiag.py:29-30). Both stated.
+  - `Sections/Result.tex` ssec:LimitsPN keeps an end-of-line `%% src:` comment after a sentence (line ~83, pre-existing);
+    not changed.
+- **Build** (full, `utils/tdr --style=an`): 195 pages (was 187), no undefined or multiply defined references; 23
+  overfull hboxes (the same as before, none from this edit), 3 "Float too large" in Appendix/BkgEst.tex. Not committed.
+- **Open:**
+  - MA30 r_inj = 0 injection width 0.78 and the accumulation of r at -0.04: confirm the lower bound (which bin /
+    process), and whether B2G needs an action (PLAN 6.1). The x10 MA30 pull mean -0.18 +- 0.05 (4 standard errors; bias
+    13% of the spread of r): B2G page gives no threshold; decision on whether it needs follow-up (user / Combine
+    contact, PLAN 6.1).
+  - Shape-nuisance templates of the pass / fail categories not drawn (plotSystShapes.py for ParticleNet /
+    ParticleNetFail) (PLAN 6.1).
+  - Impact of `CMS_B2G25013_interp_eff_pnet_*` at an interpolated grid point (not in the mc-signal datacards) (PLAN 6.3).
+  - Unchanged user decisions: feasibility verdict (PLAN 6.4), nonprompt migration size envelope vs TT-only (PLAN 6.2,
+    LOG_SystUnc), tt cross-section reference (placeholder 1.044); grouped uncertainty breakdown (PLAN 6.3); combination
+    (PLAN 6.2).
+
 ## 2026-12-01 (AN: abstract, Introduction, Conclusion, ChangeLog for the pass / fail result; full build, an-writer)
 
 - **AN** `AN-26-267.tex` abstract (scope extended by the orchestrator to the abstract block only): the PLAN 5 TODO and the

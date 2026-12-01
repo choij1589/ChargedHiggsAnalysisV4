@@ -2,7 +2,7 @@
 
 Feasibility study of B2G-25-013 with the **2024 data set alone** (NanoAODv15, RNTuple, SKNano 2.0 at KNU). Decisions
 and their reasons are in `docs/LOG_<Section>.md`, plans in `docs/PLAN_<Milestone>.md`; this board only tracks state.
-Updated 2026-12-01.
+Updated 2026-12-02.
 
 ## Done
 
@@ -38,6 +38,11 @@ Updated 2026-12-01.
 - **AN-26-267** complete for the feasibility study (an-writer, 2026-12-01): ParticleNet interpolation and pass / fail
   (TmpCnstrct `ssec:PNInterp`, `ssec:PNPassFail`; SystUnc `ssec:SystPN`; Result `ssec:LimitsPF`), abstract,
   Introduction, Conclusion, ChangeLog; full build 187 pages, no undefined references. Not committed (AN repository).
+- **6.1 / 6.3 with ParticleNetPF** (2026-12-02): B2G tests at MA30/60/90/110 (fit diagnostics, impacts, injection,
+  backgrounds x10, Asimov GoF) on the pass / fail datacards, in the AN as the primary tests (Baseline kept as the
+  reference); impacts of the ParticleNet nuisances (migration terms lead at MA90). AN full build 195 pages
+  (`LOG_Result.md`, `LOG_SystUnc.md` 2026-12-02, `PLAN_ParticleNet.md` 6.4).
+- **Cleanup** (2026-12-02): duplicate plots and KNU result copies removed, old KNU stash dropped (`LOG_Computing.md`).
 
 ## On-going
 
@@ -46,9 +51,9 @@ Updated 2026-12-01.
 
 ## Next step
 
-1. User: review of the AN and the open decisions below (the AN keeps them as TODOs).
-2. B2G statistical tests (fit diagnostics, impacts, signal injection, GoF) with the ParticleNetPF datacards at
-   MA30/60/90/110 (PLAN 6.1); impacts of the ParticleNet-specific nuisances (PLAN 6.3).
+1. User: review of the final AN and the open decisions below (the AN keeps them as TODOs).
+2. Open checks of the pass / fail B2G tests: MA30 injection at r = 0 (pull width 0.78) and backgrounds x10 (pull mean
+   -0.18 +- 0.05); pass / fail shape-nuisance templates; impact of `interp_eff_pnet` at a grid point.
 3. Next iteration (user, after the limits): eps_p treatment, prompt subtraction of the fake rates, DYGto2LG with a DY
    overlap removal on the parent photon; DY in the nonprompt class, longer ParticleNet training.
 
@@ -83,3 +88,5 @@ Used by the `%% TODO` tags in AN-26-267 (e.g. "PLAN 2.6").
 | 4 | Signal at mH+ = 130 GeV: shape fits (4.1), grid density (4.2), A-candidate assignment (4.3) |
 | 5 | ParticleNet: retrain with 2024 (5.1), parameterized in mA (5.2), output categories (5.3) |
 | 6 | Statistics: 2024-only expected limits (6.1), combination option (6.2), uncertainty breakdown and LEE (6.3), feasibility verdict (6.4) |
+- Old local data (`/mnt/SKNanoOutput_Run3`, not duplicates): delete `HcToWABTagEff_v1` (45 MB),
+  `ParticleNet/2024/datasets/v1` (2.1 GB), `Validation/TriLepton` (4.8 GB)? (`LOG_Computing.md` 2026-12-02).
