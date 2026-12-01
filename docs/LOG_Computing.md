@@ -2,6 +2,21 @@
 
 Decisions and findings about the computing setup (KNU, SKNano, storage). Newest entry first. Each entry: date, what was decided or found, why, and where it is implemented.
 
+## 2026-12-01 (ParticleNet grid on condor despite the dCache outage)
+
+- Read test of the ParticleNet inputs on /pnfs (2 MB of each file over xrootd from knu1): 4 of the 87 files of
+  `TriLepton/Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_HcToWAObj/2024` unreadable (DYto2Tau_2J_MLL50toInf, Muon0_H,
+  Muon1_G, TTToHcToWAToMuMu-MHc130_MA80). User: re-copy, then condor. The local copy was streamed to
+  `/pnfs/.../SKNanoOutput/TriLepton_KNUrecopy/<same tag>/2024` (87 files, sizes verified; same tag name, so the input-tag
+  checks of the working points hold; the jobs get `SRS_INPUT_BASE=root://cluster142.knu.ac.kr//store/user/choij/SKNanoOutput/TriLepton_KNUrecopy`).
+  Seed scores `ParticleNet/2024/scores/v2_seeds` copied (174 files with the JSON sidecars, verified). Read test of the
+  174 new files: all readable.
+- KNU clone `/d0/scratch/choij/SignalRegionStudy` was at aafed83 with 26 modified result JSONs (older Baseline campaign,
+  different from the committed v3 ones): stashed ("knu results before pull 2026-12-01", kept), pulled to e654d4d.
+- Condor: `automize/submit.sh groups --method ParticleNetPF` (new), output tag `HcToWAPNet_v1` (new on /pnfs), memory
+  6 GB; test group MA64 cluster 2257257 (34 min, limits identical to the local run), the other 87 groups cluster
+  2257258.
+
 ## 2026-12-01 (T3_KR_KNU dCache disk failure)
 
 - KNU operations notice (2026-12-01): a disk failure on one dCache storage server. Some files on it cannot be read over
