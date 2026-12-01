@@ -18,31 +18,30 @@ Updated 2026-11-30.
 - **3.5-3.6** WZ: no N_jet SF, 12% lnN correlated between channels; Z+fake CR 0.987 / 0.997, WZ CR 0.915 / 0.920
   (`LOG_BkgEst.md`).
 - **SB eemu** (e e mu sideband, renamed from "ttZ CR", user 2026-11-30): final validation of the background model,
-  data/prediction 0.95; saturated GoF with lnN proxies, p = 0.92 / 0.17 / 0.63 / 0.28 / 0.046 (m(ee), m(eemu), muon
-  pT, N_jets, N_b) (`LOG_BkgEst.md`, `LOG_Result.md` 2026-11-30).
+  data/prediction 0.95; saturated GoF with the full shape systematics (SB RNTuples, SKNano 1114328), p = 0.91 / 0.18 /
+  0.69 / 0.34 / 0.094 (m(ee), m(eemu), muon pT, N_jets, N_b) (`LOG_BkgEst.md`, `LOG_Result.md` 2026-12-01).
 - **4** Signal at mH+ = 130 GeV, templates, mA interpolation (376-point fine grid, closure 0.95-1.06) (`PLAN_Signal.md`,
   `LOG_TmpCnstrct.md`).
 - **6.1** Baseline expected limits (v3, `HcToWABTagEff_v3`): 0.96-2.3e-6 off the Z, 5.8e-6 at mA = 90; ratio to
   B2G-25-013 1.06-1.65; impacts, Asimov GoF, signal injection (v2, no bias) (`LOG_Result.md`).
 - **Tools:** plotting library `Common/Tools/plotter.py` (`PLAN_Plotting.md`); analyzer optimization validated on KNU
   (bit-identical, TriLepton CPU x0.38) (`PLAN_Optimization.md`).
+- **5, 6.4** ParticleNet v2 (3 mA bands x 5 folds, test AUC 0.81-0.85), offline scoring (friend RNTuples), fixed 20%
+  background WP: Combined expected limits / Baseline 0.56-0.85 for all 23 points MA15-125, / B2G-25-013 0.62-1.18
+  (`LOG_Result.md` 2026-12-01, SignalRegionStudy `docs/PORT.md` section 11).
 - **AN-26-267** up to date outside ParticleNet (an-writer, latest 2026-11-30: SB eemu results and GoF); the
   `an-writer` agent and `/an-section-update` skill.
 
 ## On-going
 
-- **ParticleNet training v2** (local GPU, 15 networks = 3 mA bands x 5 folds, started 2026-11-30 22:20):
-  `SKNanoOutput/ParticleNet/2024/{datasets,models}/v2`, log `models/train_v2.log` (`PLAN_ParticleNet.md`).
-- **SB eemu production with systematic lanes** being submitted: SKNano 1114328 (region TTZ renamed SB, `SB_2E1MU_<lane>` RNTuples with
-  SRTree + RunSyst), `KNU/hcto_prod/submit_sb_eemu.sh` (test, then prod) -> `.../TriLepton/Run2E1Mu_SRTree_RunSyst_HcToWABTagEff/2024/`.
+- Nothing running.
 
 ## Next step
 
-1. SB eemu production, then repeat the SB GoF with the shape systematics instead of the lnN proxies (N_b first).
-2. ParticleNet: training checks (P8: train vs held-out KS / AUC, fold consistency; P5 data check), scoring of the SR
-   RNTuples (P9), templates with the score, limits compared with the Baseline and B2G-25-013 (phase 5, 6.4).
-3. AN: ParticleNet subsections.
-4. Next iteration (user, after the limits): eps_p treatment, prompt subtraction of the fake rates, DYGto2LG with a DY
+1. AN: ParticleNet subsections (networks, scoring, WP, limits) via an-writer.
+2. ParticleNet follow-ups: P5 data check (loose-not-tight data vs nonprompt MC scores); low post-cut background
+   statistics below 100 GeV (floor binning, shape -> lnN); copy the score friends to /pnfs for KNU runs.
+3. Next iteration (user, after the limits): eps_p treatment, prompt subtraction of the fake rates, DYGto2LG with a DY
    overlap removal on the parent photon.
 
 ## Open user decisions
