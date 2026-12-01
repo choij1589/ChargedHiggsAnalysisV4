@@ -2,7 +2,7 @@
 
 Decisions and findings for the Results section of AN-26-267 (expected limits, Combine diagnostics). Newest entry first.
 
-## 2026-12-01 (ParticleNet expected limits, first pass MA15-95)
+## 2026-12-01 (ParticleNet expected limits, MA15-125)
 
 - **Setup:** networks v2 belowZ/onZ (5 folds), friend scores `v2_belowZ_onZ` on the production
   `Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_HcToWAObj`; LR_modified cut at the fixed 20% background working
@@ -15,7 +15,10 @@ Decisions and findings for the Results section of AN-26-267 (expected limits, Co
 - **Finding:** low post-cut background statistics: floor binning fallback (n_core 5) in most channel-points, min
   n_eff per bin 2-14, conversion (and at low mA nonprompt, tZq) shapes -> lnN. Open: whether this is acceptable or the
   WP / binning need revisiting (user keeps the 20% WP).
-- **Pending:** aboveZ (MA100-125) after its training; AN subsection later.
+- **aboveZ (MA100-125)**, network v2 aboveZ (test AUC 0.833-0.839 over the folds; window AUC all-bkg 0.78-0.83, max dCor
+  0.12; min train/test KS p 0.03), scores `v2_aboveZ` (`chain.json particlenet.scores.tags`, per-point score tag):
+  Combined / Baseline 0.68-0.84, versus B2G-25-013 0.79-1.11; n_core 7-15, no shape -> lnN. All 23 points: 0.56-0.85.
+- **Pending:** AN subsection; copy of the score friends to /pnfs (chain.json default base) for KNU runs.
 
 ## 2026-12-01 (AN: SB eemu GoF with the full shape systematics; redundancy fixes, an-writer)
 
