@@ -2,6 +2,78 @@
 
 Decisions and findings for the Results section of AN-26-267 (expected limits, Combine diagnostics). Newest entry first.
 
+## 2026-12-01 (AN: abstract, Introduction, Conclusion, ChangeLog for the pass / fail result; full build, an-writer)
+
+- **AN** `AN-26-267.tex` abstract (scope extended by the orchestrator to the abstract block only): the PLAN 5 TODO and the
+  Baseline-only numbers replaced by the pass / fail result on the grid (graph neural network parametrized in mA, two
+  categories, 0.72-1.7e-6 away from the Z, 4.1e-6 near it; median ratios to B2G-25-013 0.92 / 1.14 / 0.85 for mA < 80,
+  80-100, >= 100 GeV); luminosity now 109.8 /fb (as Result.tex); 199 words (macros and inline math as one word).
+  `Sections/Introduction.tex`: scope paragraph names the three template sets, the grid extension of the ParticleNet
+  requirement and the pass / fail grid limits as the main result; TODO narrowed to the B2G tests with the pass / fail
+  datacards (6.1), combination (6.2), verdict (6.4). `Sections/Conclusion.tex`: ParticleNet nuisance sentence with the
+  migration-size TODO; "Expected limits" renamed "with the dimuon mass alone"; new paragraph "Pass and fail categories
+  on the scan grid" (efficiency model, MC-point and grid limits, closure, ratio to Baseline, B2G comparison, caveats);
+  next steps rewritten (grid done; B2G tests / impacts with PF cards, migration size, tt cross section, combination,
+  breakdown, verdict). `Sections/ChangeLog.tex`: three v1 items (ssec:PNInterp, ssec:PNPassFail, ssec:SystPN), results
+  item extended, "not yet included" list updated.
+- **Sources:** all numbers from `Sections/{Result,TmpCnstrct,SystUnc}.tex` and their src lines; re-checked with python3
+  on `SignalRegionStudy/results/json/BR/2024/limits.2024.Asymptotic.{ParticleNetPF[.interp-signal],Baseline.interp-signal}.json`
+  and the B2G-25-013 JSONs (min / max off Z 0.722 / 1.657e-6; max 4.147e-6; PF / Baseline 0.519-1.053, median 0.694;
+  closure 0.964-1.109; B2G medians 0.919 / 1.141 / 0.849, Baseline 1.346 / 1.687 / 1.219): all reproduce.
+- **Mismatch:** the grid maximum 4.147e-6 is at both MA91 and MA91p5 (equal values); Result.tex (ssec:LimitsPF) says
+  "at mA = 91 GeV". The Conclusion says 91-91.5 GeV; Result.tex not changed (outside scope).
+- **Build** (full, `utils/tdr --style=an`): 187 pages (was 178), no undefined or multiply defined references or
+  citations, no label fixes needed; 23 overfull hboxes (max 16.5 pt; none from this edit; the ChangeLog one at the
+  unchanged templates item), 3 "Float too large" in Appendix/BkgEst.tex. PDF
+  `docs/AN-26-267/build/AN-26-267_temp.pdf`. Not committed.
+- **Open:** nonprompt migration size envelope vs TT-only (user, LOG_SystUnc; TODO in Conclusion); feasibility verdict
+  (user, PLAN 6.4); tt cross-section reference (user, placeholder 1.044); B2G tests and ParticleNet-nuisance impacts with
+  the pass / fail datacards (PLAN 6.1, 6.3); combination option (PLAN 6.2).
+
+## 2026-12-01 (AN: ParticleNet pass / fail limits, MC points and 376-point grid, an-writer)
+
+- **AN** `Sections/Result.tex`: intro names the three template sets and states that the pass / fail limits on the scan
+  grid are the main expected result (Baseline and pass-only kept as references; framing requested by the orchestrator).
+  New `ssec:LimitsPF` (after `ssec:LimitsFineGrid`) with `tab:ExpLimitsPF` (23 MC points: Combined median, 68/95%,
+  single channels, interp median at the same mass, ratios to pass-only / Baseline / B2G-25-013) and
+  `fig:ExpLimitsPFInterp` (brazil_{Combined,SR1E2Mu,SR3Mu}_ParticleNetPF_interp); `ssec:LimitsPN`: the "not yet built"
+  sentence replaced (pass-only grid not produced, PLAN_ParticleNet 5.5) and the 376-grid TODO removed; B2G-test TODO kept
+  (now "pass / fail datacards"). `ssec:Feasibility`: new PF paragraph and `fig:CompareMethodsInterp`
+  (compare_methods_interp). Method / nuisances referenced to `ssec:PNPassFail`, `ssec:PNInterp` (TmpCnstrct) and
+  `ssec:SystPN` (SystUnc), written in parallel by other agents (undefined in the section build).
+- **Sources** (all recomputed with python3 from the JSONs, 2026-12-01; script logic: ratios at the same keys, B2G curve
+  as `plotLimits.py:92-112`): `SignalRegionStudy/results/json/BR/2024/limits.2024[.ch].Asymptotic.ParticleNetPF[.interp-signal].json`
+  (19:05, SRS eef0eb8), `...ParticleNet.json` (12:35), `...Baseline[.interp-signal].json` (v3); `configs/grid.json` (groups).
+  Datacards checked: local `HcToWAPNet_v1/templates/MHc130_MA90/ParticleNetPF/mc-signal/2024/Combined/datacard.txt`
+  (np_migration lnN pass 1.20 / 1.16, envelope) and `MHc130_MA64/ParticleNetPF/interp-signal/` (interp_eff_pnet lnN).
+  Figures copied from `SignalRegion/plots/AN/2024/limits/` (19:06; md5 84fc97e5, 2bbc3a0b, cfa19a0b, 563db53e). The
+  existing 11 limit PNGs in the AN are byte-identical to the 19:06 regeneration.
+- **Numbers quoted:** MC points Combined 0.73e-6 (MA15) - 1.6e-6 off Z (mA < 80 or >= 100), 3.6e-6 (MA90), 2.2e-6
+  (MA95); PF / pass-only 0.89-0.99 (median 0.96), e mu mu 0.76-0.99, mu mu mu 0.92-0.98; PF / Baseline 0.55-0.77 (0.67),
+  e mu mu 0.56-0.89 (MA15 0.89, the pass-only 1.18 resolved), mu mu mu 0.59-0.81; band +42-62% / -29-37%. Grid: closure
+  0.96-1.11 (median 1.01), e mu mu 0.94-1.09, mu mu mu 0.94-1.18; Combined 0.72-1.7e-6 off Z (mA < 80 or > 100), max
+  4.1e-6 at MA91, band +41-64% / -29-37%; PF / Baseline interp 0.52-1.05 (0.69), e mu mu 0.49-1.11 (0.74), mu mu mu
+  0.52-0.95 (0.71); smoothness median 2.9% / max 13.5% (Baseline 3.5% / 21%), 89 steps > 5%. vs B2G-25-013: MC points
+  0.61-1.04 (median 0.89, 16 of 20 below 1) outside MA85-95, 1.10-1.12 at MA85-95; grid medians 0.92 (mA < 80,
+  0.66-1.31, 242/310 below 1), 1.14 (80 <= mA < 100; 1.17 in 82.5-97.5), 0.85 (mA >= 100, 0.74-1.07, 22/26 below 1);
+  Baseline 1.35 / 1.69 / 1.22.
+- **Mismatches with the entry below:** (1) the B2G ranges there are mA < 80, 80 <= mA < 100, mA >= 100 (the medians
+  1.141 / 0.849 reproduce only with these boundaries; with 80-100 inclusive / > 100: 1.138 / 0.844); the AN states the
+  boundaries. (2) "PF / Baseline >= 1 only in the group around mA = 18.4": Combined > 1 at 18.3, 18.4 (seed 18.5) and
+  18.8 (seed 19.0 group); e mu mu at 18.3-18.9 (two groups). (3) "steps at group boundaries": only 33 of the 89 PF steps
+  > 5% are at the 87 group boundaries (56 inside groups), though boundaries are over-represented (38% vs 19% of steps);
+  AN states the counts, no cause asserted. (4) The direct-MC ParticleNetPF JSON (19:05) includes the nonprompt
+  migration lnN (envelope), unlike the setup of the first pass / fail entry ("no migration nuisance yet").
+- **Interpretation stated with care:** the explanation of the worse closure (seed working point / background templates
+  in the interp window and the eps model vs the MC point's own window, WP and simulated signal) is from
+  PLAN_ParticleNet 5.1-5.5, not a dedicated study.
+- Build (section only): no errors; undefined references only to other sections. Not committed.
+- **Open:** B2G statistical tests (fitdiag, impacts, injection, GoF) with the ParticleNetPF datacards at MA30/60/90/110
+  (PLAN 6.1); feasibility verdict (user, PLAN 6.4); nonprompt migration size envelope vs TT-only (user, LOG_SystUnc);
+  abstract / Introduction / Conclusion / ChangeLog still quote Baseline and pass-only numbers (later agent); Combine
+  quantization: several MC-point medians coincide (MA30 = MA50 = 0.935e-6, MA40 = MA45 = MA105 = 1.327e-6) from the
+  rRelAcc 0.01 bisection, so the third digit is not significant (two decimals quoted).
+
 ## 2026-12-01 (ParticleNet pass / fail, interpolated 376-point grid)
 
 - **Setup** (PLAN_ParticleNet 5.5 / 6.3, option A with the Baseline seeds): method ParticleNetPF, signal source
@@ -17,11 +89,13 @@ Decisions and findings for the Results section of AN-26-267 (expected limits, Co
   0.944-1.093 (1.007), mu mu mu 0.944-1.177 (1.021); largest at MA55 (1.109 Combined, 1.177 mu mu mu) and MA40 / MA115
   mu mu mu (1.16). Baseline interpolation for reference: 0.949-1.056 Combined, 0.89-1.08 per channel.
 - **Interp PF / Baseline interp:** Combined 0.519-1.053 (median 0.694), e mu mu 0.49-1.11 (0.740), mu mu mu
-  0.52-0.95 (0.707); >= 1 only in the group around mA = 18.4 GeV (Combined 1.053, e mu mu 1.11).
+  0.52-0.95 (0.707); > 1 only at mA = 18.3, 18.4, 18.8 Combined (max 1.053; groups of seeds 18.5 and 19.0) and
+  18.3-18.9 e mu mu (max 1.11) (corrected by the an-writer recomputation).
 - **Smoothness** (neighbour steps of the Combined median): PF max 13.5%, median 2.9%, 89 steps > 5%; Baseline interp
-  max 21%, median 3.5%, 121 > 5% (steps at group boundaries, where the seed's background templates change).
+  max 21%, median 3.5%, 121 > 5%. Of the 89 PF steps > 5%, 33 fall on the 87 group boundaries (where the seed's
+  background templates change) and 56 inside groups: boundaries are over-represented (38% vs 19%) but not the only cause.
 - **vs B2G-25-013 published expected** (Combined): PF / B2G-25-013 median 0.919 for mA < 80 (0.66-1.31), 1.141 for
-  80-100 (1.165 inside the published ParticleNet window 82.5-97.5), 0.849 above 100; Baseline 2024 / B2G-25-013
+  80 <= mA < 100 (1.165 inside the published ParticleNet window 82.5-97.5), 0.849 for mA >= 100; Baseline 2024 / B2G-25-013
   medians 1.35 / 1.69 / 1.22.
 - **Plots** (`SignalRegion/python/plotLimits.py`): `brazil_{Combined,SR1E2Mu,SR3Mu}_ParticleNetPF_interp`,
   `compare_methods_interp` in `SignalRegion/plots/{AN,PW}/2024/limits/`.
@@ -31,7 +105,9 @@ Decisions and findings for the Results section of AN-26-267 (expected limits, Co
 - **Setup** (user proposal, PLAN_ParticleNet step 6): per point and channel the pass templates (method ParticleNet) and
   the fail templates (method ParticleNetFail: LR_modified < threshold, same window and working point, own adaptive
   binning) combined with combineCards (method ParticleNetPF, `SignalRegionStudy/python/combinePassFail.py`); nuisances of
-  the same name correlated between the two; no pass/fail migration nuisance yet (open, user). Local run (container
+  the same name correlated between the two; no pass/fail migration nuisance in these first numbers (the
+  ParticleNetPF JSONs were later rerun with the envelope migration lnN, LOG_SystUnc 2026-12-01; the ratios below are
+  the first run). Local run (container
   CMSSW_16_0_0), workdir `/mnt/SKNanoOutput_Run3/SignalRegionStudy/2024/HcToWAPNet_v1`; per-point JSONs
   `SignalRegionStudy/results/json/points/{ParticleNetFail,ParticleNetPF}/mc-signal/`.
 - **Expected limits (median r), ratios over the 23 points:** PF / pass-only 0.888-0.980 (median 0.952) Combined,

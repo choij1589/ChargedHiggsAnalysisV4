@@ -35,8 +35,9 @@ Updated 2026-12-01.
   pass / fail limits on the 376-point grid (condor): closure vs direct MC 0.96-1.11, / Baseline interp 0.52-1.05
   (median 0.69), / B2G-25-013 median 0.92 below 80 GeV, 1.14 at 80-100 (`LOG_Result.md` 2026-12-01). Nonprompt
   pass / fail migration lnN (envelope) (`LOG_SystUnc.md`).
-- **AN-26-267** up to date outside ParticleNet (an-writer, latest 2026-11-30: SB eemu results and GoF); the
-  `an-writer` agent and `/an-section-update` skill.
+- **AN-26-267** complete for the feasibility study (an-writer, 2026-12-01): ParticleNet interpolation and pass / fail
+  (TmpCnstrct `ssec:PNInterp`, `ssec:PNPassFail`; SystUnc `ssec:SystPN`; Result `ssec:LimitsPF`), abstract,
+  Introduction, Conclusion, ChangeLog; full build 187 pages, no undefined references. Not committed (AN repository).
 
 ## On-going
 
@@ -45,14 +46,16 @@ Updated 2026-12-01.
 
 ## Next step
 
-1. AN: ParticleNet interpolation and pass / fail via an-writer; the abstract (Baseline-only numbers).
-2. Next iteration (user, after the limits): eps_p treatment, prompt subtraction of the fake rates, DYGto2LG with a DY
+1. User: review of the AN and the open decisions below (the AN keeps them as TODOs).
+2. B2G statistical tests (fit diagnostics, impacts, signal injection, GoF) with the ParticleNetPF datacards at
+   MA30/60/90/110 (PLAN 6.1); impacts of the ParticleNet-specific nuisances (PLAN 6.3).
+3. Next iteration (user, after the limits): eps_p treatment, prompt subtraction of the fake rates, DYGto2LG with a DY
    overlap removal on the parent photon; DY in the nonprompt class, longer ParticleNet training.
 
 ## Open user decisions
 
+- Feasibility verdict (PLAN 6.4): the AN states the comparison with B2G-25-013, the verdict is a TODO.
 - Nonprompt pass / fail migration size: envelope with DY (set) or TT-only closure (`LOG_SystUnc.md`).
-
 - SB eemu: conversion SF applied to e e mu (proposal: the e e mu ZG value 0.65 +- 0.15); nonprompt / conversion
   uncertainties in its distribution tests (AN-25-154's 30% / 20% or the 2024 nuisances) (`LOG_BkgEst.md`).
 - tt cross-section reference and uncertainty (placeholder 1.044) (`LOG_SystUnc.md`, `LOG_Result.md`).

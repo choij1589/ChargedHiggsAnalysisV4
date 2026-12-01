@@ -2,6 +2,60 @@
 
 Decisions and findings for the Template construction section of AN-26-267 (signal modelling, binning, templates, mu mu mu A-candidate choice). Newest entry first.
 
+## 2026-12-01 (AN: ParticleNet interpolation and pass / fail categories, an-writer)
+
+- **AN** `Sections/TmpCnstrct.tex`: the "interpolation not done" paragraph and its TODO replaced by two subsections:
+  `ssec:PNInterp` (seeds and working points, signal efficiency model, signal shape, templates; new table
+  `tab:PNInterpEff`) and `ssec:PNPassFail` (fail category, correlation, Asimov constraint argument, fail signal 1 - eps,
+  fail binning, pass + fail yield closure). Section intro names both; the `ssec:OnZTemplates` sentence on "no uncertainty
+  specific to the score requirement" now restricted to the simulated-point signal, pointing to the two new subsections.
+  Validation paragraph: fail templates at the 23 points and pass / fail seed templates of the grid pass the checks.
+  References to `ssec:SystPN` and `ssec:LimitsPF` (written by the SystUnc / Result agents).
+- **Sources and numbers:**
+  - `SignalRegionStudy/results/json/pnet/2024/wp/interp-signal/*.json` (88 x 2): score tag v2_seeds, unscored background
+    0 everywhere; thresholds 0.483-0.877 (e mu mu), 0.601-0.826 (mu mu mu); eff_bkg 0.2000-0.2384 (e mu mu; > 0.205 only
+    for seeds 15-38 GeV, B before 8-51), 0.2000-0.2071 (mu mu mu).
+  - `results/json/pnet/2024/interp/eff_study.{txt,json}` (16:17): seeds direct / interp / edge 11/57/2, 2/6/2, 3/5/0
+    per band (both channels); seed eps 0.537-0.795 / 0.554-0.789; LOO interior rms 1.2 / 0.9 / 0.7% (e mu mu),
+    1.6 / 0.2 / 1.3% (mu mu mu), max 4.2% (mu mu mu MA55); edges 0.2-4.3% except MA15 (+17 / +9%, direct seed);
+    members max |r| 0.5 / 0.3 / 0.7%, 0.4 / 0.5 / 0.7%; smooth E(mA) chi2/ndf 2968/12, 992/10, residual rms 7.7 / 4.1%;
+    MA45 e mu mu 0.761 +- 0.003 (seed 45) vs 0.798 +- 0.003 (seed 46); d_scale rms 0.024-0.045, d_res rms 0.5-1.6%,
+    mean -0.7 to 0.0%.
+  - `configs/chain.json#particlenet.interp` (eff_unc, eff_unc_edge 0.024 / 0.043, shape_add) and
+    `configs/interpolation_uncertainties.json`: combined scale 0.042-0.054 sigma_eff, res 1.9-2.7% (hypot).
+  - `python/makeBinnedTemplates.py` (docstring, `pnet_interp_terms`, `build_interp_period_templates`),
+    `python/pnet_scores.py` set_cut, `python/combinePassFail.py`; MA64 test group param_signal JSON (local).
+  - Fail templates at the 23 points (`HcToWAPNet_v1/.../ParticleNetFail/mc-signal`): n_core 5-15, floor in 5 (e mu mu)
+    and 1 (mu mu mu) of 23, B 7-407 / 20-441; 69 validation summaries empty. `passfail.json` sum / Baseline: signal, WZ,
+    ZZ, ttZ, ttH, others 1.0000; ttW <= 1.027 (0.27 events, MA15 e mu mu); nonprompt 0.993-1.027 / 1.000-1.004; tZq
+    0.977-1.078 (< 0.6 events); conversion 0.953-1.226 (e mu mu, 17.6 vs 14.4 at MA70), up to 2.32 (mu mu mu, 1.63 vs 0.70
+    at MA90).
+  - knu1 (read-only) `/pnfs/.../SignalRegionStudy/2024/HcToWAPNet_v1/templates/<seed>/{ParticleNet,ParticleNetFail}/
+    interp-signal/2024/*/validation/summary.json`: 264 + 264, none missing, all empty. Member summaries not read (dCache
+    scan timed out).
+- **Mismatches / findings:**
+  - The 2026-12-01 "seeds of the groups" entry above and `PLAN_ParticleNet.md` 5.3 / the "Consequence" line say six MC
+    points are members (MA65, 75, 85, 95, 105, 115) and 71 seeds are not simulated points. `configs/grid.json`: seven
+    members (also MA110, seed 108, at 2 GeV) and 16 MC-point seeds, so 72 seeds are not simulated points.
+    `eff_study` already treats MA110 as a member (r +0.007 / -0.000). The AN states seven / 16.
+  - `SignalRegionStudy/docs/PORT.md` section 11 ends with "The interp-signal templates of the ParticleNet methods are
+    not ported yet (makeBinnedTemplates raises)": stale since SRS e654d4d (implemented, 376-point PF production done).
+  - Method differences from AN-25-154 (stated in the AN): PN requirement over the full 15-125 GeV range with the Baseline
+    seeds (previously 82.5-97.5 GeV, trained-point seeds, +-2.5 GeV groups); threshold-aware linear efficiency model
+    (previously quadratic through the trained points); cut-induced scale and width added in quadrature to the interp
+    terms (previously a ParticleNet resolution term replaced the Baseline one); fail category (new).
+  - `PLAN_ParticleNet.md` 5.4 still reads "a resolution nuisance if the cut narrows the peak"; the adopted treatment is
+    the quadrature on scale and res (user, 2026-12-01).
+- **Open:**
+  - Validation summaries of the 288 member points of the PN pass / fail grid on /pnfs, once dCache is back (TODO in the
+    AN; PLAN 6.1).
+  - No figure of the efficiency model or of the cut-induced shape changes vs mA exists (AN-25-154 had
+    `fig:pnet_residual_eff`, `fig:pnet_residual_res`); optional plot from `eff_study.json` (PLAN 5.2).
+  - Bin-by-bin closure figure of the PN signal templates (AN-25-154 `fig:closure_pnet`), with the open Baseline one
+    (PLAN 4.2 / 5.2).
+  - Unchanged: low post-cut statistics with the fixed 20% WP (TODO kept, PLAN 5.3 / 6.1); nonprompt pass / fail
+    migration size (user, `LOG_SystUnc.md`).
+
 ## 2026-12-01 (ParticleNet gate 5.3-5.4: user decisions, pass / fail constraint check)
 
 - **Decisions (user):** the cut-induced shape terms (d_scale rms 0.024-0.045, d_res 0.005-0.016) are added in quadrature

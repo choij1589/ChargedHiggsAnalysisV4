@@ -2,6 +2,49 @@
 
 Decisions and findings for the Systematic uncertainties section of AN-26-267: the nuisance parameters of the datacards, their sources, sizes, correlation naming and impacts. Newest entry first.
 
+## 2026-12-01 (AN: ParticleNet nuisances, an-writer)
+
+- **AN** `Sections/SystUnc.tex`: new subsection `ssec:SystPN` "Uncertainties of the ParticleNet selection" (after
+  `ssec:InterpUncSummary`, resolves its TODO on the ParticleNet interpolation nuisances) with paragraphs on the simulated
+  backgrounds (no migration term, Asimov check), the nonprompt migration (method, k values, `tab:PNMigration` with TT /
+  TT+DY / used delta, fail kappa, effect on limits), the interpolated efficiency lnN and the cut-induced shape terms; one
+  pointer sentence after the naming paragraph of the section intro. References `ssec:OnZTemplates`, `ssec:PNPassFail`,
+  `ssec:PNInterp` (created by the parallel TmpCnstrct agent; undefined in the section-only build).
+- **Sources:** `SignalRegionStudy/python/{combinePassFail.py:78-100, makeBinnedTemplates.py:345-373}` (SRS eef0eb8);
+  `configs/chain.json#particlenet.{np_migration, interp.eff_unc, interp.eff_unc_edge, interp.shape_add, bands}`;
+  `results/json/pnet/2024/interp/eff_study.{txt,json}` (16:17); `results/interpolation/closure/loo_uncertainties.json`
+  (Baseline scale / res, ceil 3 decimals: 0.036 / 0.029 / 0.030 and 0.016 / 0.022 / 0.019);
+  `ParticleNet/results/2024/np_migration{,_dy}.txt` (16:30 / 16:32); the 23 local ParticleNetPF Combined datacards of
+  `SKNanoOutput/SignalRegionStudy/2024/HcToWAPNet_v1` (np migration fail kappa SR1E2Mu 0.956-0.979, SR3Mu 0.903-0.977);
+  the MA64 interp-signal test group (`param_signal.2024.<CH>.json#particlenet`, eff lnN 1.012 / 0.973, 1.016 / 0.969).
+- **Numbers derived here:** fail-category kappa of the efficiency lnN over the 88 seeds, 1 - u eps / (1 - eps) with the
+  seed eps of `eff_study.json` (0.537-0.795 e mu mu, 0.554-0.789 mu mu mu): 0.946-0.986 (e mu mu, min at edge seed 98),
+  0.936-0.985 (mu mu mu, min at edge seed 96); enlarged interp terms hypot(Baseline, shape_add): scale 0.043-0.054
+  sigma_eff, res 1.9-2.7% (Baseline 0.029-0.036, 1.6-2.2%). Checked: the chain.json sizes follow from the result files
+  (eff_unc = ceil3(max(LOO interior rms, 0.01)); eff_unc_edge = max |LOO r| at MA75/80/95/100; np_migration = ceil2 of
+  max(TT delta, TT+DY delta)).
+- **Mismatches:**
+  - `chain.json#particlenet._doc_np_migration` still describes the TT-only closure ("TTLL + TTLJ ... results/2024/
+    np_migration.txt"), while the values are the envelope with the DY variant. Code doc only; the AN states the
+    envelope.
+  - The effect of the migration term on the limits (<= 1.1% / <= 3.9%) has no kept output file (only this log); quoted
+    with this log as source.
+  - The band in `pnet_interp_terms` is that of the member's mA, while eps is the seed's. Two members cross a band
+    boundary (`configs/grid.json`): 79.5 (seed 80, onZ) and 99.5 (seed 100, aboveZ). They get the belowZ / onZ size and
+    nuisance name (e mu mu 1.2 instead of 1.0%, mu mu mu 1.6 instead of 1.0% at 79.5; mu mu mu 1.0 instead of 1.3% at
+    99.5), and they are correlated with the neighbouring band. Effect <= 0.6% on the signal yield; not stated in the AN.
+    **Resolved in the code** (SignalRegionStudy `pnet_interp_terms`, 2026-12-01): the band is now the seed's, for the
+    efficiency lnN and the cut-induced shape terms (`shape_add`, which also followed the member). The produced grid
+    (HcToWAPNet_v1, condor 2257258) is not rerun: <= 0.6% on one lnN of two members, below the rRelAcc of 1%; a rerun
+    would need a new output tag.
+  - AN-25-154 replaced the width term of its ParticleNet interpolated templates; 2024 adds the cut-induced term in
+    quadrature (user decision); AN-25-154 had no pass / fail categories, hence no migration term.
+- **Open:**
+  - user decision: nonprompt migration size, envelope with DY (in the datacards) or TT-only closure (PLAN 6.2);
+    `%% TODO` in `ssec:SystPN`.
+  - later phase: impacts of the ParticleNet-specific nuisances on the pass / fail limits (PLAN 6.3); `%% TODO` in
+    `ssec:SystPN`.
+
 ## 2026-12-01 (ParticleNet: nonprompt pass / fail migration, efficiency interpolation)
 
 - **Nonprompt migration** (user, option (a) of PLAN_ParticleNet 6.2): MC closure of the fake-rate method on the

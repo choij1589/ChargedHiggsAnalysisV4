@@ -174,7 +174,8 @@ Research summary 2026-11-28 (paths under `docs/previous_analysis/`):
      seed's class fractions and threshold; direct value at MC-point seeds; one neighbour at the band edges (seeds 76,
      78, 96, 98). LOO (5 GeV, interior): rms 0.7-1.6%; edges 1.4-4.3%; MC members (1-2 GeV): |r| <= 0.7%.
    - 5.4 Shape: Baseline parametric shape reused; DCB of the MC signal before / after the cut (shift of x0 and
-     sigma_eff in sigma_eff units) -> a resolution nuisance if the cut narrows the peak (as the previous arm).
+     sigma_eff in sigma_eff units). Adopted (user, 2026-12-01): the cut-induced shift and width terms are added in
+     quadrature to the Baseline CMS_interp scale / resolution nuisances (the previous arm replaced the width term).
    - 5.5 Production: interp-signal templates with --method ParticleNet (seed: backgrounds with its cut; members:
      Baseline yield x eps model x Baseline shape), datacards, limits on the 376 points; closure against the direct-MC
      ParticleNet limits at the 23 MC points; comparison with the Baseline interpolated limits.
