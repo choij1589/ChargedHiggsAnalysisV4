@@ -153,4 +153,44 @@ Research summary 2026-11-28 (paths under `docs/previous_analysis/`):
 2. Dataset builder (graphs, mA assignment, classes, weights, folds) and its validation: done (v2).
 3. Local training (fixed hyperparameters), monitoring of loss / AUC per band and class: done (v2).
 4. Inference on the SR RNTuples, templates with the score (working point per grid point), limits; compare
-   with the Baseline limits and B2G-25-013.
+   with the Baseline limits and B2G-25-013: done at the 23 MC points (2026-12-01).
+5. **mA interpolation, option A (user, 2026-12-01): one ParticleNet cut per Baseline template-sharing group.**
+   The 376-point grid and its 88 groups (`SignalRegionStudy/configs/grid.json`) are the Baseline ones; every member
+   uses its seed's cut and the seed's background templates (as the Baseline backgrounds and the previous analysis'
+   ParticleNet arm). Differences from the previous arm: the networks are parametric, so every seed is scored at its
+   own mA (not only mA = 85/90/95), and the reach is the full grid 15-125.
+   Seeds: the Baseline seeds everywhere, not the simulated points as in the previous arm (user, 2026-12-01, no hybrid):
+   a +-2.5 GeV group around a simulated point spans 5-18 sigma_eff below 50 GeV (LOG_TmpCnstrct 2026-12-01).
+   - 5.1 Seed windows `ParticleNet/configs/windows_seeds.json` = the Baseline interp-signal template windows
+     (`interpolation_config.interp_window` of `polynomials.json`, per study channel; pairing by the SR3Mu rule).
+     Score the SR RNTuples at the 88 seeds (score tag `v2_seeds`, all bands; signal MC included for 5.3).
+   - 5.2 Working point per seed: LR_modified with the class fractions in the seed window, threshold at 20% of the total
+     background (as the MC points; no signal needed).
+   - 5.3 Signal efficiency model: eps(m; s) = signal of mass m in the seed-s window passing the seed-s cut. Done
+     2026-12-01 (`measPnetInterpEff.py`, `results/json/pnet/2024/interp/eff_study.{json,txt}`). A smooth E(mA) through
+     the own-WP MC efficiencies does not close below 80 GeV (chi2/ndf 2968/12 e mu mu, 992/10 mu mu mu; rms 8% / 4%):
+     the efficiency follows each seed's threshold, which sits on a few background events. Model adopted
+     (threshold-aware): eps(s) = linear interpolation in mA between the bracketing MC points of the band, each with the
+     seed's class fractions and threshold; direct value at MC-point seeds; one neighbour at the band edges (seeds 76,
+     78, 96, 98). LOO (5 GeV, interior): rms 0.7-1.6%; edges 1.4-4.3%; MC members (1-2 GeV): |r| <= 0.7%.
+   - 5.4 Shape: Baseline parametric shape reused; DCB of the MC signal before / after the cut (shift of x0 and
+     sigma_eff in sigma_eff units) -> a resolution nuisance if the cut narrows the peak (as the previous arm).
+   - 5.5 Production: interp-signal templates with --method ParticleNet (seed: backgrounds with its cut; members:
+     Baseline yield x eps model x Baseline shape), datacards, limits on the 376 points; closure against the direct-MC
+     ParticleNet limits at the 23 MC points; comparison with the Baseline interpolated limits.
+   Gate (user) after 5.3-5.4: the eps model, the closures and the nuisance sizes, before 5.5.
+   Limits of 5.5 on condor (user, 2026-12-01); KNU dCache outage until ~2026-12-07 (LOG_Computing): test the read
+   access of the job inputs first.
+6. **Pass / fail categories (user proposal, 2026-12-01).** Per mass point and channel two templates in the same window:
+   pass (LR_modified >= threshold, the current ParticleNet templates) and fail (the complement, NaN = no score counted
+   as fail), fitted together. The fail category is background-dominated and constrains the background normalizations
+   (nuisances correlated between the two), and it keeps the signal that fails the cut. Pass + fail = the Baseline
+   selection event by event: closure check of the yields per process.
+   - 6.1 Mechanics at the 23 MC points: PNetSource cut region pass / fail; template method ParticleNetFail (inverted
+     cut, own adaptive binning); method ParticleNetPF = combineCards of the pass and fail datacards per channel and
+     Combined; limits; compare with ParticleNet (pass only) and Baseline.
+   - 6.2 Migration nuisances (open, user): the fit transfers the fail-region constraints to the pass region only through
+     the modelled pass fraction; a yield-conserving pass/fail migration (anti-correlated lnN) per background class
+     (nonprompt, diboson, ttX, conversion/others) and signal, sized from data/prediction pass fractions where available
+     (nonprompt: the LNT sideband, P5) or a fixed value.
+   - 6.3 Interpolated grid: members' fail signal = Baseline yield x (1 - eps) with the same eps model (5.3).

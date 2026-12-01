@@ -2,6 +2,36 @@
 
 Decisions and findings for the Template construction section of AN-26-267 (signal modelling, binning, templates, mu mu mu A-candidate choice). Newest entry first.
 
+## 2026-12-01 (ParticleNet interpolation: seed working points and efficiency model, gate 5.3-5.4)
+
+- **Seed scores** `v2_seeds` (88 seeds, 87 files, local `/mnt/SKNanoOutput_Run3/ParticleNet/2024/scores/v2_seeds`), **seed
+  working points** `SignalRegionStudy/results/json/pnet/2024/wp/interp-signal/<seed>.json`: no unscored background event
+  in any window; eff_bkg 0.200-0.238 (above 0.205 only at e mu mu seeds 15-38 GeV with B = 8-51 events and SR3Mu 20.5,
+  25.5, 29: granular nonprompt weights, as at MC MA15 / MA30).
+- **Efficiency** (`measPnetInterpEff.py`, `eff_study.{json,txt}`): the smooth E(mA) model of the plan fails below 80 GeV
+  (chi2/ndf 2968/12 e mu mu, 992/10 mu mu mu; LOO rms 8% / 6%, max -22% at e mu mu MA15): the MC efficiency scatter is the
+  threshold's, not statistics (same MC signal under neighbouring seed cuts: MA45 0.761 / 0.798 at seeds 45 / 46).
+  Adopted the threshold-aware model (PLAN 5.3): LOO interior rms e mu mu 1.2 / 0.9 / 0.7%, mu mu mu 1.6 / 0.2 / 1.3%
+  (belowZ / onZ / aboveZ; max |r| 4.2% at mu mu mu MA55); band-edge extrapolation over 5 GeV 1.4-4.3% (MA15 +17% / +9%
+  is not used: MA15 is a direct seed); MC points that are members (MA65, 75, 85, 95, 105, 115 at 1-2 GeV): |r| <= 0.7%.
+  Seeds: 16 direct, 68 interpolated, 4 edge (76, 78 from MA75; 96, 98 from MA95).
+- **Shape after the cut** (DCB in the seed window, production pairs): d_res rms 0.5-1.6%, mean -0.7 to 0%; d_scale rms
+  0.024-0.045 sigma_eff (max 0.085, mu mu mu MA120). Baseline CMS_interp scale 0.029-0.036, res 0.016-0.022.
+- **Open (user gate):** CMS_interp_eff_pnet sizes; whether d_scale / d_res enlarge the Baseline scale / res terms.
+
+## 2026-12-01 (ParticleNet interpolation: seeds of the groups)
+
+- **Decision (user):** the ParticleNet groups use the Baseline seeds of `SignalRegionStudy/configs/grid.json` (88 seeds,
+  members at most 1.74 sigma_eff from their seed) over the whole range 15-125 GeV; no hybrid.
+- **Difference from AN-25-154:** there the ParticleNet seeds were the simulated (trained) points mA = 85, 90, 95, each with a
+  +-2.5 GeV group, and the member efficiency came from a quadratic fit in mA through the trained points. With
+  simulated-point seeds over 15-125, 2.5 GeV is 17.7 / 8.6 / 4.8 / 3.2 / 2.3 / 1.6 sigma_eff at mA = 15 / 30 / 50 / 70 / 90 /
+  120 (`ParticleNet/configs/windows_seeds.json`): below ~50 GeV the members fall outside the seed window (half-width 10
+  sigma_eff = 1.4 GeV at 15) and a network scored at the seed mA would reject their signal.
+- **Consequence:** 71 of the 88 seeds are not simulated points; their cut is set on the backgrounds (no signal needed),
+  their signal efficiency is interpolated from the 23 MC points (PLAN_ParticleNet 5.3), and the six MC points that are
+  members (MA65, 75, 85, 95, 105, 115) test it directly.
+
 ## 2026-12-01 (AN: templates with the ParticleNet selection, an-writer)
 
 - **AN** `Sections/TmpCnstrct.tex`: section intro now names both template sets; `ssec:OnZTemplates` retitled "Templates

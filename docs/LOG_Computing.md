@@ -2,6 +2,16 @@
 
 Decisions and findings about the computing setup (KNU, SKNano, storage). Newest entry first. Each entry: date, what was decided or found, why, and where it is implemented.
 
+## 2026-12-01 (T3_KR_KNU dCache disk failure)
+
+- KNU operations notice (2026-12-01): a disk failure on one dCache storage server. Some files on it cannot be read over
+  XRootD or NFS (jobs fail with access errors or timeouts); new writes go to the other servers. Recovery expected around
+  2026-12-07; failed jobs are to be resubmitted after the recovery notice.
+- Our state: no condor jobs on knu, knu1, knu2 (checked 2026-12-01). The ParticleNet interpolation (seed scoring, seed
+  working points, efficiency study) runs locally on `/mnt/SKNanoOutput_Run3` and is not affected.
+- Until the recovery notice: no KNU job that reads `/pnfs` (RNTuples, skims, SKNanoOutput); if one is needed, first test
+  the read access of its input files.
+
 ## 2026-12-01 (ParticleNet score friends on /pnfs)
 
 - Score friends `v2_belowZ_onZ` and `v2_aboveZ` (87 ROOT + 87 JSON each, 4.8 GB) copied from the local
@@ -9,8 +19,8 @@ Decisions and findings about the computing setup (KNU, SKNano, storage). Newest 
   ssh into `xrdcp --posc -` on knu1, no overwrite); sizes verified file by file. SignalRegionStudy `chain.json
   particlenet.scores.base` points there, so KNU jobs read them without overrides. `scores/v2_train` (Train trees of
   TTLL / TTLJ / DY, P5 data check only) stays local.
-- A one-file test of the stream copy left `/pnfs/.../SKNanoOutput/ParticleNet/2024/scores/test_copy/` (one 2.6 kB JSON);
-  removal needs the user's approval.
+- A one-file test of the stream copy left `/pnfs/.../SKNanoOutput/ParticleNet/2024/scores/test_copy/` (one 2.6 kB JSON),
+  removed with the user's approval (xrdfs rm, rmdir; 2026-12-01).
 
 ## 2026-12-01 (SR production with the ParticleNet object fields)
 

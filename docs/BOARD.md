@@ -28,19 +28,24 @@ Updated 2026-11-30.
   (bit-identical, TriLepton CPU x0.38) (`PLAN_Optimization.md`).
 - **5, 6.4** ParticleNet v2 (3 mA bands x 5 folds, test AUC 0.81-0.85), offline scoring (friend RNTuples), fixed 20%
   background WP: Combined expected limits / Baseline 0.56-0.85 for all 23 points MA15-125, / B2G-25-013 0.62-1.18
-  (`LOG_Result.md` 2026-12-01, SignalRegionStudy `docs/PORT.md` section 11).
+  (`LOG_Result.md` 2026-12-01, SignalRegionStudy `docs/PORT.md` section 11). Pass / fail categories (user
+  proposal): Combined / pass-only 0.89-0.98, / Baseline 0.55-0.76 at the 23 points (`LOG_Result.md`).
+- **ParticleNet interpolation (option A, Baseline seeds)** steps 5.1-5.4: seed scores and working points (88),
+  threshold-aware efficiency model (LOO 0.2-1.6% rms, members <= 0.7%) (`LOG_TmpCnstrct.md`, `PLAN_ParticleNet.md`).
 - **AN-26-267** up to date outside ParticleNet (an-writer, latest 2026-11-30: SB eemu results and GoF); the
   `an-writer` agent and `/an-section-update` skill.
 
 ## On-going
 
-- Nothing running.
+- User gate of the ParticleNet interpolation (PLAN_ParticleNet 5.3-5.4): CMS_interp_eff_pnet sizes, shape terms.
+- KNU dCache disk failure until ~2026-12-07 (`LOG_Computing.md`): test input reads before condor jobs.
 
 ## Next step
 
-1. AN: ParticleNet subsections (networks, scoring, WP, limits) via an-writer.
-2. ParticleNet follow-ups: P5 data check (loose-not-tight data vs nonprompt MC scores); low post-cut background
-   statistics below 100 GeV (floor binning, shape -> lnN); copy the score friends to /pnfs for KNU runs.
+1. ParticleNet 5.5: interp-signal templates (pass, and fail if adopted), datacards and limits on the 376 points on
+   condor (user); copy `v2_seeds` and the templates' inputs to /pnfs.
+2. Pass / fail: migration nuisances (user decision, PLAN_ParticleNet 6.2).
+3. AN: ParticleNet interpolation and pass / fail via an-writer.
 3. Next iteration (user, after the limits): eps_p treatment, prompt subtraction of the fake rates, DYGto2LG with a DY
    overlap removal on the parent photon.
 

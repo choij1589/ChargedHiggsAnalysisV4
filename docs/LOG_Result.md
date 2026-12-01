@@ -2,6 +2,22 @@
 
 Decisions and findings for the Results section of AN-26-267 (expected limits, Combine diagnostics). Newest entry first.
 
+## 2026-12-01 (ParticleNet pass / fail categories, MA15-125)
+
+- **Setup** (user proposal, PLAN_ParticleNet step 6): per point and channel the pass templates (method ParticleNet) and
+  the fail templates (method ParticleNetFail: LR_modified < threshold, same window and working point, own adaptive
+  binning) combined with combineCards (method ParticleNetPF, `SignalRegionStudy/python/combinePassFail.py`); nuisances of
+  the same name correlated between the two; no pass/fail migration nuisance yet (open, user). Local run (container
+  CMSSW_16_0_0), workdir `/mnt/SKNanoOutput_Run3/SignalRegionStudy/2024/HcToWAPNet_v1`; per-point JSONs
+  `SignalRegionStudy/results/json/points/{ParticleNetFail,ParticleNetPF}/mc-signal/`.
+- **Expected limits (median r), ratios over the 23 points:** PF / pass-only 0.888-0.980 (median 0.952) Combined,
+  0.755-0.976 e mu mu (largest gain at MA15), 0.917-0.982 mu mu mu; PF / Baseline 0.551-0.764 (median 0.668) Combined,
+  0.560-0.893 e mu mu, 0.594-0.811 mu mu mu. MA90 Combined: Baseline 1.164, pass 0.734, fail 2.797, PF 0.695.
+- **Yield closure** (`passfail.json` per point, vs the HcToWABTagEff_v3 Baseline templates): pass + fail = Baseline to
+  < 0.1% for signal, WZ, ZZ, ttZ, ttH, others; differences only in processes with negative-weight events (conversion up to
+  +23% at MA70 e mu mu and 1.63 vs 0.70 events at MA90 mu mu mu; tZq <= 7% on < 2 events; nonprompt <= 2.7% at MA20 e mu mu):
+  the per-bin zero handling acts on pass and fail separately.
+
 ## 2026-12-01 (AN: ParticleNet limits, comparison with B2G-25-013, scope texts, an-writer)
 
 - **AN** `Sections/Result.tex`: intro names both template sets; new `ssec:LimitsPN` with `tab:ExpLimitsPN` (Combined median,
