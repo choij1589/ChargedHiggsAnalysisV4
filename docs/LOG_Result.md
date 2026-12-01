@@ -2,6 +2,21 @@
 
 Decisions and findings for the Results section of AN-26-267 (expected limits, Combine diagnostics). Newest entry first.
 
+## 2026-12-01 (ParticleNet expected limits, first pass MA15-95)
+
+- **Setup:** networks v2 belowZ/onZ (5 folds), friend scores `v2_belowZ_onZ` on the production
+  `Run1E2Mu_Run3Mu_SRTree_RunSyst_BTagEffHists_HcToWAObj`; LR_modified cut at the fixed 20% background working
+  point (user, 2026-12-01; P12), then the Baseline templates / datacards / AsymptoticLimits (SignalRegionStudy
+  docs/PORT.md section 11). Source: `SignalRegionStudy/results/json/pnet/2024/summary.json`, per-point
+  `results/json/points/ParticleNet/mc-signal/<mp>.json`.
+- **Result:** Combined expected B_sig limit, ParticleNet / Baseline = 0.56-0.85 (median 0.70; MA15 0.85, MA50 0.56,
+  MA60 0.77: 1.444e-6 vs 1.870e-6). Versus B2G-25-013 published expected: 0.62-1.06 for MA15-80, 1.14-1.18 for MA85-95.
+  eps_B 0.200-0.227, eps_S 0.54-0.76 per channel.
+- **Finding:** low post-cut background statistics: floor binning fallback (n_core 5) in most channel-points, min
+  n_eff per bin 2-14, conversion (and at low mA nonprompt, tZq) shapes -> lnN. Open: whether this is acceptable or the
+  WP / binning need revisiting (user keeps the 20% WP).
+- **Pending:** aboveZ (MA100-125) after its training; AN subsection later.
+
 ## 2026-12-01 (AN: SB eemu GoF with the full shape systematics; redundancy fixes, an-writer)
 
 - **Result.tex** (`ssec:Impacts`, SB eemu GoF): model description rewritten (templates from the `SB_2E1MU_<lane>` RNTuples
