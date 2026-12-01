@@ -23,6 +23,10 @@ Outputs: SignalRegion/plots/<AN|PW>/2024/limits/
   ParticleNet (limits.2024[.ch].Asymptotic.ParticleNet.json, direct-MC points, fixed 20% background WP):
   brazil_{Combined,SR1E2Mu,SR3Mu}_ParticleNet   as brazil_*
   compare_methods                  ParticleNet Combined (median + bands), Baseline median, B2G-25-013 expected
+  ParticleNet pass + fail (ParticleNetPF; limits.2024[.ch].Asymptotic.ParticleNetPF[.interp-signal].json):
+  brazil_{Combined,SR1E2Mu,SR3Mu}_ParticleNetPF_interp   fine grid (376 points) with the simulated points' medians
+  compare_methods_interp           fine grid: ParticleNetPF Combined (median + bands), Baseline median,
+                                   B2G-25-013 expected
 """
 import argparse
 import json
@@ -61,10 +65,10 @@ def load_2024(channel, method="Baseline"):
     return out
 
 
-def load_2024_interp(channel):
+def load_2024_interp(channel, method="Baseline"):
     """Fine-grid limits (interp-signal): {mA: quantiles}, keys MHc130_MA<x>[p<y>]."""
     suffix = "" if channel == "Combined" else f".{channel}"
-    with open(LIM / f"limits.{common.ERA}{suffix}.Asymptotic.Baseline.interp-signal.json") as f:
+    with open(LIM / f"limits.{common.ERA}{suffix}.Asymptotic.{method}.interp-signal.json") as f:
         raw = json.load(f)
     out = {}
     for key, rec in raw.items():
@@ -210,6 +214,32 @@ def main():
                vlines=list(PNET_WINDOW), vlineColor="#000000", vlineStyle=ROOT.kDashed, vlineWidth=1)
     c = plotter.GraphCanvas(items, cfg, style=a.style).draw()
     common.save(c, a.style, "limits", "compare_methods")
+
+    # (e) ParticleNet pass + fail, fine grid
+    for ch in ("Combined", "SR1E2Mu", "SR3Mu"):
+        pf, pfmc = load_2024_interp(ch, "ParticleNetPF"), load_2024(ch, "ParticleNetPF")
+        mk = ROOT.TGraph(len(pfmc))
+        for i, m in enumerate(sorted(pfmc)):
+            mk.SetPoint(i, m, SCALE * pfmc[m]["exp0"])
+        items = brazil_items(pf) + [{"obj": mk, "kind": "markers", "color": "#000000", "marker": ROOT.kFullCircle,
+                                     "size": 0.8, "label": "Simulated m_{A}"}]
+        cfg = dict(LAYOUT, caption=TOP_TEXT + [CH_LABEL[ch], "ParticleNet pass + fail"],
+                   legend=(0.58, 0.65, 0.93, 0.86), legend_order=[2, 1, 0, 3])
+        c = plotter.GraphCanvas(items, cfg, style=a.style).draw()
+        common.save(c, a.style, "limits", f"brazil_{ch}_ParticleNetPF_interp")
+    pf = load_2024_interp("Combined", "ParticleNetPF")
+    gbi = ROOT.TGraph(len(fine))
+    for i, m in enumerate(sorted(fine)):
+        gbi.SetPoint(i, m, SCALE * fine[m]["exp0"])
+    items = brazil_items(pf, "ParticleNet (2024)")
+    items.append({"obj": gbi, "kind": "line", "color": plotter.PALETTE_LONG[0], "width": 2,
+                  "label": "Baseline (2024)"})
+    items.append({"obj": gprev, "kind": "line", "color": plotter.PALETTE_LONG[2], "width": 3,
+                  "label": "B2G-25-013 expected"})
+    cfg = dict(LAYOUT, caption=TOP_TEXT + [CH_LABEL["Combined"]], legend=(0.58, 0.61, 0.93, 0.86),
+               legend_order=[2, 1, 0, 3, 4])
+    c = plotter.GraphCanvas(items, cfg, style=a.style).draw()
+    common.save(c, a.style, "limits", "compare_methods_interp")
 
     # comparison table
     lines = ["# Expected 95% CL upper limits on B_sig at mH+ = 130 GeV (median, Asimov).",

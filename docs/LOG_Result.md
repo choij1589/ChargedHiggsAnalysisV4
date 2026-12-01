@@ -2,6 +2,30 @@
 
 Decisions and findings for the Results section of AN-26-267 (expected limits, Combine diagnostics). Newest entry first.
 
+## 2026-12-01 (ParticleNet pass / fail, interpolated 376-point grid)
+
+- **Setup** (PLAN_ParticleNet 5.5 / 6.3, option A with the Baseline seeds): method ParticleNetPF, signal source
+  interp-signal; each seed's backgrounds with its own working point (pass and fail), members' signal = Baseline
+  parametric shape x Baseline yield x eps (pass) or (1 - eps) (fail) with the threshold-aware eps model,
+  CMS_B2G25013_interp_eff_pnet_* lnN, scale / resolution = hypot(Baseline, cut-induced) (`LOG_TmpCnstrct.md`,
+  `LOG_SystUnc.md`), nonprompt migration lnN (envelope). Condor cluster 2257258 (87 groups, all return 0) + the MA64
+  test group; inputs from the KNU re-copy (`LOG_Computing.md`). Per-point JSONs
+  `SignalRegionStudy/results/json/points/ParticleNetPF/interp-signal/` (376), merged
+  `results/json/BR/2024/limits.2024[.SR1E2Mu|.SR3Mu].Asymptotic.ParticleNetPF.interp-signal.json` (376/376) and the
+  direct-MC `...ParticleNetPF.json` (23/23).
+- **Closure (median r, interp / direct MC at the 23 simulated points):** Combined 0.964-1.109 (median 1.015), e mu mu
+  0.944-1.093 (1.007), mu mu mu 0.944-1.177 (1.021); largest at MA55 (1.109 Combined, 1.177 mu mu mu) and MA40 / MA115
+  mu mu mu (1.16). Baseline interpolation for reference: 0.949-1.056 Combined, 0.89-1.08 per channel.
+- **Interp PF / Baseline interp:** Combined 0.519-1.053 (median 0.694), e mu mu 0.49-1.11 (0.740), mu mu mu
+  0.52-0.95 (0.707); >= 1 only in the group around mA = 18.4 GeV (Combined 1.053, e mu mu 1.11).
+- **Smoothness** (neighbour steps of the Combined median): PF max 13.5%, median 2.9%, 89 steps > 5%; Baseline interp
+  max 21%, median 3.5%, 121 > 5% (steps at group boundaries, where the seed's background templates change).
+- **vs B2G-25-013 published expected** (Combined): PF / B2G-25-013 median 0.919 for mA < 80 (0.66-1.31), 1.141 for
+  80-100 (1.165 inside the published ParticleNet window 82.5-97.5), 0.849 above 100; Baseline 2024 / B2G-25-013
+  medians 1.35 / 1.69 / 1.22.
+- **Plots** (`SignalRegion/python/plotLimits.py`): `brazil_{Combined,SR1E2Mu,SR3Mu}_ParticleNetPF_interp`,
+  `compare_methods_interp` in `SignalRegion/plots/{AN,PW}/2024/limits/`.
+
 ## 2026-12-01 (ParticleNet pass / fail categories, MA15-125)
 
 - **Setup** (user proposal, PLAN_ParticleNet step 6): per point and channel the pass templates (method ParticleNet) and

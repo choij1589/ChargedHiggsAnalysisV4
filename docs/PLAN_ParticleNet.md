@@ -181,6 +181,9 @@ Research summary 2026-11-28 (paths under `docs/previous_analysis/`):
    Gate (user) after 5.3-5.4: the eps model, the closures and the nuisance sizes, before 5.5.
    Limits of 5.5 on condor (user, 2026-12-01); KNU dCache outage until ~2026-12-07 (LOG_Computing): test the read
    access of the job inputs first.
+   **5.5 done 2026-12-01 with method ParticleNetPF (6.3)**: condor 2257258, 87 groups + MA64 test, 376/376 points;
+   closure interp / direct-MC at the 23 points 0.964-1.109 Combined (median 1.015); interp PF / Baseline interp
+   0.52-1.05 (median 0.694) (LOG_Result 2026-12-01). The pass-only (--method ParticleNet) grid was not produced.
 6. **Pass / fail categories (user proposal, 2026-12-01).** Per mass point and channel two templates in the same window:
    pass (LR_modified >= threshold, the current ParticleNet templates) and fail (the complement, NaN = no score counted
    as fail), fitted together. The fail category is background-dominated and constrains the background normalizations
@@ -193,4 +196,5 @@ Research summary 2026-11-28 (paths under `docs/previous_analysis/`):
      prior; the cut acts as an event selection, user 2026-12-01). Nonprompt (option (a), user): MC closure of the
      fake-rate pass fraction (checkNonpromptMigration.py), lnN CMS_B2G25013_PNet_np_migration_<channel> anti-correlated
      between pass and fail; limits change <= 1.1% (TT closure) / <= 3.9% (envelope with DY) (LOG_SystUnc 2026-12-01).
-   - 6.3 Interpolated grid: members' fail signal = Baseline yield x (1 - eps) with the same eps model (5.3).
+   - 6.3 Interpolated grid: members' fail signal = Baseline yield x (1 - eps) with the same eps model (5.3). Done with
+     5.5 (above).

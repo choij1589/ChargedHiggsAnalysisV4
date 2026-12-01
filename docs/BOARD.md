@@ -2,7 +2,7 @@
 
 Feasibility study of B2G-25-013 with the **2024 data set alone** (NanoAODv15, RNTuple, SKNano 2.0 at KNU). Decisions
 and their reasons are in `docs/LOG_<Section>.md`, plans in `docs/PLAN_<Milestone>.md`; this board only tracks state.
-Updated 2026-11-30.
+Updated 2026-12-01.
 
 ## Done
 
@@ -30,26 +30,28 @@ Updated 2026-11-30.
   background WP: Combined expected limits / Baseline 0.56-0.85 for all 23 points MA15-125, / B2G-25-013 0.62-1.18
   (`LOG_Result.md` 2026-12-01, SignalRegionStudy `docs/PORT.md` section 11). Pass / fail categories (user
   proposal): Combined / pass-only 0.89-0.98, / Baseline 0.55-0.76 at the 23 points (`LOG_Result.md`).
-- **ParticleNet interpolation (option A, Baseline seeds)** steps 5.1-5.4: seed scores and working points (88),
-  threshold-aware efficiency model (LOO 0.2-1.6% rms, members <= 0.7%) (`LOG_TmpCnstrct.md`, `PLAN_ParticleNet.md`).
+- **ParticleNet interpolation (option A, Baseline seeds)** steps 5.1-5.5: seed scores and working points (88),
+  threshold-aware efficiency model (LOO 0.2-1.6% rms, members <= 0.7%) (`LOG_TmpCnstrct.md`, `PLAN_ParticleNet.md`);
+  pass / fail limits on the 376-point grid (condor): closure vs direct MC 0.96-1.11, / Baseline interp 0.52-1.05
+  (median 0.69), / B2G-25-013 median 0.92 below 80 GeV, 1.14 at 80-100 (`LOG_Result.md` 2026-12-01). Nonprompt
+  pass / fail migration lnN (envelope) (`LOG_SystUnc.md`).
 - **AN-26-267** up to date outside ParticleNet (an-writer, latest 2026-11-30: SB eemu results and GoF); the
   `an-writer` agent and `/an-section-update` skill.
 
 ## On-going
 
-- User gate of the ParticleNet interpolation (PLAN_ParticleNet 5.3-5.4): CMS_interp_eff_pnet sizes, shape terms.
-- KNU dCache disk failure until ~2026-12-07 (`LOG_Computing.md`): test input reads before condor jobs.
+- KNU dCache disk failure until ~2026-12-07 (`LOG_Computing.md`): jobs read the re-copied inputs
+  (`SKNanoOutput/TriLepton_KNUrecopy`).
 
 ## Next step
 
-1. ParticleNet 5.5: interp-signal templates (pass, and fail if adopted), datacards and limits on the 376 points on
-   condor (user); copy `v2_seeds` and the templates' inputs to /pnfs.
-2. Pass / fail: migration nuisances (user decision, PLAN_ParticleNet 6.2).
-3. AN: ParticleNet interpolation and pass / fail via an-writer.
-3. Next iteration (user, after the limits): eps_p treatment, prompt subtraction of the fake rates, DYGto2LG with a DY
-   overlap removal on the parent photon.
+1. AN: ParticleNet interpolation and pass / fail via an-writer; the abstract (Baseline-only numbers).
+2. Next iteration (user, after the limits): eps_p treatment, prompt subtraction of the fake rates, DYGto2LG with a DY
+   overlap removal on the parent photon; DY in the nonprompt class, longer ParticleNet training.
 
 ## Open user decisions
+
+- Nonprompt pass / fail migration size: envelope with DY (set) or TT-only closure (`LOG_SystUnc.md`).
 
 - SB eemu: conversion SF applied to e e mu (proposal: the e e mu ZG value 0.65 +- 0.15); nonprompt / conversion
   uncertainties in its distribution tests (AN-25-154's 30% / 20% or the 2024 nuisances) (`LOG_BkgEst.md`).
