@@ -78,9 +78,9 @@ Research summary 2026-11-28 (paths under `docs/previous_analysis/`):
   events dropped, which also removed the NLO negative generator weights of DY and doubled its share).
   Loose-not-tight with N_b >= 1, fake-rate weighted; the weighted CE handles negative weights, DisCo uses |w|. 247k
   events (Sigma w 1082); per band 155k / 80k / 69k. If the statistics turn out short (KS train vs test), the user
-  provides TTLL systematic-variation samples (2024 KNU has the nominal TTLL only). Check after training: score
-  distributions of MC vs data loose-not-tight (the data sideband, 2529 e mu mu / 2689 mu mu mu events, is too small
-  for training).
+  provides TTLL systematic-variation samples (2024 KNU has the nominal TTLL only). Data check done (2026-12-01,
+  `LOG_BkgEst.md`): loose-not-tight data vs TTLL alone disagree in SR3Mu at mA >= 80 (19 of 46 KS p < 0.05), agree with
+  TTLL + TTLJ + DY 2J (5 of 46; DY 30-60% of the mu mu mu sideband on and above the Z); DY fakes pass the WP more often.
 - **P6 diboson: genuine b-tagged WZ + ZZ plus zero-b WZ / ZZ with rank-based b-jet promotion, capped at 3 promoted
   per genuine event** (user, 2026-11-30; replaced "genuine only, no promotion" of 2026-11-28). AN-25-154 method,
   `python/promotion.py`, tables per sample and channel from the 2024 genuine events, nJets and (pT, |eta|)

@@ -2,6 +2,24 @@
 
 Decisions and findings for the Background estimation section of AN-26-267. Newest entry first.
 
+## 2026-12-01 (ParticleNet P5 data check: nonprompt scores in loose-not-tight data)
+
+- **Check** (`ParticleNet/python/plotDataCheck.py`; `ParticleNet/results/2024/datacheck.{txt,json}`, plots
+  `ParticleNet/plots/AN/2024/datacheck/LR_<mp>`): LR_modified (class fractions and WP of
+  `SignalRegionStudy/results/json/pnet/2024/wp/<mp>.json`) of the SR loose-not-tight data (`SR_<CH>_Nonprompt`, weight =
+  fake-rate weight) vs the loose-not-tight N_b >= 1 MC (Train trees, weight_genpu x weight_fake, each event scored by
+  the network of its test fold, scores `scores/v2_train`), per mass point (events in the template window) and channel.
+- **TTLL alone** (the nonprompt training class, P5): 19 of 46 channel-points with KS p < 0.05, all in SR3Mu at mA >= 80
+  and both channels around mA 45-80; data pass the WP more often (fraction 0.12-0.20 vs 0.07-0.19, mean +0.032).
+- **TTLL + TTLJ + DY 2J:** yields agree with the data (Sigma w data / MC 0.8-1.25 per window without any normalization;
+  fake rates closing), shapes agree: 5 of 46 with p < 0.05 (MA45 both channels, MA50 and MA55 SR3Mu, MA100 SR1E2Mu),
+  median p 0.42; pass fraction data - MC +0.030 (range -0.04 to +0.18). DY is 30-60% of the mu mu mu loose-not-tight
+  yield in the windows at mA >= 80 (TTLL 0.40-0.70), TTLJ negligible.
+- **Conclusion:** the data sideband is modelled once DY fakes are included; the network, trained on TTLL fakes only (user
+  2026-11-30), treats the DY fakes as less nonprompt-like, so they pass the WP more often. No bias in the limits: the
+  nonprompt template and its efficiency after the cut come from the data sideband. Possible gain: DY 2J in the
+  nonprompt class for the mu mu mu channel on and above the Z (user decision, next iteration).
+
 ## 2026-11-30 (ttZ CR renamed SB eemu, user; first e e mu results in the AN, an-writer)
 
 - **Decided (user, 2026-11-30):** the e e mu "ttZ CR" is renamed the **e e mu sideband, SB eemu** (TeX `SB$_{\Pe\Pe\Pgm}$`): it is nonprompt-dominated (57%), not ttZ-enriched (18%). Role unchanged: final validation of the background model and measurement region of the B2G blinded GoF. Selection unchanged (SKNano be6e21f `TriLepton.cc:718` inReg[kTTZ]); the analyzer follows in SKNano 1114328 (region SB, `SB_2E1MU_<lane>` RNTuples with SRTree + RunSyst; the be6e21f outputs keep `2E1MU/TTZ`).
