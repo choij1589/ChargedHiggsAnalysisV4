@@ -2,6 +2,16 @@
 
 Decisions and findings about the computing setup (KNU, SKNano, storage). Newest entry first. Each entry: date, what was decided or found, why, and where it is implemented.
 
+## 2026-12-01 (ParticleNet score friends on /pnfs)
+
+- Score friends `v2_belowZ_onZ` and `v2_aboveZ` (87 ROOT + 87 JSON each, 4.8 GB) copied from the local
+  `/mnt/SKNanoOutput_Run3/ParticleNet/2024/scores/` to `/pnfs/.../SKNanoOutput/ParticleNet/2024/scores/<tag>/` (stream over
+  ssh into `xrdcp --posc -` on knu1, no overwrite); sizes verified file by file. SignalRegionStudy `chain.json
+  particlenet.scores.base` points there, so KNU jobs read them without overrides. `scores/v2_train` (Train trees of
+  TTLL / TTLJ / DY, P5 data check only) stays local.
+- A one-file test of the stream copy left `/pnfs/.../SKNanoOutput/ParticleNet/2024/scores/test_copy/` (one 2.6 kB JSON);
+  removal needs the user's approval.
+
 ## 2026-12-01 (SR production with the ParticleNet object fields)
 
 - `KNU/hcto_prod/submit_srobj.sh` (user: "prepare the trees"; P9 offline scoring kept): SKNano 1114328, flags of the final
