@@ -20,6 +20,9 @@ Outputs: SignalRegion/plots/<AN|PW>/2024/limits/
                                    simulated points' medians as markers
   compare_B2G25013_interp          fine-grid 2024 Combined with the B2G-25-013 published expected curve
   comparison.txt                   mA, 2024 expected, B2G-25-013 expected at the same mA, ratio
+  ParticleNet (limits.2024[.ch].Asymptotic.ParticleNet.json, direct-MC points, fixed 20% background WP):
+  brazil_{Combined,SR1E2Mu,SR3Mu}_ParticleNet   as brazil_*
+  compare_methods                  ParticleNet Combined (median + bands), Baseline median, B2G-25-013 expected
 """
 import argparse
 import json
@@ -43,9 +46,9 @@ LAYOUT = {"xTitle": MA_TITLE, "yTitle": Y_TITLE, "xRange": (15, 125), "logy": Fa
           "captionPos": (0.19, 0.765), "captionSize": 0.036, "legend_text": 0.033, "textSize": 0.027}
 
 
-def load_2024(channel):
+def load_2024(channel, method="Baseline"):
     suffix = "" if channel == "Combined" else f".{channel}"
-    with open(LIM / f"limits.{common.ERA}{suffix}.Asymptotic.Baseline.json") as f:
+    with open(LIM / f"limits.{common.ERA}{suffix}.Asymptotic.{method}.json") as f:
         raw = json.load(f)
     out = {}
     for mp in (common.masspoint(m) for m in common.GRID_MA):
@@ -186,6 +189,27 @@ def main():
                captionSize=0.034, legend=(0.56, 0.69, 0.93, 0.86), legend_header="Median expected")
     c = plotter.GraphCanvas(items, cfg, style=a.style).draw()
     common.save(c, a.style, "limits", "channels")
+
+    # (d) ParticleNet: Brazil plots per channel, and the methods compared
+    pnet = {ch: load_2024(ch, "ParticleNet") for ch in ("Combined", "SR1E2Mu", "SR3Mu")}
+    for ch, lim in pnet.items():
+        cfg = dict(LAYOUT, caption=TOP_TEXT + [CH_LABEL[ch], "ParticleNet"], legend=(0.58, 0.69, 0.93, 0.86),
+                   legend_order=[2, 1, 0])
+        c = plotter.GraphCanvas(brazil_items(lim), cfg, style=a.style).draw()
+        common.save(c, a.style, "limits", f"brazil_{ch}_ParticleNet")
+    gbase = ROOT.TGraph(len(lims["Combined"]))
+    for i, m in enumerate(sorted(lims["Combined"])):
+        gbase.SetPoint(i, m, SCALE * lims["Combined"][m]["exp0"])
+    items = brazil_items(pnet["Combined"], "ParticleNet (2024)")
+    items.append({"obj": gbase, "kind": "line", "color": plotter.PALETTE_LONG[0], "width": 3,
+                  "label": "Baseline (2024)"})
+    items.append({"obj": gprev, "kind": "line", "color": plotter.PALETTE_LONG[2], "width": 3,
+                  "label": "B2G-25-013 expected"})
+    cfg = dict(LAYOUT, caption=TOP_TEXT + [CH_LABEL["Combined"]], legend=(0.58, 0.61, 0.93, 0.86),
+               legend_order=[2, 1, 0, 3, 4],
+               vlines=list(PNET_WINDOW), vlineColor="#000000", vlineStyle=ROOT.kDashed, vlineWidth=1)
+    c = plotter.GraphCanvas(items, cfg, style=a.style).draw()
+    common.save(c, a.style, "limits", "compare_methods")
 
     # comparison table
     lines = ["# Expected 95% CL upper limits on B_sig at mH+ = 130 GeV (median, Asimov).",
