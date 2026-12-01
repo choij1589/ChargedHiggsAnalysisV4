@@ -1,6 +1,8 @@
-"""Nuisance impacts on r for the Asimov fits (r = 1) of the 2024 Baseline Combined datacards.
+"""Nuisance impacts on r for the Asimov fits (r = 1) of the 2024 Combined datacards (Baseline or another method).
 
-  python SignalRegion/python/plotImpacts.py [--style an|pw] [--top 25] [--points 30,60,90,110]
+  python SignalRegion/python/plotImpacts.py [--style an|pw] [--top 25] [--points 30,60,90,110] [--method ParticleNetPF]
+
+Other methods: input results/json/impacts_asimov/<method>/mc-signal/, output plots/.../impacts/<method>/.
 
 Input: SignalRegionStudy/results/json/impacts_asimov/mc-signal/MHc130_MA<mA>.Combined.impacts.json
 (combineTool format: POIs [{name, fit [lo, best, hi]}], params [{name, fit [lo, best, hi],
@@ -23,7 +25,7 @@ import common
 from common import plotter
 
 ROOT.gErrorIgnoreLevel = ROOT.kWarning
-IMP = common.SRS / "results" / "json" / "impacts_asimov" / "mc-signal"
+IMP = common.SRS / "results" / "json" / "impacts_asimov"
 MCSTAT = re.compile(r"^(prop_bin|autoMCStat)")
 
 
@@ -43,11 +45,14 @@ def main():
     ap.add_argument("--style", default="an", choices=list(plotter.STYLES))
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--points", default="30,60,90,110")
+    ap.add_argument("--method", default="Baseline")
     a = ap.parse_args()
+    imp = IMP / "mc-signal" if a.method == "Baseline" else IMP / a.method / "mc-signal"
+    cat = "impacts" if a.method == "Baseline" else f"impacts/{a.method}"
 
     for ma in [int(x) for x in a.points.split(",")]:
         mp = common.masspoint(ma)
-        with open(IMP / f"{mp}.Combined.impacts.json") as f:
+        with open(imp / f"{mp}.Combined.impacts.json") as f:
             d = json.load(f)
         poi = next(p for p in d["POIs"] if p["name"] == "r")
         rlo, r0, rhi = poi["fit"]
@@ -59,7 +64,7 @@ def main():
             rows = rows_of(sel, a.top)
             cfg = {"caption": caption, "poi_text": poi_text}
             c = plotter.ImpactCanvas(rows, cfg, style=a.style).draw()
-            common.save(c, a.style, "impacts", f"{mp}{tag}")
+            common.save(c, a.style, cat, f"{mp}{tag}")
         constrained = sorted((p for p in nomc), key=lambda p: (p["fit"][2] - p["fit"][0]) / 2)
         constrained = [p for p in constrained if (p["fit"][2] - p["fit"][0]) / 2 < 0.8]
         print(f"{mp}: r = {r0:.3f} +{rhi - r0:.3f} -{r0 - rlo:.3f}; {len(params)} params "

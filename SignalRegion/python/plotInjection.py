@@ -1,6 +1,9 @@
 """Signal-injection (bias) test plots of the 2024 Baseline datacards (B2G statistics recommendations).
 
-  python SignalRegion/python/plotInjection.py [--style an|pw] [--bkg-scale 1|10]
+  python SignalRegion/python/plotInjection.py [--style an|pw] [--bkg-scale 1|10] [--method ParticleNetPF]
+
+--method other than Baseline: toys in HcToWAPNet_v1/templates/<mp>/<method>/..., JSONs in
+results/json/injection[_bkgx10]/<method>/mc-signal/, plots in plots/.../injection[_bkgx10]/<method>/.
 
 Input: the toy fits of SignalRegionStudy/scripts/runSignalInjection.sh in the local template copy,
 SKNanoOutput/SignalRegionStudy/2024/HcToWABTagEff_v2/templates/MHc130_MA<mA>/Baseline/mc-signal/2024/Combined/
@@ -29,6 +32,7 @@ POINTS = [30, 60, 90, 110]
 # the injection toys were run on v2 (lumi 1.016); v3 differs only by the ConvSF of the final production
 # (0.758 / 0.946 vs 0.759 / 0.947, limits within 1%), not rerun
 INJ_TEMPLATES = common.TEMPLATES.parents[1] / "HcToWABTagEff_v2" / "templates"
+METHOD_TEMPLATES = {"ParticleNetPF": common.TEMPLATES.parents[1] / "HcToWAPNet_v1" / "templates"}
 LABELS = {"r0": "r_{inj} = 0", "m1": "r_{inj} = -1#sigma exp.", "med": "r_{inj} = median exp.",
           "p1": "r_{inj} = +1#sigma exp."}
 COLORS = plotter.PALETTE_LONG
@@ -66,16 +70,20 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--style", default="an", choices=list(plotter.STYLES))
     ap.add_argument("--bkg-scale", default="1")
+    ap.add_argument("--method", default="Baseline")
     a = ap.parse_args()
     sub = "injection" if a.bkg_scale == "1" else f"injection_bkgx{a.bkg_scale}"
+    jdir = common.SRS / "results" / "json" / sub / ("mc-signal" if a.method == "Baseline" else f"{a.method}/mc-signal")
+    tdir = INJ_TEMPLATES if a.method == "Baseline" else METHOD_TEMPLATES[a.method]
+    cat = sub if a.method == "Baseline" else f"{sub}/{a.method}"
     summary = []
     print(f"{'point':12s} {'test':4s} {'r_inj':>7s} {'ok/all':>8s} {'d mean':>8s} {'d sigma':>8s} "
           f"{'pull mean':>10s} {'pull sigma':>10s}")
     for ma in POINTS:
         mp = common.masspoint(ma)
-        info = json.load(open(common.SRS / "results" / "json" / sub / "mc-signal" / f"{mp}.Combined.injection.json"))
-        idir = INJ_TEMPLATES / mp / "Baseline/mc-signal/2024/Combined/combine_output" / sub
-        pts = json.load(open(common.SRS / "results" / "json" / "points" / "Baseline" / "mc-signal" / f"{mp}.json"))
+        info = json.load(open(jdir / f"{mp}.Combined.injection.json"))
+        idir = tdir / mp / f"{a.method}/mc-signal/2024/Combined/combine_output" / sub
+        pts = json.load(open(common.SRS / "results" / "json" / "points" / a.method / "mc-signal" / f"{mp}.json"))
         r_med = pts["channels"]["Combined"]["r"]["exp0"]
         for label, test in info["tests"].items():
             r_inj = test["r_inj"]
@@ -99,7 +107,7 @@ def main():
                 items = [{"obj": g, "kind": "points", "color": "#000000", "label": "Toys"},
                          {"obj": gf, "kind": "line", "color": COLORS[2], "label": "Gaussian fit"}]
                 c = plotter.GraphCanvas(items, cfg, style=a.style, era=common.ERA, has_data=False).draw()
-                common.save(c, a.style, sub, f"{mp}_{label}_{key}")
+                common.save(c, a.style, cat, f"{mp}_{label}_{key}")
             print(f"{mp:12s} {label:4s} {r_inj:7.4f} {ok.sum():4d}/{len(ok):3d} {res['dr'][0]:+8.4f} "
                   f"{res['dr'][2]:8.4f} {res['pull'][0]:+10.3f} {res['pull'][2]:10.3f}")
             summary.append((ma, r_inj / r_med, res["pull"][0], res["pull"][2]))
@@ -117,7 +125,7 @@ def main():
                       ([f"Backgrounds #times {a.bkg_scale}"] if a.bkg_scale != "1" else []),
            "legend": (0.63, 0.70, 0.94, 0.87)}
     c = plotter.GraphCanvas(items, cfg, style=a.style, era=common.ERA, has_data=False).draw()
-    common.save(c, a.style, sub, "summary")
+    common.save(c, a.style, cat, "summary")
 
 
 if __name__ == "__main__":

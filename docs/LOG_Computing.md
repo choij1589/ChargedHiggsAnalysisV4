@@ -2,6 +2,29 @@
 
 Decisions and findings about the computing setup (KNU, SKNano, storage). Newest entry first. Each entry: date, what was decided or found, why, and where it is implemented.
 
+## 2026-12-02 (duplicate cleanup; local B2G test runs)
+
+- Duplicate scan (md5 over the repository, 255 groups of identical files). Most are by design and kept: AN / PW copies
+  of the yields, the jet-veto simulation plots, `SignalRegionStudy/configs/convsf_HcToWA.2024.json` (copy of
+  `TriLepton/results/2024/convsf_HcToWA.json`), the `OldBTagMap` archive, gitignored KNU logs. Removed:
+  `TriLepton/plots/AN/2024/EEMu/2E1MU_TTZ_*` (14 files, identical to the current plots of the same region).
+- KNU clone `/d0/scratch/choij/SignalRegionStudy`: the untracked result JSONs that duplicated the committed ones were
+  removed and the clone pulled (clean, at 4980168 then). The stash "knu results before pull 2026-12-01"
+  (c511b9958601ff227caf5ac221a11802e8d26041) was dropped: superseded Baseline results (point JSONs different only in
+  the Asimov "obs" value, merged files by < 1%). The temporary `read_summaries_tmp.py` was removed.
+- Kept, for the user to decide (older versions in the local mirror `/mnt/SKNanoOutput_Run3`, not exact duplicates):
+  `SignalRegionStudy/2024/HcToWABTagEff_v1` (45 MB), `ParticleNet/2024/datasets/v1` (2.1 GB),
+  `Validation/TriLepton` (4.8 GB). `HcToWABTagEff_v2` is kept (read by the Baseline injection plots). The condor log
+  directory `jobs_groups_20261201_174912_919193` (701 MB) is kept. Two AN figures without a reference in the text were
+  kept: `Figures/DiLepton/2024/DIMU/NoDblMuTrigSF/pair_mass.png` (its source is gone) and
+  `Figures/DiLepton/2024/EMU/Central/bjets_size.png` (differs from its source).
+- B2G tests of ParticleNetPF run locally (`scripts/cmssw_local.sh`, `SRS_WORKDIR=/mnt/.../HcToWAPNet_v1`, logs in
+  `logs/b2g/`). The first run (2026-12-01 evening) stopped at the injection collect step: argparse read `--r-range -3,3`
+  as an option. `runB2GTests.sh` now passes `--r-range=LO,HI` to `collectInjection.py` (the shell scripts keep the
+  space form) and accepts `--r-range=`/`--bkg-r-range=`; the collect and the backgrounds x10 step were run on
+  2026-12-02 (SRS d9a86da, d60e7a9). Watchers on `pgrep -f <script>` match their own command line: wait on log
+  markers instead.
+
 ## 2026-12-01 (ParticleNet grid on condor despite the dCache outage)
 
 - Read test of the ParticleNet inputs on /pnfs (2 MB of each file over xrootd from knu1): 4 of the 87 files of
