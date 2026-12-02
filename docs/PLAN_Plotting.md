@@ -75,7 +75,7 @@ Stack order (bottom to top) and legend order come from the same table. The paper
 | `ShapeCanvas` | normalized shapes with optional ratio to a reference | port of `KinematicCanvas(WithRatio)`; the corrected vs uncorrected and with/without-correction comparisons (Z->ee peak, top pT, `_NotImplemented` lanes) |
 | `Map2DCanvas` | 2D maps | jet eta-phi before/after the veto map (JERC asks for these in the AN), later efficiency and SF maps |
 | `EffCanvas` | TGraphAsymmErrors with data/MC ratio | trigger and ID efficiencies; replaces the 4 MeasTrigEff copies |
-| `GraphCanvas`, `ImpactCanvas` | limit / pull graphs, impacts | SignalRegion plots (B2G-25-013 paper limit-plot conventions) |
+| `GraphCanvas`, `ImpactCanvas` | limit / pull graphs, impacts | SignalRegionStudy plots (B2G-25-013 paper limit-plot conventions) |
 
 ### Inputs
 

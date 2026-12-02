@@ -2,6 +2,21 @@
 
 Decisions and findings about the computing setup (KNU, SKNano, storage). Newest entry first. Each entry: date, what was decided or found, why, and where it is implemented.
 
+## 2026-12-02 (SignalRegion merged into SignalRegionStudy)
+
+- User decision: the signal-region plotting moves into the SignalRegionStudy repository, which stays a separate
+  repository (submodule `SignalRegionStudy/`). The `SignalRegion/` module is removed from ChargedHiggsAnalysisV4.
+- Path mapping (SignalRegionStudy 44b3952): `SignalRegion/{python,scripts,results/2024,plots}/X` →
+  `SignalRegionStudy/{python,scripts,results/2024,plots}/X`, file names unchanged (`common.py`, `plot*.py`,
+  `sbEEMu.py`, `runSBeemu.sh`, `sb_eemu.{json,txt}`, `plots/{AN,PW}/2024/...`). Dated log entries before this one
+  keep the old paths.
+- The plot scripts still need the ChargedHiggsAnalysisV4 checkout (`Common/Tools/plotter.py`, `TriLepton/python`,
+  `SKNanoOutput/`) and are not run in the KNU clone. `plotLimits.py --style an` rerun from the new place: PNGs
+  identical to the old ones.
+- Updated: the AN `%% src:` lines and the repository path in `Appendix/Result.tex` (176 references),
+  `docs/PLAN_Plotting.md`, `check_plots.py` (`git ls-files --recurse-submodules`, so the submodule scripts are
+  audited).
+
 ## 2026-12-02 (duplicate cleanup; local B2G test runs)
 
 - Duplicate scan (md5 over the repository, 255 groups of identical files). Most are by design and kept: AN / PW copies

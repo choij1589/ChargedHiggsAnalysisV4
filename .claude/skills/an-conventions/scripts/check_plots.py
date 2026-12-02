@@ -42,7 +42,7 @@ def known_colors():
 
 
 def scripts():
-    files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    files = subprocess.run(["git", "ls-files", "--recurse-submodules"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     files = [f for f in files if re.search(r"/python/[^/]*plot[^/]*\.py$", f) and not f.startswith("Common/Tools")
              and (ROOT / f).exists()]
     known, hits = known_colors(), []
