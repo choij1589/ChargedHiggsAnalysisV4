@@ -73,7 +73,8 @@ XT = {"trilep_mass": "m(3l) [GeV]", "pair_mass": "m(#mu^{+}#mu^{-}) [GeV]",
       "ZCand_mass": "m(Z candidate) [GeV]", "nonZLep_pt": "p_{T}(l not from Z) [GeV]",
       "nonZLep_eta": "#eta(l not from Z)", "jets_1_pt": "p_{T}(j_{1}) [GeV]", "jets_1_eta": "#eta(j_{1})"}
 CHLAB = {"1E2MU": "e#mu#mu", "3MU": "#mu#mu#mu"}
-REGLAB = {"ZG": "Z#gamma CR", "WZ": "WZ CR", "ZFake": "Z+fake CR"}
+REGLAB = {"ZG": "Z#gamma CR", "WZ": "WZ CR", "ZFake": "Z+nonprompt CR"}
+GLAB = {"ttX": "t#bar{t}X", "Others": "Other"}  # legend names of the groups (paper process names)
 COL = {"conv": "#5790fc", "nonprompt": "#f89c20", "WZ": "#e42536", "ZZ": "#964a8b", "ttX": "#9c9ca1", "others": "#7a21dd"}
 
 
@@ -184,7 +185,7 @@ def plot(st, ch, reg, var, sf, style, od, tag):
                    ("Others", [s for s, (c, _) in PROMPT.items() if c == "others"])):
         h = hist(st, sel, p("Central"))
         if h is not None:
-            groups.append((g, h, COL[g if g != "Others" else "others"]))
+            groups.append((GLAB.get(g, g), h, COL[g if g != "Others" else "others"]))
     if conv is not None:
         conv = conv.Clone(conv.GetName() + "_sf")
         conv.SetDirectory(0)
@@ -192,7 +193,8 @@ def plot(st, ch, reg, var, sf, style, od, tag):
         groups.insert(0, ("Conversion" + (f" #times {sf:.2f}" if sf != 1. else ""), conv, COL["conv"]))
     groups = [g for g in groups if g[1] is not None]
     cfg = {"xTitle": XT.get(var, var), "overflow": True, "rRange": [0., 2.],
-           "caption": [CHLAB[ch] + ", " + REGLAB[reg], "conversion SF applied" if sf != 1. else "before the conversion SF"]}
+           "caption": ([CHLAB[ch] + ", " + REGLAB[reg]] if reg != "ZFake" else [CHLAB[ch], REGLAB[reg]])
+           + ["conversion SF applied" if sf != 1. else "before the conversion SF"]}
     if var == "ZCand_mass":
         cfg["xRange"] = [70., 110.] if reg != "ZG" else [0., 200.]
         cfg["rebin"] = 2 if reg != "ZG" else 5

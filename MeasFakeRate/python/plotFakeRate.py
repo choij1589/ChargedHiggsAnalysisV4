@@ -92,7 +92,7 @@ def main():
                              + ", ".join(f"{k} {v / b['f']:.1%}" for k, v in t.items() if k != "total") + ")"
                              + ("  [replaced]" if b.get("replaced") else ""))
             cap = [f"{LEP[fl]}, {ex[i]:g} < {ETA[fl]} < {ex[i + 1]:g}"]
-            base = {"xTitle": "p_{T}^{corr} [GeV]", "yTitle": "Fake rate", "xRange": [ey[0], ey[-1]], "logx": True,
+            base = {"xTitle": "p_{T}^{corr} [GeV]", "yTitle": "Misidentification rate", "xRange": [ey[0], ey[-1]], "logx": True,
                     "yRange": [0., 1.0], "caption": cap, "legend": (0.50, 0.66, 0.92, 0.88)}
             # 1. data vs MC
             qcd = r["mc"]["qcd"]["nonprompt"][si]
@@ -136,7 +136,7 @@ def main():
             cfg = dict(base, rTitle="t#bar{t} / QCD", rRange=(0., 2.), legend=(0.45, 0.62, 0.92, 0.88), legend_columns=2,
                        no_rlegend=True)
             plotter.EffCanvas(top, bot, cfg, style=a.style, has_data=False).draw().save(str(od / f"flavour_{fl}_eta{i}.{fmt}"))
-        cfg = {"xTitle": ETA[fl], "yTitle": "p_{T}^{corr} [GeV]", "zTitle": "Fake rate", "logy": True,
+        cfg = {"xTitle": ETA[fl], "yTitle": "p_{T}^{corr} [GeV]", "zTitle": "Misidentification rate", "logy": True,
                "text": "4.3f", "text_errors": True, "zRange": (0., 0.7), "caption": [f"{LEP[fl]}, data"]}
         plotter.Map2DCanvas(hmap, cfg, style=a.style).draw().save(str(od / f"map_{fl}.{fmt}"))
         (RES / fl / "rates_total.txt").write_text("\n".join(lines) + "\n")
