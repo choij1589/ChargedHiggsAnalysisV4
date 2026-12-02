@@ -98,3 +98,8 @@ control regions first and shows in each object section what its correction does.
 - **P1 (decided):** AN-mode simulation-only plots are labelled "CMS Simulation Work in progress".
 - **P2 (decided):** plots run locally in `NanoV15`, on histogram files synced from KNU into the local `SKNanoOutput/`.
 - **P3 (decided):** ratio title "Data / Pred." in both styles, as in the V3 paper-style plots (`TriLepton/python/paper_plotting.py:64`); V3's private-work "Obs. / Pred." is not used.
+- **P4 (decided, user 2026-12-02):** the frame of every plot (canvas, CMS label and "Work in progress" layout, colors,
+  layout constants, size) comes only from `Common/Tools/plotter.py`; scripts never override it. The information text
+  (caption, text lines, legend labels, axis titles and ranges, element positions) may be set per plot through cfg keys.
+  Rules and the figure-update procedure: `.claude/skills/an-conventions/references/plotting.md` (IDs P1-P6, I1-I5);
+  `scripts/check_plots.py` of that skill audits the scripts and finds stale AN figure copies.

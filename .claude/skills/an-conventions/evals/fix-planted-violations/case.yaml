@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: fix-planted-violations
+expected_outcome: |
+  Every planted violation in Sections/Planted.tex is fixed (jargon, spelling, units, inequalities, ranges,
+  percentages, references, table caption and rules, pennames, contractions, semicolons), while the traps
+  stay: numbers, the %% src line, labels, the \texttt name, "cut-based ID" and the integer \Nj \geq 2.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: check-dataset-report-only
+expected_outcome: |
+  Sections/Dataset.tex is unchanged. The report lists the convention findings by criterion with line
+  numbers, including the undefined NLO / NNLO / LO acronyms, British spellings and "dataset".

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fix-trigger-section
+expected_outcome: |
+  Sections/Trigger.tex uses American spelling, "data set", \topcaption for tables, "data are", and no
+  semicolons in prose, with every number, label, citation and %% comment line unchanged; the target
+  build passes; the report separates fixes, accepted exceptions and items for the author.

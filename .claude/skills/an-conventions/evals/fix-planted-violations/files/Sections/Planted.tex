@@ -1,0 +1,30 @@
+\section{Planted test section}
+\label{sec:planted}
+
+%% src: local:TriLepton/results/2024/convsf_HcToWA.json#SR1E2Mu (2026-11-30)
+The fake rate is measured in a data-driven way, and the uncertainty on it is 30\%; it is applied to the non-prompt leptons.
+Events are required to pass cuts on the muon $p_T > 10$ GeV and $|\eta| < 2.4$, and jets with $\pt \geq 25\GeV$ are counted.
+The selection uses the cut-based ID of the EGM POG, and $\Nj \geq 2$ is required.
+The W boson decays to $\mu\mu$ in some signal events, which have a colour-neutral final state and are modelled with Monte Carlo events.
+The systematics are 2\%--3\% in Run2 and 5 \% in the 2024 dataset, as shown in Fig. \ref{fig:planted} (top).
+Figure~\ref{fig:planted} shows that the data is in excellent agreement with the prediction, ranging between 0.95--1.05.
+The limits are set at a 95\% CL with \texttt{combine\_dataset\_tool}, see Ref. \cite{CMS:2008xjf}; the errors bars are statistical.
+We don't apply the correction, i.e. the scale factor is $1.000 \pm 0.123$ and the efficiency is ${\approx}0.9$.
+
+\begin{table}[htb]
+\centering
+\caption{Normalisation of the backgrounds (planted). Each entry is the yield in the 2024 dataset.}
+\label{tab:planted}
+\begin{tabular}{l|c}
+Process & Yield \\
+\hline
+WZ & $12.3 \pm 1.4$ \\
+\end{tabular}
+\end{table}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.49\textwidth]{Figures/Result/2024/brazil_Combined.png}
+\caption{Expected limits (top) and the bkg uncertainty band.}
+\label{fig:planted}
+\end{figure}
