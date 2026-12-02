@@ -3,7 +3,7 @@
 Each criterion has an ID, the rule, how it is checked, what to do, and its source.
 
 - **Check:** `auto` is flagged by `scripts/check_conventions.py` (or `acronyms.py`) and then confirmed by reading the line. `read` is checked by reading the text.
-- **Action:** `fix` means edit it in fix mode. `report` means list it but do not edit, because it needs the author or the analysis.
+- **Action:** `fix` means edit it with `--fix` (with `--verify`, list it as a suggested fix). `report` means list it but do not edit in either mode, because it needs the author or the analysis.
 
 **Sources**
 - **[PG Lnnn]** `ChargedHiggsAnalysisV4/docs/CMS/PubGuidelines_CMSInternal.md`, line nnn. This is the source of truth.
@@ -151,7 +151,7 @@ A convention fix changes wording and notation only. If a rule cannot be met with
 
 The plotting rules are in `references/plotting.md`, and they decide what may be changed in a figure.
 - **P1-P6 (the frame):** canvas, CMS label, size, colors and layout belong to the central plotter. They are never overridden in a script. A frame defect is reported.
-- **I1-I5 (the information text):** captions, text lines, legend labels, axis titles and ranges may be set per plot. In fix mode with figures, the plot is regenerated through its script.
+- **I1-I5 (the information text):** captions, text lines, legend labels, axis titles and ranges may be set per plot. With `--fix`, the plot is regenerated through its script.
 
 `scripts/check_plots.py` audits the scripts and finds AN figures that are out of sync with their module plot.
 

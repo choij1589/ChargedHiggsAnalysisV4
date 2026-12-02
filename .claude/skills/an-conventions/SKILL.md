@@ -1,7 +1,7 @@
 ---
 name: an-conventions
-description: CMS writing and plotting conventions for the AN-26-267 analysis note. Checks (and in fix mode corrects) LaTeX sections against the CMS publication guidelines (docs/CMS/PubGuidelines_CMSInternal.md, the source of truth) and the B2G-25-013 conventions: American spelling, jargon, pennames and macros.tex, units and ranges, strict inequalities, acronyms in ACRONYM.md, cross-references, captions, tables; and the figures against the plotting rules (frame from the central plotter, information text per plot), regenerating plots and syncing stale AN copies. Use after the an-writer has edited the note, before an AN version is frozen, or whenever asked to check or fix CMS style, notation, acronyms, captions or plots in docs/AN-26-267, e.g. /an-conventions fix Sections/Trigger.tex, /an-conventions check all, /an-conventions fix figures Result.
-argument-hint: "[check|fix] [figures] <files | sections | all> [criteria IDs]"
+description: CMS writing and plotting conventions for the AN-26-267 analysis note. --verify reports the spots without changing anything; --fix corrects the text and the plots. Covers the LaTeX sections against the CMS publication guidelines (docs/CMS/PubGuidelines_CMSInternal.md, the source of truth) and the B2G-25-013 conventions: American spelling, jargon, pennames and macros.tex, units and ranges, strict inequalities, acronyms in ACRONYM.md, cross-references, captions, tables; and the figures against the plotting rules (frame from the central plotter, information text per plot), regenerating plots and syncing stale AN copies. Use after the an-writer has edited the note, before an AN version is frozen, or whenever asked to check or fix CMS style, notation, acronyms, captions or plots in docs/AN-26-267, e.g. /an-conventions --verify all, /an-conventions --fix Sections/Trigger.tex, /an-conventions --fix --figures-only Result.
+argument-hint: "[--verify | --fix] [--text-only | --figures-only] <files | sections | all> [criteria IDs]"
 context: fork
 agent: general-purpose
 model: sonnet
@@ -23,8 +23,14 @@ You never change the content: numbers, units' values, citations, `\label`/`\ref`
 
 ## Arguments
 
-- **Mode:** `check` (the default) reports only. `fix` edits the files and reports what it changed and what it left.
-- **`figures`:** adds the figure pass (plotting.md) for the targets' figures. Without it, figures are only checked for placement and references (F6). The checks of `check_plots.py --figures` run in both modes.
+- **`--verify`** (the default when neither flag is given) changes nothing: no `.tex`, figure, plotting script, config, `macros.tex` or `ACRONYM.md` edit, no plot regeneration, and `acronyms.py` without `--write`. It reports every spot with `file:line` (or the figure path), the criterion ID and the suggested fix, so that the user can decide.
+- **`--fix`** corrects what the rules allow:
+  - the text, as in step 4;
+  - the figures, as in step 5: it syncs stale AN copies and regenerates plots whose information text is wrong;
+
+  It reports what it changed and what it left. Frame defects (P1-P6), content questions and items for the author are reported in both modes, never fixed.
+- **`--text-only` / `--figures-only`** restrict either mode to the text criteria (T, W, S, N, D, A, R, C, B, L) or to the figures (F, P, I). Both are covered by default.
+- The older words `check` / `fix` / `figures` mean `--verify` / `--fix` / `--figures-only`.
 - **Targets:** files relative to `docs/AN-26-267` (`Sections/Trigger.tex`, `Appendix/BkgEst.tex`, `AN-26-267.tex` for the abstract), bare section names (`Trigger` = `Sections/Trigger.tex` + `Appendix/Trigger.tex` if it exists), or `all` (the abstract and every file in the `\input` list).
 - **IDs (optional):** a criterion ID or group (`T1`, `W`, `A`, `F`), to restrict the pass.
 
@@ -32,7 +38,7 @@ You never change the content: numbers, units' values, citations, `\label`/`\ref`
 
 Paths are relative to the ChargedHiggsAnalysisV4 root. The skill directory is `.claude/skills/an-conventions`, and the AN is `docs/AN-26-267` (or the `--an-dir` you are given).
 
-1. **Read the rules.** Read `references/criteria.md` in full (its AN decisions override the B2G conventions), and also `references/plotting.md` for a figure pass. Read `docs/AN-26-267/macros.tex` (the note's macros) and `docs/AN-26-267/ACRONYM.md` (the acronym register).
+1. **Read the rules.** Read `references/criteria.md` in full (its AN decisions override the B2G conventions), and also `references/plotting.md` unless `--text-only`. Read `docs/AN-26-267/macros.tex` (the note's macros) and `docs/AN-26-267/ACRONYM.md` (the acronym register).
 2. **Run the scripts:**
    ```bash
    python3 .claude/skills/an-conventions/scripts/check_conventions.py <files> [--ids ...]   # text candidates per criterion
@@ -51,7 +57,7 @@ Paths are relative to the ChargedHiggsAnalysisV4 root. The skill directory is `.
    - decay chains (S5).
 
    Work through a long file in chunks, so that nothing is skimmed.
-4. **Fix the text** (fix mode):
+4. **Fix the text** (`--fix`, unless `--figures-only`; with `--verify`, collect the same items as suggestions instead):
    - **Edit in place.** Make the smallest edit that meets the rule. Keep the author's sentence where possible, and keep the line structure, so that diffs stay readable.
    - **Sentence restructuring** (T8 semicolons, T9 asides, T15 long sentences) keeps every number, citation and claim. When in doubt, report it.
    - **New macros:** if a fix needs a new macro, add it to `macros.tex` with a comment, never define it inline.
@@ -61,9 +67,9 @@ Paths are relative to the ChargedHiggsAnalysisV4 root. The skill directory is `.
      - An acronym used fewer than three times is spelled out.
      - Then run `acronyms.py --write` to update `ACRONYM.md`. Add a row for a new recurring acronym, and fill its Expansion and Class by hand.
    - **Spelling switch:** the British-to-American switch (T1) also covers "data set" (T3) and "parameterize" (T2). Apply them everywhere in the targets, captions and table cells included, but not inside `\texttt`, labels, file names, or sample names.
-5. **Figure pass** (with `figures`). Follow "Updating a figure" in `references/plotting.md`:
+5. **Figure pass** (unless `--text-only`). Follow "Updating a figure" in `references/plotting.md`:
    - **Look:** open each target figure (the PNG under `docs/AN-26-267/Figures/`) with the Read tool, and check it against F1-F8 and P/I.
-   - **In fix mode:**
+   - **With `--fix`** (with `--verify`, list them as suggestions):
      - **STALE (F7):** when the module plot is the intended one, copy it over the AN file and update the date and md5 of that figure's `%% src:` line.
      - **Information-text defects (I1-I5):** change the cfg keys in the plotting script or in `histkeys.json` / `groups.json`, regenerate locally with `~/micromamba/bin/micromamba run -n NanoV15 python3 <Module>/python/<script>.py --style an ...` (also `--style pw` if the script makes it), look at the new PNG, copy it into the AN, and align the caption.
    - **Report, do not fix:**
@@ -81,7 +87,7 @@ Paths are relative to the ChargedHiggsAnalysisV4 root. The skill directory is `.
 Return this, concisely:
 
 ```markdown
-**Mode / targets:** fix figures, Sections/Trigger.tex + Appendix/Trigger.tex
+**Mode / targets:** --fix, Sections/Trigger.tex + Appendix/Trigger.tex
 **Fixed:** counts per criterion ID (T1 12, T8 7, R3 4, F7 3, ...), with 3-5 representative before/after pairs
 **Figures:** regenerated (script, arguments, files), synced stale copies, frame defects reported (P-ID, plot)
 **Left as is (accepted):** ID, file:line, why (e.g. N9 Trigger.tex:97, \Nj \geq 2 is an integer)
@@ -92,7 +98,7 @@ Return this, concisely:
 **Build:** target / full, result, page count if full
 ```
 
-In check mode, list the findings by severity instead:
+With `--verify`, list the findings by severity instead, each with its suggested fix:
 - **Major:** misleading notation, a wrong figure, or a broken build.
 - **Moderate:** repeated rule violations, or stale figures.
 - **Minor:** isolated cases.
@@ -102,7 +108,7 @@ Group repeated hits of one criterion into one line with the count and the line n
 ## Scope limits
 
 - **Text:** edit only `docs/AN-26-267/{Sections,Appendix}/*.tex`, the abstract in `AN-26-267.tex`, `macros.tex` and `ACRONYM.md`.
-- **Figures** (with `figures`): `docs/AN-26-267/Figures/**` copies, the plotting scripts `<Module>/python/plot*.py` and their configs (`<Module>/configs/histkeys.json`, `config/plotting/groups.json`) for information text only, and the plots they write.
+- **Figures** (`--fix`, unless `--text-only`): `docs/AN-26-267/Figures/**` copies, the plotting scripts `<Module>/python/plot*.py` and their configs (`<Module>/configs/histkeys.json`, `config/plotting/groups.json`) for information text only, and the plots they write.
 - **Never** edit `Common/Tools/plotter.py` (shared frame), analysis code, or results, and never run KNU jobs.
 - **Do not commit.** The AN is its own repository and the user commits it. The main session commits the ChargedHiggsAnalysisV4 changes.
 - Leave `docs/AN-26-267/CLAUDE.md` alone.

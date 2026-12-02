@@ -54,7 +54,7 @@ Analysis rules:
 ## Agents and skills
 
 - `/an-section-update <Section> [focus]` runs the `an-writer` agent (Opus 5.5, medium effort): check the AN section, then check the code and numbers, then update the section and `docs/LOG_<Section>.md`.
-- `/an-conventions [check|fix] <files | sections | all> [IDs]` (Sonnet, forked): CMS writing conventions of the AN (`.claude/skills/an-conventions/references/criteria.md`, source of truth `docs/CMS/PubGuidelines_CMSInternal.md`; American English, macros in `docs/AN-26-267/macros.tex`, acronym register `docs/AN-26-267/ACRONYM.md`). Run it after the an-writer has edited a section.
+- `/an-conventions [--verify | --fix] [--text-only | --figures-only] <files | sections | all> [IDs]` (Sonnet, forked; `--verify`, the default, changes nothing and reports the spots; `--fix` corrects text and plots): CMS writing and plotting conventions of the AN (`.claude/skills/an-conventions/references/criteria.md`, source of truth `docs/CMS/PubGuidelines_CMSInternal.md`; American English, macros in `docs/AN-26-267/macros.tex`, acronym register `docs/AN-26-267/ACRONYM.md`). Run it after the an-writer has edited a section.
 
 ## Status
 
