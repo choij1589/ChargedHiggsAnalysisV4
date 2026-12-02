@@ -12,9 +12,9 @@ Decisions and findings about the computing setup (KNU, SKNano, storage). Newest 
   removed and the clone pulled (clean, at 4980168 then). The stash "knu results before pull 2026-12-01"
   (c511b9958601ff227caf5ac221a11802e8d26041) was dropped: superseded Baseline results (point JSONs different only in
   the Asimov "obs" value, merged files by < 1%). The temporary `read_summaries_tmp.py` was removed.
-- Kept, for the user to decide (older versions in the local mirror `/mnt/SKNanoOutput_Run3`, not exact duplicates):
-  `SignalRegionStudy/2024/HcToWABTagEff_v1` (45 MB), `ParticleNet/2024/datasets/v1` (2.1 GB),
-  `Validation/TriLepton` (4.8 GB). `HcToWABTagEff_v2` is kept (read by the Baseline injection plots). The condor log
+- Deleted on the user's decision (2026-12-02; older versions in the local mirror `/mnt/SKNanoOutput_Run3`, not exact
+  duplicates, no code reads them): `SignalRegionStudy/2024/HcToWABTagEff_v1` (45 MB), `ParticleNet/2024/datasets/v1`
+  (2.1 GB, superseded by v2), `Validation/TriLepton` (4.8 GB; its reports stay in `scripts/validation/results/20261130/`). `HcToWABTagEff_v2` is kept (read by the Baseline injection plots). The condor log
   directory `jobs_groups_20261201_174912_919193` (701 MB) is kept. Two AN figures without a reference in the text were
   kept: `Figures/DiLepton/2024/DIMU/NoDblMuTrigSF/pair_mass.png` (its source is gone) and
   `Figures/DiLepton/2024/EMU/Central/bjets_size.png` (differs from its source).

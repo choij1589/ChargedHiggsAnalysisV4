@@ -42,7 +42,7 @@ Updated 2026-12-02.
   backgrounds x10, Asimov GoF) on the pass / fail datacards, in the AN as the primary tests (Baseline kept as the
   reference); impacts of the ParticleNet nuisances (migration terms lead at MA90). AN full build 195 pages
   (`LOG_Result.md`, `LOG_SystUnc.md` 2026-12-02, `PLAN_ParticleNet.md` 6.4).
-- **Cleanup** (2026-12-02): duplicate plots and KNU result copies removed, old KNU stash dropped (`LOG_Computing.md`).
+- **Cleanup** (2026-12-02): duplicate plots and KNU result copies removed, old KNU stash dropped, old local data deleted (7 GB) (`LOG_Computing.md`).
 
 ## On-going
 
@@ -59,8 +59,6 @@ Updated 2026-12-02.
 
 ## Open user decisions
 
-- Old local data (`/mnt/SKNanoOutput_Run3`, not duplicates): delete `HcToWABTagEff_v1` (45 MB),
-  `ParticleNet/2024/datasets/v1` (2.1 GB), `Validation/TriLepton` (4.8 GB)? (`LOG_Computing.md` 2026-12-02).
 - Feasibility verdict (PLAN 6.4): the AN states the comparison with B2G-25-013, the verdict is a TODO.
 - Nonprompt pass / fail migration size: envelope with DY (set) or TT-only closure (`LOG_SystUnc.md`).
 - SB eemu: conversion SF applied to e e mu (proposal: the e e mu ZG value 0.65 +- 0.15); nonprompt / conversion
